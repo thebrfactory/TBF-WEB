@@ -667,10 +667,14 @@ export function FrontsScene() {
       ) : null}
 
       {story !== null ? (
+        // Rodada 5 (04/12/2026): so o story clicado. Com um grupo so, o StoryPlayer
+        // (compartilhado com o v4, intocado) nao desenha as previas das contas
+        // vizinhas; as telas do proprio story, fechar e pausa seguem iguais.
         <StoryPlayer
-          groups={groups}
-          startGroup={story}
-          label="Stories of the four verticals"
+          key={story}
+          groups={[groups[story]]}
+          startGroup={0}
+          label={`Stories: ${groups[story].handle}`}
           onClose={() => setStory(null)}
         />
       ) : null}
