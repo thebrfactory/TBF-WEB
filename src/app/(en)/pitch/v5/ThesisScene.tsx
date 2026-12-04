@@ -125,8 +125,23 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
         }
         @keyframes p5-th-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
         /* Bio e capa no mesmo lugar (grid 1/1): a troca nao mexe na altura da cena. */
-        .p5-th__stack { position: relative; z-index: 1; display: grid; }
-        .p5-th__stack > .p5-th__cover { grid-area: 1 / 1; align-self: end; }
+        /* Rodada 04/12/2026 b: bio, capa e os tres passos na MESMA ancora, o centro
+           vertical da area util (entre o rotulo e o rodape), igual a .p5-th__layer.
+           Trocar de bloco nao muda a altura. So o respiro vertical dos invólucros sai
+           (o da capa vem inline do PitchV5Client); o horizontal fica como estava. */
+        .p5-th__stack {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          display: grid;
+          align-items: center;
+          padding-top: var(--p3-kicker-reserve);
+          padding-bottom: var(--p3-foot);
+          pointer-events: none;
+        }
+        .p5-th__stack > .p5-th__cover { grid-area: 1 / 1; align-self: center; pointer-events: auto; }
+        .p5-th__stack > .p5-th__cover > * { padding-top: 0 !important; padding-bottom: 0 !important; }
+        .p5-th__stack > .p5-th__cover--off { pointer-events: none; }
         .p5-th__cover--right { text-align: right; }
         .p5-th__cover--right .p3-cover-wordmark { margin-left: auto; }
         .p5-th__cover--right .p5-cover-headline { margin-left: auto; margin-bottom: 0; }
@@ -153,8 +168,14 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
           padding-bottom: var(--p3-foot);
           pointer-events: none;
         }
+        /* Mobile: as quebras fixas do texto somavam com a automatica e deixavam palavra
+           sozinha no fim da linha. Abaixo de md, quebra natural equilibrada; do md para
+           cima, as quebras do fundador (pre-line). Vale para todo bloco da cena. */
+        .p5-th__text,
+        .p5-th__stack p,
+        .p5-th__stack h1 { text-wrap: balance; }
         .p5-th__text {
-          white-space: pre-line;
+          white-space: normal;
           grid-area: 1 / 1;
           margin: 0;
           max-width: var(--p3-measure-wide);
@@ -205,6 +226,10 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
         }
         .p5-th__dot--on { background: ${ACCENT}; }
         @media (min-width: 768px) {
+          .p5-th__text { white-space: pre-line; }
+          .p5-th__text,
+          .p5-th__stack p,
+          .p5-th__stack h1 { text-wrap: wrap; }
           .p5-th__label { font-size: 0.95rem; }
           .p5-th__hint { font-size: 0.68rem; }
         }
