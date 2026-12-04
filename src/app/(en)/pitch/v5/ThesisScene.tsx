@@ -18,7 +18,7 @@
 // Mobile-first, prefixo `.p5-th`.
 // =============================================================================
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ACCENT, EASE, PAPER, PitchReveal, S } from '@/components/DeckShell/DeckShell'
 import { ARGUMENT } from '@/content/pitch/v3-scenes'
 import { OPENING } from '@/content/pitch/v5-scenes'
@@ -41,8 +41,19 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
     return () => io.disconnect()
   }, [])
   const advance = () => setScreen((n) => (n + 1) % SCREENS)
-  const bioOn = screen === 0
-  const coverOn = screen === 1
+  // Blocos: 0 bio, 1 identidade, 2 a 4 os passos. Estado 0 mostra so a bio; do
+  // estado n >= 1 em diante aparecem os blocos n-1 e n.
+  const offset = Math.max(0, screen - 1)
+  const isVisible = (i: number) => (screen === 0 ? i === 0 : i === offset || i === offset + 1)
+  const pageBlocks = (s: number) => (s === 0 ? [0] : [s - 1, s])
+  const block = (i: number) =>
+    i === 0 ? (
+      <div className="p5-th__blk">{bio}</div>
+    ) : i === 1 ? (
+      <div className="p5-th__blk p5-th__blk--tbf">{cover}</div>
+    ) : (
+      <p className="p5-th__blk p5-th__step">{OPENING.steps[i - 2].text}</p>
+    )
   const label =
     screen === 0 ? OPENING.bioLabel : screen === 1 ? OPENING.coverLabel : OPENING.steps[screen - 2].label
 
@@ -67,28 +78,36 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
         </PitchReveal>
       </div>
 
-      <div className="p5-th__stack">
-        <div className={`p5-th__cover${bioOn ? '' : ' p5-th__cover--off'}`} aria-hidden={!bioOn} inert={!bioOn}>
-          {bio}
-        </div>
-        <div
-          className={`p5-th__cover p5-th__cover--right${coverOn ? '' : ' p5-th__cover--off'}`}
-          aria-hidden={!coverOn}
-          inert={!coverOn}
-        >
-          {cover}
+      {/* Rodada 04/12/2026 c: o TRILHO. Desktop: dois blocos lado a lado e o trilho
+          anda um bloco para a esquerda a cada toque. Mobile: o par empilhado vira uma
+          pagina, e a pagina inteira desliza para a esquerda. Mesmo centro vertical. */}
+      <div className="p5-th__rail" aria-live="polite">
+        <div className="p5-th__track" style={{ '--p5-off': offset } as CSSProperties}>
+          {Array.from({ length: SCREENS }, (_, i) => (
+            <div
+              key={i}
+              className={`p5-th__slot${isVisible(i) ? ' p5-th__slot--on' : ''}`}
+              aria-hidden={!isVisible(i)}
+              inert={!isVisible(i)}
+            >
+              {block(i)}
+            </div>
+          ))}
         </div>
       </div>
 
-      <div className="p5-th__layer" aria-live="polite">
-        {OPENING.steps.map((st, i) => (
-          <p
-            key={st.label}
-            className={`p5-th__text${screen === i + 2 ? ' p5-th__text--on' : ''}`}
-            aria-hidden={screen !== i + 2}
+      <div className="p5-th__pages">
+        {Array.from({ length: SCREENS }, (_, s) => (
+          <div
+            key={s}
+            className={`p5-th__page p5-th__page--${s === screen ? 'on' : s < screen ? 'left' : 'right'}`}
+            aria-hidden={s !== screen}
+            inert={s !== screen}
           >
-            {st.text}
-          </p>
+            {pageBlocks(s).map((i) => (
+              <Fragment key={i}>{block(i)}</Fragment>
+            ))}
+          </div>
         ))}
       </div>
 
@@ -124,62 +143,39 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
           animation: p5-th-in 600ms ${EASE} both;
         }
         @keyframes p5-th-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-        /* Bio e capa no mesmo lugar (grid 1/1): a troca nao mexe na altura da cena. */
-        /* Rodada 04/12/2026 b: bio, capa e os tres passos na MESMA ancora, o centro
-           vertical da area util (entre o rotulo e o rodape), igual a .p5-th__layer.
-           Trocar de bloco nao muda a altura. So o respiro vertical dos invólucros sai
-           (o da capa vem inline do PitchV5Client); o horizontal fica como estava. */
-        .p5-th__stack {
+        /* O trilho e as paginas ocupam a area util (entre o rotulo e o rodape) e
+           centram o conteudo na vertical: trocar de bloco nao muda a altura. A
+           secao (S) corta o que passa das bordas. */
+        .p5-th__rail,
+        .p5-th__pages {
           position: absolute;
           inset: 0;
           z-index: 1;
           display: grid;
+          /* Coluna travada na largura da cena: sem isso a coluna auto cresce ate o
+             max-content do trilho (5 blocos) e o bloco da direita sai da tela. */
+          grid-template-columns: minmax(0, 1fr);
           align-items: center;
           padding-top: var(--p3-kicker-reserve);
           padding-bottom: var(--p3-foot);
+          overflow: hidden;
           pointer-events: none;
         }
-        .p5-th__stack > .p5-th__cover { grid-area: 1 / 1; align-self: center; pointer-events: auto; }
-        .p5-th__stack > .p5-th__cover > * { padding-top: 0 !important; padding-bottom: 0 !important; }
-        .p5-th__stack > .p5-th__cover--off { pointer-events: none; }
-        .p5-th__cover--right { text-align: right; }
-        .p5-th__cover--right .p3-cover-wordmark { margin-left: auto; }
-        .p5-th__cover--right .p5-cover-headline { margin-left: auto; margin-bottom: 0; }
-        .p5-th__cover {
-          position: relative;
-          z-index: 1;
-          transition: opacity 600ms ${EASE}, transform 700ms ${EASE}, visibility 0s linear 0s;
-        }
-        .p5-th__cover--off {
-          opacity: 0;
-          transform: translateY(-14px);
-          visibility: hidden;
-          transition: opacity 500ms ${EASE}, transform 600ms ${EASE}, visibility 0s linear 600ms;
-        }
-        .p5-th__layer {
-          position: absolute;
-          inset: 0;
-          z-index: 2;
-          display: grid;
-          align-items: center;
-          justify-items: end;
-          padding-inline: var(--p3-pad-x);
-          padding-top: var(--p3-kicker-reserve);
-          padding-bottom: var(--p3-foot);
-          pointer-events: none;
-        }
-        /* Mobile: as quebras fixas do texto somavam com a automatica e deixavam palavra
-           sozinha no fim da linha. Abaixo de md, quebra natural equilibrada; do md para
-           cima, as quebras do fundador (pre-line). Vale para todo bloco da cena. */
-        .p5-th__text,
-        .p5-th__stack p,
-        .p5-th__stack h1 { text-wrap: balance; }
-        .p5-th__text {
+        .p5-th__rail { display: none; }
+        /* O respiro dos invólucros (inline no PitchV5Client) sai: quem da o recuo e o trilho. */
+        .p5-th__blk > * { padding: 0 !important; }
+        .p5-th__blk--tbf,
+        .p5-th__step { text-align: right; }
+        .p5-th__blk--tbf .p3-cover-wordmark { margin-left: auto; }
+        /* Mais ar entre a identidade e a frase (pedido: ~0,5 a 0,75em a mais). */
+        .p5-th__blk--tbf .p5-cover-headline { margin: 0.6em 0 0 auto; }
+        .p5-th__blk p,
+        .p5-th__blk h1,
+        .p5-th__step { text-wrap: balance; }
+        .p5-th__step {
           white-space: normal;
-          grid-area: 1 / 1;
-          margin: 0;
+          margin: 0 0 0 auto;
           max-width: var(--p3-measure-wide);
-          text-align: right;
           /* Mesma fonte da definicao da casa (.p3-cover-headline + .p5-cover-headline). */
           font-family: var(--tbf-font-family-display);
           font-weight: 100;
@@ -187,12 +183,26 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
           line-height: 1.02;
           letter-spacing: -0.015em;
           color: ${PAPER};
-          opacity: 0;
-          transform: translateY(12px);
-          filter: blur(5px);
-          transition: opacity 600ms ${EASE}, transform 700ms ${EASE}, filter 600ms ${EASE};
         }
-        .p5-th__text--on { opacity: 1; transform: none; filter: none; transition-delay: 150ms; }
+        /* Mobile: o par empilhado e uma pagina. A atual no centro, as ja vistas a
+           esquerda, as proximas a direita; tudo anda para a esquerda. */
+        .p5-th__page {
+          grid-area: 1 / 1;
+          display: flex;
+          flex-direction: column;
+          gap: clamp(1.75rem, 6vh, 3rem);
+          padding-inline: var(--p3-pad-x);
+          visibility: hidden;
+          transform: translateX(100vw);
+          transition: transform 600ms ${EASE}, visibility 0s linear 600ms;
+        }
+        .p5-th__page--left { transform: translateX(-100vw); }
+        .p5-th__page--on {
+          visibility: visible;
+          transform: none;
+          pointer-events: auto;
+          transition: transform 600ms ${EASE}, visibility 0s linear 0s;
+        }
         .p5-th__hint {
           position: absolute;
           z-index: 3;
@@ -226,15 +236,39 @@ export function OpeningScene({ background, bio, cover }: { background: ReactNode
         }
         .p5-th__dot--on { background: ${ACCENT}; }
         @media (min-width: 768px) {
-          .p5-th__text { white-space: pre-line; }
-          .p5-th__text,
-          .p5-th__stack p,
-          .p5-th__stack h1 { text-wrap: wrap; }
+          .p5-th__pages { display: none; }
+          .p5-th__rail { display: grid; }
+          .p5-th__track {
+            display: flex;
+            /* A borda do texto cai no recuo do deck: o respiro do slot sai da margem. */
+            margin-inline: calc(var(--p3-pad-x) - clamp(1rem, 2.5vw, 2.5rem));
+            transform: translateX(calc(var(--p5-off) * -50%));
+            transition: transform 600ms ${EASE};
+          }
+          .p5-th__slot {
+            flex: 0 0 50%;
+            min-width: 0;
+            /* Cada bloco no centro vertical da linha, qualquer que seja a altura dele. */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+            opacity: 0;
+            transition: opacity 500ms ${EASE};
+          }
+          .p5-th__slot--on { opacity: 1; pointer-events: auto; }
+          /* Meia tela por bloco: no tamanho cheio a linha mais longa do fundador
+             ("como resultado que acabam se tornando") nao cabia e a quebra fixa
+             somava com a automatica. 2vw cabe a linha inteira na coluna. */
+          .p5-th__step { white-space: pre-line; font-size: clamp(1.1rem, 2vw, 2.2rem); }
+          .p5-th__blk p,
+          .p5-th__blk h1,
+          .p5-th__step { text-wrap: wrap; }
           .p5-th__label { font-size: 0.95rem; }
           .p5-th__hint { font-size: 0.68rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .p5-th__text, .p5-th__dot, .p5-th__cover, .p5-th__label { transition: none; animation: none; }
+          .p5-th__track, .p5-th__slot, .p5-th__page, .p5-th__dot, .p5-th__label { transition: none; animation: none; }
         }
       `}</style>
     </section>
