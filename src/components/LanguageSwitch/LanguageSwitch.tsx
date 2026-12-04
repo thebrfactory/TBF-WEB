@@ -36,10 +36,11 @@ const ORDER: readonly Lang[] = ['pt', 'en']
 /**
  * Rotas que existem em UM idioma só, e por isso não podem oferecer a troca:
  * apertar PT levaria a um 404. Hoje é só o Studio do Sanity, que é ferramenta
- * de administração e não página do site. Se algum dia entrar outra, ela vem
+ * de administração e não página do site. /pitch/v5 entrou em 2026-12 (deck em
+ * uma língua só, sem /pt/pitch/v5). Se algum dia entrar outra, ela vem
  * para cá em vez de virar link quebrado.
  */
-const SEM_GEMEO = ['/studio']
+const SEM_GEMEO = ['/studio', '/pitch/v5']
 
 export function LanguageSwitch() {
   const pathname = usePathname() || '/'
