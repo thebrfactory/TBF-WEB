@@ -352,6 +352,9 @@ export const MARKET = {
 // `rows[].earns` deixou de aparecer na linha: agora so e o lead do popup. Os tres
 // campos ficam aqui porque a `ModelScene` de `NewScenes.tsx` (cena antiga, que
 // nenhum deck monta) ainda os le; apague os tres junto com ela.
+// Numero do modal de uma frente (cena 02).
+export type FrontStat = { value: string; label: string }
+
 export const MODEL = {
   headline: {
     pt: ['Quatro frentes.', 'Uma por vez.'],
@@ -372,6 +375,8 @@ export const MODEL = {
       // No modal: sem a linha de papel embaixo do nome e sem o cartao "Por que existe".
       showRole: false,
       showWhy: false,
+      showForms: true,
+      stats: [] as FrontStat[],
       tag: { pt: 'Credibilidade', en: 'Credibility' } as Bi,
       tone: 'next' as const,
     },
@@ -384,6 +389,8 @@ export const MODEL = {
       } as Bi,
       showRole: false,
       showWhy: true,
+      showForms: true,
+      stats: [] as FrontStat[],
       tag: { pt: 'Caixa hoje', en: 'Cash today' } as Bi,
       tone: 'cash' as const,
     },
@@ -395,6 +402,14 @@ export const MODEL = {
       } as Bi,
       showRole: true,
       showWhy: true,
+      // Rodada 4 (04/12/2026): no modal, o cartao "Como se desenha" sai e entram
+      // tres numeros da audiencia, no estilo das metricas do case.
+      showForms: false,
+      stats: [
+        { value: '15,5K', label: 'Instagram' },
+        { value: '120K', label: 'Facebook' },
+        { value: '100+', label: 'e-mail' },
+      ] as FrontStat[],
       tag: { pt: 'A aposta', en: 'The bet' } as Bi,
       tone: 'bet' as const,
     },
@@ -406,6 +421,8 @@ export const MODEL = {
       } as Bi,
       showRole: true,
       showWhy: true,
+      showForms: true,
+      stats: [] as FrontStat[],
       tag: { pt: 'Próximo motor', en: 'Next engine' } as Bi,
       tone: 'next' as const,
     },

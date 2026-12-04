@@ -348,10 +348,22 @@ function FrontPanel({
                 {item.why.pt}
               </p>
             ) : null}
-            <p className="p5-fp__field">
-              <span className="p3-label">Como se desenha</span>
-              {item.forms.pt}
-            </p>
+            {row.stats.length > 0 ? (
+              <div className="p5-fp__stats">
+                {row.stats.map((st) => (
+                  <div key={st.label} className="p5-fp__stat">
+                    <span className="p5-fp__sval">{st.value}</span>
+                    <span className="p5-fp__slab">{st.label}</span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+            {row.showForms ? (
+              <p className="p5-fp__field">
+                <span className="p3-label">Como se desenha</span>
+                {item.forms.pt}
+              </p>
+            ) : null}
           </div>
         </div>
       </div>
@@ -468,6 +480,37 @@ function FrontPanel({
         }
         .p5-fp__media { grid-area: media; width: 100%; min-width: 0; margin-top: 1.4rem; }
         .p5-fp__grid { grid-area: fields; width: 100%; display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 1.4rem; }
+        /* Rodada 4: numeros da frente, no estilo das metricas do case (.p5-case__metric). */
+        .p5-fp__stats {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: var(--tbf-space-2);
+        }
+        .p5-fp__stat {
+          display: flex;
+          flex-direction: column;
+          gap: 0.3rem;
+          min-width: 0;
+          padding: 0.6rem 0.7rem;
+          background: #050505;
+          border-radius: var(--tbf-radius-card);
+        }
+        .p5-fp__sval {
+          font-family: var(--tbf-font-family-display);
+          font-weight: 800;
+          font-size: clamp(1.1rem, 5vw, 1.4rem);
+          line-height: 1;
+          letter-spacing: -0.04em;
+          color: ${ACCENT};
+        }
+        .p5-fp__slab {
+          font-family: var(--tbf-font-family-body);
+          font-weight: 350;
+          font-size: 0.7rem;
+          line-height: 1.15;
+          color: rgba(240, 237, 230, 0.9);
+        }
         .p5-fp__field {
           margin: 0;
           padding: 0.8rem 0.9rem;
@@ -485,6 +528,10 @@ function FrontPanel({
           .p5-fp__body { padding: 0.6rem 3rem 2rem; }
           .p5-fp__grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
           .p5-fp__field { font-size: 1rem; padding: 1.1rem 1.2rem; }
+          .p5-fp__stats { gap: var(--tbf-space-3); }
+          .p5-fp__stat { padding: var(--tbf-space-3) var(--tbf-space-3); }
+          .p5-fp__sval { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
+          .p5-fp__slab { font-size: 0.8rem; }
           .p5-fp__role { font-size: 0.95rem; }
           .p5-fp__avatar { width: 5rem; height: 5rem; }
         }
