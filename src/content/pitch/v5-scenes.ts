@@ -364,19 +364,26 @@ export const MODEL = {
   rows: [
     {
       name: '.RUNWAY UNTD COLLECTIVE.',
+      // Rodada 3 (04/12/2026): era 'Colaborações e ativações com marcas de moda.'
       earns: {
-        pt: 'Colaborações e ativações com marcas de moda.',
-        en: 'Collaborations and activations with fashion brands.',
+        pt: 'Primeira label. laboratório de moda, cultura e comunidade.',
+        en: 'First label. a laboratory for fashion, culture and community.',
       } as Bi,
+      // No modal: sem a linha de papel embaixo do nome e sem o cartao "Por que existe".
+      showRole: false,
+      showWhy: false,
       tag: { pt: 'Credibilidade', en: 'Credibility' } as Bi,
       tone: 'next' as const,
     },
     {
       name: '.THE BRAZILIAN FACTORY.',
+      // Rodada 3 (04/12/2026): era 'Plano mensal de conteúdo e projetos criativos.'
       earns: {
-        pt: 'Plano mensal de conteúdo e projetos criativos.',
-        en: 'Monthly content plan and creative projects.',
+        pt: 'Ponta do iceberg.',
+        en: 'Tip of the iceberg.',
       } as Bi,
+      showRole: false,
+      showWhy: true,
       tag: { pt: 'Caixa hoje', en: 'Cash today' } as Bi,
       tone: 'cash' as const,
     },
@@ -386,6 +393,8 @@ export const MODEL = {
         pt: 'Mídia própria que vira produto próprio.',
         en: 'Owned media that becomes an owned product.',
       } as Bi,
+      showRole: true,
+      showWhy: true,
       tag: { pt: 'A aposta', en: 'The bet' } as Bi,
       tone: 'bet' as const,
     },
@@ -395,6 +404,8 @@ export const MODEL = {
         pt: 'Fee de crescimento: estratégia, conteúdo e ads.',
         en: 'Growth fee: strategy, content and ads.',
       } as Bi,
+      showRole: true,
+      showWhy: true,
       tag: { pt: 'Próximo motor', en: 'Next engine' } as Bi,
       tone: 'next' as const,
     },
@@ -559,10 +570,10 @@ export const OPENING = {
   // Escurecimento unico, o mesmo nas quatro telas da cena.
   dim: 0.55,
   steps: [
-    {
-      label: 'Na prática:',
-      text: 'Identificamos movimentações culturais/comerciais no mercado.\nE desenvolvemos propriedades intelectuais\ncomo resultado que acabam se tornando\nmarcas, produtos, experiências e negócios.',
-    },
+    // Rodada 3 (04/12/2026): o bloco "Na prática:" saiu. Texto antigo:
+    // 'Identificamos movimentações culturais/comerciais no mercado. E desenvolvemos
+    // propriedades intelectuais como resultado que acabam se tornando marcas,
+    // produtos, experiências e negócios.'
     { label: 'Em essência:', text: 'Transforma cultura em IP\ne IP em cultura.' },
     {
       label: 'Objetivo:',
@@ -604,3 +615,11 @@ export const VERAOZAO_STORIES = [
   '/images/pitch/v5/verao/05-2.webp',
   '/images/pitch/v5/verao/06.webp',
 ] as const
+
+// ─── Rodada 3 (04/12/2026) · CENA 04: o fecho ───────────────────────────────
+// Titulo unico e centralizado; QUEM PROCURAMOS vira um texto so, com a quebra do
+// fundador. O resto da cena segue de PARTNERSHIP_OPEN (v3-scenes.ts).
+export const CLOSE_V5 = {
+  title: 'LOOKING FOR NEW PARTNERS.',
+  seek: 'empresas já consolidadas\ndentro da indústria criativa.',
+}

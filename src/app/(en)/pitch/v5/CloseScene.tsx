@@ -16,7 +16,7 @@
 import { ACCENT, Kicker, PAPER, PitchReveal, S } from '@/components/DeckShell/DeckShell'
 import { PARTNERSHIP_OPEN } from '@/content/pitch/v3-scenes'
 import type { PartnerScene } from '@/content/pitch/v3-scenes'
-import { COMPANY } from '@/content/pitch/v5-scenes'
+import { CLOSE_V5, COMPANY } from '@/content/pitch/v5-scenes'
 
 export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerScene }) {
   const tbf = partner.sides.find((s) => s.who === '.TBF.') ?? partner.sides[1]
@@ -34,12 +34,9 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
     >
       <Kicker n="04" pt="Partners and Close" en="" />
 
-      <PitchReveal delay={100} slot="head">
-        <h2 className="p3-h2 p3-h2--md">
-          {partner.question.pt[0]}
-          <br />
-          {partner.question.pt[1]}
-        </h2>
+      <PitchReveal delay={100} slot="head" style={{ width: '100%', maxWidth: 'none', textAlign: 'center' }}>
+        {/* Rodada 3 (04/12/2026): a pergunta virou o titulo do fundador, centralizado. */}
+        <h2 className="p3-h2 p3-h2--md p5-cl__title">{CLOSE_V5.title}</h2>
       </PitchReveal>
 
       <div className="p5-cl__cols">
@@ -47,13 +44,18 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
           <PitchReveal key={side.who} delay={200 + ci * 90}>
             <div className={`p5-cl__col p5-cl__col--${tone}`}>
               <p className="p5-cl__who">{side.who}</p>
-              <ul className="p5-cl__list">
-                {side.lines.map((l) => (
-                  <li key={l.pt} className="p5-cl__li">
-                    {l.pt}
-                  </li>
-                ))}
-              </ul>
+              {side === seek ? (
+                // Rodada 3: um texto so, com a quebra fixa do fundador.
+                <p className="p5-cl__li p5-cl__seek">{CLOSE_V5.seek}</p>
+              ) : (
+                <ul className="p5-cl__list">
+                  {side.lines.map((l) => (
+                    <li key={l.pt} className="p5-cl__li">
+                      {l.pt}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </PitchReveal>
         ))}
@@ -97,6 +99,8 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
           --p4cl-sm: calc(var(--p3-gap) * 1.25);
           --p4cl-lg: calc(var(--p3-gap-lg) * 0.75);
         }
+        .p5-cl__title { width: 100%; max-width: none; margin-inline: auto; text-align: center; }
+        .p5-cl__seek { margin: 0; white-space: pre-line; }
         .p5-cl__cols {
           position: relative;
           z-index: 1;

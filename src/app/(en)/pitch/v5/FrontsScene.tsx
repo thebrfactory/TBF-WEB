@@ -307,9 +307,11 @@ function FrontPanel({
               <p className="p3-portfolio-name p5-fp__name" style={{ color: PAPER }}>
                 {item.name}
               </p>
-              <p className="p5-fp__role">
-                {item.role.pt}
-              </p>
+              {row.showRole ? (
+                <p className="p5-fp__role">
+                  {item.role.pt}
+                </p>
+              ) : null}
             </div>
           </div>
 
@@ -340,10 +342,12 @@ function FrontPanel({
           ) : null}
 
           <div className="p5-fp__grid">
-            <p className="p5-fp__field">
-              <span className="p3-label">Por que existe</span>
-              {item.why.pt}
-            </p>
+            {row.showWhy ? (
+              <p className="p5-fp__field">
+                <span className="p3-label">Por que existe</span>
+                {item.why.pt}
+              </p>
+            ) : null}
             <p className="p5-fp__field">
               <span className="p3-label">Como se desenha</span>
               {item.forms.pt}
