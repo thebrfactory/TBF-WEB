@@ -23,17 +23,17 @@ import type { Bi } from './v3-scenes'
 // para a 04), a cena "como cada vertical ganha" (virou papel de cada frente na 05)
 // e a cena "o que construimos juntos" (os marcos foram para a 07).
 // Sem captacao, sem valor, sem equity, sem numero de receita ou cliente.
+// Rodada 04/12/2026: o fundador e a abertura viraram UMA cena (a 01, bio primeiro,
+// um toque e entra a casa); a antiga 03 (pergunta e referencia) saiu. Quatro cenas.
 export const SCENES_V5 = [
   { id: 'cena-00', pt: 'Cover', en: 'Cover', n: '00' },
   { id: 'cena-01', pt: 'The Founder', en: 'The Founder', n: '01' },
-  { id: 'cena-02', pt: 'WTF is TBF?', en: 'WTF is TBF?', n: '02' },
-  { id: 'cena-03', pt: 'Question and Reference', en: 'Question and Reference', n: '03' },
-  { id: 'cena-04', pt: 'From Culture to Business', en: 'From Culture to Business', n: '04' },
-  { id: 'cena-05', pt: 'Selected Case', en: 'Selected Case', n: '05' },
-  { id: 'cena-06', pt: 'Partners and Close', en: 'Partners and Close', n: '06' },
+  { id: 'cena-02', pt: 'From Culture to Business', en: 'From Culture to Business', n: '02' },
+  { id: 'cena-03', pt: 'Selected Case', en: 'Selected Case', n: '03' },
+  { id: 'cena-04', pt: 'Partners and Close', en: 'Partners and Close', n: '04' },
 ] as const
 
-export const TOTAL_V5 = '06'
+export const TOTAL_V5 = '04'
 
 // ─── Timer ───────────────────────────────────────────────────────────────────
 export const TIMER_SECONDS = 10 * 60
@@ -256,6 +256,8 @@ export const VERTICAL_STORIES: Record<string, VerticalStory> = {
 // (a linha de tabela do regime saiu para a cena caber em 390px sem tocar o passador).
 export const COMPANY = {
   legalName: '.TBF. inc',
+  // Rodada 04/12/2026: linha de destaque do fecho, como o fundador escreveu.
+  tagline: 'BOOTSTRAP I.S. COMPANY',
   regime: 'INOVA SIMPLES',
   cnpj: '61.360.565/0001-74',
   address: 'Rua Pamplona 145, Jardim Paulista, São Paulo, SP, 01405-900',
@@ -551,7 +553,9 @@ export const THESIS_MARKET = {
 export const OPENING = {
   coverLabel: 'WTF is TBF?',
   coverText: 'uma empresa de desenvolvimento de propriedades intelectuais e negócios culturais.',
-  hint: 'TAP 2 CONTINUE',
+  // Rotulo da primeira tela (so a bio do fundador), antes do toque.
+  bioLabel: 'The Founder',
+  hint: 'TAP TO CONTINUE',
   // Escurecimento unico, o mesmo nas quatro telas da cena.
   dim: 0.55,
   steps: [
@@ -575,3 +579,28 @@ export const CASE_V5 = {
   line: 'quando a temporada de verão passa a ser um lifestyle.',
   clientLogoColor: '/images/pitch/v5/odecasa-logo-color.webp',
 }
+
+// ─── Rodada 04/12/2026 · CENA 03: as pecas da campanha, como vieram ─────────
+// 9:16, uma por quadro, texto ja no arquivo (TAV05, VERAOZAO 26/01. PECAS/PITCH).
+// Ordem: as duas capas, depois 01 a 06 com as variantes.
+export const VERAOZAO_STORIES = [
+  '/images/pitch/v5/verao/capa1.webp',
+  '/images/pitch/v5/verao/capa4.webp',
+  '/images/pitch/v5/verao/01.webp',
+  '/images/pitch/v5/verao/01-2.webp',
+  '/images/pitch/v5/verao/01-3.webp',
+  '/images/pitch/v5/verao/02.webp',
+  '/images/pitch/v5/verao/02-2.webp',
+  '/images/pitch/v5/verao/02-3.webp',
+  '/images/pitch/v5/verao/02-4.webp',
+  '/images/pitch/v5/verao/03.webp',
+  '/images/pitch/v5/verao/03-2.webp',
+  '/images/pitch/v5/verao/03-3.webp',
+  '/images/pitch/v5/verao/03-4.webp',
+  '/images/pitch/v5/verao/04.webp',
+  '/images/pitch/v5/verao/04-2.webp',
+  '/images/pitch/v5/verao/04-3.webp',
+  '/images/pitch/v5/verao/05.webp',
+  '/images/pitch/v5/verao/05-2.webp',
+  '/images/pitch/v5/verao/06.webp',
+] as const

@@ -1,12 +1,15 @@
 'use client'
 
 // =============================================================================
-// PITCH 5.0 · CENA 02: WTF IS TBF? (pedido do fundador, CHANGES #01 PITCH)
-// A cena tem 4 telas, trocadas por toque (ou Enter e Espaco no indicador):
-//   0 capa:      "WTF is TBF?" + a definicao da casa
-//   1 Na pratica
-//   2 Em essencia
-//   3 Objetivo
+// PITCH 5.0 · CENA 01: O FUNDADOR + WTF IS TBF? (rodada 04/12/2026: as antigas
+// cenas 01 e 02 viraram uma). 5 telas, trocadas por toque (ou Enter e Espaco):
+//   0 bio:       so o bloco do fundador (retrato, nome, papel, momento da casa)
+//   1 capa:      .THE BRAZILIAN FACTORY. + a definicao da casa, a direita
+//   2 Na pratica
+//   3 Em essencia
+//   4 Objetivo
+// Da tela 1 em diante todo texto alinha a direita, na fonte da definicao
+// (display, peso 100), como o fundador pediu.
 // O rotulo pequeno e branco no canto superior esquerdo muda a cada tela. O
 // fundo e o MESMO nas quatro (video escurecido por uma camada fixa), e depois do
 // ultimo toque volta a capa. A pergunta, as duas perguntas e a cadeia (antiga
@@ -15,24 +18,40 @@
 // Mobile-first, prefixo `.p5-th`.
 // =============================================================================
 
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ACCENT, EASE, PAPER, PitchReveal, S } from '@/components/DeckShell/DeckShell'
 import { ARGUMENT } from '@/content/pitch/v3-scenes'
 import { OPENING } from '@/content/pitch/v5-scenes'
 
-const SCREENS = OPENING.steps.length + 1
+// bio + capa + os passos
+const SCREENS = OPENING.steps.length + 2
 
-export function OpeningScene({ background, cover }: { background: ReactNode; cover: ReactNode }) {
+export function OpeningScene({ background, bio, cover }: { background: ReactNode; bio: ReactNode; cover: ReactNode }) {
   const [screen, setScreen] = useState(0)
+  // O indicador mora no rodape da cena; com a cena seguinte na tela, a faixa acima
+  // do letreiro ainda mostra o fim desta, e ele vazava la (QA 04/12/2026). So
+  // aparece com a cena na tela.
+  const sectionRef = useRef<HTMLElement>(null)
+  const [inView, setInView] = useState(true)
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.intersectionRatio >= 0.5), { threshold: [0, 0.5, 1] })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const advance = () => setScreen((n) => (n + 1) % SCREENS)
-  const open = screen > 0
-  const label = screen === 0 ? OPENING.coverLabel : OPENING.steps[screen - 1].label
+  const bioOn = screen === 0
+  const coverOn = screen === 1
+  const label =
+    screen === 0 ? OPENING.bioLabel : screen === 1 ? OPENING.coverLabel : OPENING.steps[screen - 2].label
 
   return (
     <section
-      id="cena-02"
+      id="cena-01"
+      ref={sectionRef}
       style={{ ...S, justifyContent: 'flex-end', padding: 0, background: '#000000' }}
-      aria-label="WTF is TBF?"
+      aria-label="The Founder and WTF is TBF?"
     >
       {background}
       <div className="p5-th__dim" aria-hidden="true" />
@@ -40,7 +59,7 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
       <div className="p3-kicker-slot">
         <PitchReveal delay={0}>
           <p className="p3-kicker">
-            <span className="p3-kicker__n">02</span>
+            <span className="p3-kicker__n">01</span>
             <span key={label} className="p5-th__label">
               {label}
             </span>
@@ -48,23 +67,38 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
         </PitchReveal>
       </div>
 
-      <div className={`p5-th__cover${open ? ' p5-th__cover--off' : ''}`} aria-hidden={open} inert={open}>
-        {cover}
+      <div className="p5-th__stack">
+        <div className={`p5-th__cover${bioOn ? '' : ' p5-th__cover--off'}`} aria-hidden={!bioOn} inert={!bioOn}>
+          {bio}
+        </div>
+        <div
+          className={`p5-th__cover p5-th__cover--right${coverOn ? '' : ' p5-th__cover--off'}`}
+          aria-hidden={!coverOn}
+          inert={!coverOn}
+        >
+          {cover}
+        </div>
       </div>
 
       <div className="p5-th__layer" aria-live="polite">
         {OPENING.steps.map((st, i) => (
           <p
             key={st.label}
-            className={`p5-th__text${screen === i + 1 ? ' p5-th__text--on' : ''}`}
-            aria-hidden={screen !== i + 1}
+            className={`p5-th__text${screen === i + 2 ? ' p5-th__text--on' : ''}`}
+            aria-hidden={screen !== i + 2}
           >
             {st.text}
           </p>
         ))}
       </div>
 
-      <button type="button" className="p5-th__hint" onClick={advance} aria-label="Tap to continue">
+      <button
+        type="button"
+        className={`p5-th__hint${inView ? '' : ' p5-th__hint--off'}`}
+        onClick={advance}
+        aria-label="Tap to continue"
+        tabIndex={inView ? 0 : -1}
+      >
         <span className="p5-th__dots" aria-hidden="true">
           {Array.from({ length: SCREENS }, (_, i) => (
             <span key={i} className={`p5-th__dot${i <= screen ? ' p5-th__dot--on' : ''}`} />
@@ -90,6 +124,12 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
           animation: p5-th-in 600ms ${EASE} both;
         }
         @keyframes p5-th-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        /* Bio e capa no mesmo lugar (grid 1/1): a troca nao mexe na altura da cena. */
+        .p5-th__stack { position: relative; z-index: 1; display: grid; }
+        .p5-th__stack > .p5-th__cover { grid-area: 1 / 1; align-self: end; }
+        .p5-th__cover--right { text-align: right; }
+        .p5-th__cover--right .p3-cover-wordmark { margin-left: auto; }
+        .p5-th__cover--right .p5-cover-headline { margin-left: auto; margin-bottom: 0; }
         .p5-th__cover {
           position: relative;
           z-index: 1;
@@ -107,6 +147,7 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
           z-index: 2;
           display: grid;
           align-items: center;
+          justify-items: end;
           padding-inline: var(--p3-pad-x);
           padding-top: var(--p3-kicker-reserve);
           padding-bottom: var(--p3-foot);
@@ -117,11 +158,13 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
           grid-area: 1 / 1;
           margin: 0;
           max-width: var(--p3-measure-wide);
+          text-align: right;
+          /* Mesma fonte da definicao da casa (.p3-cover-headline + .p5-cover-headline). */
           font-family: var(--tbf-font-family-display);
-          font-weight: 800;
-          font-size: clamp(1.3rem, 6.4vw, 2.6rem);
-          line-height: 1.12;
-          letter-spacing: -0.03em;
+          font-weight: 100;
+          font-size: clamp(1.25rem, 5.6vw, 2.6rem);
+          line-height: 1.02;
+          letter-spacing: -0.015em;
           color: ${PAPER};
           opacity: 0;
           transform: translateY(12px);
@@ -150,6 +193,8 @@ export function OpeningScene({ background, cover }: { background: ReactNode; cov
           color: ${ACCENT};
           -webkit-tap-highlight-color: transparent;
         }
+        .p5-th__hint { transition: opacity 300ms ${EASE}, visibility 0s linear 0s; }
+        .p5-th__hint--off { opacity: 0; visibility: hidden; transition: opacity 200ms ${EASE}, visibility 0s linear 200ms; }
         .p5-th__dots { display: inline-flex; gap: 0.25rem; }
         .p5-th__dot {
           width: 0.4rem;

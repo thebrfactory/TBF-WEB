@@ -1,7 +1,7 @@
 'use client'
 
 // =============================================================================
-// PITCH 5.0 · CENA 06: PARCEIROS E FECHO (rodada 23/10/2026)
+// PITCH 5.0 · CENA 04 (era 06): PARCEIROS E FECHO (rodada 23/10/2026)
 // Fundiu "O que construimos juntos" (09) no fecho (10). Layout da cena 06 do
 // pitch v3 (pedido do fundador): duas colunas, a .TBF. a ESQUERDA (ela e quem
 // chama parceiros) e QUEM PROCURAMOS a direita. Rodada 26/10 tarde: saiu o bloco de
@@ -28,11 +28,11 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
 
   return (
     <section
-      id="cena-06"
+      id="cena-04"
       style={{ ...S, height: 'auto', minHeight: S.height, background: '#000000', paddingBottom: 'calc(var(--p3-foot) + 1rem)' }}
       aria-label="Partners and Close"
     >
-      <Kicker n="06" pt="Partners and Close" en="" />
+      <Kicker n="04" pt="Partners and Close" en="" />
 
       <PitchReveal delay={100} slot="head">
         <h2 className="p3-h2 p3-h2--md">
@@ -63,6 +63,8 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
         {/* 5.0: saiu a frase "O Brasil ja exporta cultura..." e os tres botoes (image-4 do pedido). */}
         <PitchReveal delay={620}>
           <div className="p5-cl__co">
+            {/* Rodada 04/12/2026: a linha de destaque, no estilo do numero do CNPJ e do titulo. */}
+            <p className="p5-cl__tag">{COMPANY.tagline}</p>
             <p className="p5-cl__cnpj">
               <span className="p5-cl__cnpj-l">{COMPANY.legalName} · CNPJ</span>
               <span className="p5-cl__cnpj-n">{COMPANY.cnpj}</span>
@@ -88,7 +90,7 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
              lg  entre blocos (titulo, cartoes, frase, botoes, empresa)
            Antes os blocos se tocavam (de 7 a 17px entre eles) e sobravam 170px
            vazios no fim da cena em 1440x900. */
-        #cena-06 {
+        #cena-04 {
           --p4cl-xs: 0.6rem;
           /* Celular (390x844): a cena cabe na tela e o endereco para 24px acima do
              passador, entao os degraus saem um terco menores que no desktop. */
@@ -157,6 +159,17 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
           align-items: center;
           gap: calc(var(--p3-gap) * 0.8);
         }
+        .p5-cl__tag {
+          margin: 0;
+          flex-basis: 100%;
+          text-align: center;
+          font-family: var(--tbf-font-family-display);
+          font-weight: 800;
+          font-size: 1.2rem;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+          color: ${ACCENT};
+        }
         .p5-cl__cnpj { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
         .p5-cl__cnpj-l {
           font-family: var(--tbf-font-family-printed);
@@ -210,6 +223,7 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
           .p5-cl__co { gap: var(--p4cl-sm) 3rem; flex-direction: row; flex-wrap: wrap; justify-content: center; }
           .p5-cl__cnpj-l { font-size: 0.72rem; }
           .p5-cl__cnpj-n { font-size: 1.45rem; }
+          .p5-cl__tag { font-size: 1.6rem; }
           .p5-cl__inova { flex-direction: row; text-align: left; align-items: center; gap: 0.8rem; font-size: 0.9rem; max-width: 34rem; }
           .p5-cl__inova .p3-en { font-size: 0.76rem; }
           .p5-cl__badge { font-size: 0.7rem; flex: none; }
@@ -217,7 +231,7 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
         }
         /* Desktop (1024+): os degraus inteiros, um terco maiores que no celular. */
         @media (min-width: 1024px) {
-          #cena-06 {
+          #cena-04 {
             --p4cl-sm: calc(var(--p3-gap) * 1.5);
             --p4cl-lg: var(--p3-gap-lg);
           }
@@ -226,7 +240,7 @@ export function CloseScene({ partner = PARTNERSHIP_OPEN }: { partner?: PartnerSc
            cena continua inteira na tela. Abaixo de 740px de altura nem assim ela
            cabe, e a frase final sai (era a regra de antes, que valia ate 960px). */
         @media (min-width: 768px) and (max-height: 860px) {
-          #cena-06 {
+          #cena-04 {
             --p4cl-sm: calc(var(--p3-gap) * 1.2);
             --p4cl-lg: calc(var(--p3-gap-lg) * 0.6);
           }

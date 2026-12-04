@@ -527,14 +527,60 @@ export function FrontsScene() {
   )
   const closePanel = useCallback(() => setOpen(null), [])
 
+  // Rodada 04/12/2026: a .TBF. no topo, e dela uma ramificacao (linha fina) para as
+  // tres verticais. O indice continua o de FRONTS (painel e stories dependem dele).
+  const renderRow = (f: Front, i: number, delay: number) => (
+    <PitchReveal delay={delay}>
+      <div
+        ref={(el) => {
+          rowRefs.current[i] = el
+        }}
+        className={`p5-fr__row p5-fr__row--${f.row.tone}`}
+      >
+        <button
+          type="button"
+          className="p5-fr__hit"
+          aria-haspopup="dialog"
+          aria-label={`Open details: ${f.row.name}`}
+          onClick={() => {
+            const el = rowRefs.current[i]
+            if (el) setOpen({ i, from: el.getBoundingClientRect() })
+          }}
+        />
+        <span className="p5-fr__ring">
+          <StoryRing
+            cover={f.story.avatar}
+            alt={f.row.name}
+            size={44}
+            ariaLabel={`Open stories: ${f.row.name}`}
+            onClick={() => setStory(i)}
+          />
+        </span>
+        <div className="p5-fr__main">
+          <p className="p5-fr__top">
+            <span className="p5-fr__name">{f.row.name}</span>
+            <span className="p5-fr__tag">
+              {f.row.tag.pt}
+            </span>
+          </p>
+        </div>
+        <span className="p5-fr__plus" aria-hidden="true">
+          +
+        </span>
+      </div>
+    </PitchReveal>
+  )
+  const rootI = FRONTS.findIndex((f) => f.row.name === '.THE BRAZILIAN FACTORY.')
+  const kids = FRONTS.map((f, i) => ({ f, i })).filter(({ i }) => i !== rootI)
+
   return (
     <section
-      id="cena-04"
+      id="cena-02"
       ref={sceneRef}
       style={{ ...S, background: '#000000' }}
       aria-label="From Culture to Business"
     >
-      <Kicker n="04" pt="From Culture to Business" en="" />
+      <Kicker n="02" pt="From Culture to Business" en="" />
 
       <PitchReveal delay={100} slot="head">
         <h2 className="p3-h2 p3-h2--md">
@@ -544,51 +590,17 @@ export function FrontsScene() {
         </h2>
       </PitchReveal>
 
-      <ol className="p5-fr">
-        {FRONTS.map((f, i) => (
-          <li key={f.row.name} className="p5-fr__li">
-            <PitchReveal delay={220 + i * 80}>
-              <div
-                ref={(el) => {
-                  rowRefs.current[i] = el
-                }}
-                className={`p5-fr__row p5-fr__row--${f.row.tone}`}
-              >
-                <button
-                  type="button"
-                  className="p5-fr__hit"
-                  aria-haspopup="dialog"
-                  aria-label={`Open details: ${f.row.name}`}
-                  onClick={() => {
-                    const el = rowRefs.current[i]
-                    if (el) setOpen({ i, from: el.getBoundingClientRect() })
-                  }}
-                />
-                <span className="p5-fr__ring">
-                  <StoryRing
-                    cover={f.story.avatar}
-                    alt={f.row.name}
-                    size={44}
-                    ariaLabel={`Open stories: ${f.row.name}`}
-                    onClick={() => setStory(i)}
-                  />
-                </span>
-                <div className="p5-fr__main">
-                  <p className="p5-fr__top">
-                    <span className="p5-fr__name">{f.row.name}</span>
-                    <span className="p5-fr__tag">
-                      {f.row.tag.pt}
-                    </span>
-                  </p>
-                </div>
-                <span className="p5-fr__plus" aria-hidden="true">
-                  +
-                </span>
-              </div>
-            </PitchReveal>
-          </li>
-        ))}
-      </ol>
+      <div className="p5-fr">
+        {rootI >= 0 ? <div className="p5-fr__root">{renderRow(FRONTS[rootI], rootI, 220)}</div> : null}
+        <ol className="p5-fr__kids">
+          {kids.map(({ f, i }, k) => (
+            <li key={f.row.name} className="p5-fr__li">
+              <span className="p5-fr__tip" aria-hidden="true" />
+              {renderRow(f, i, 320 + k * 80)}
+            </li>
+          ))}
+        </ol>
+      </div>
 
       {open ? (
         <FrontPanel
@@ -616,15 +628,59 @@ export function FrontsScene() {
         .p5-fr {
           position: relative;
           z-index: 1;
-          list-style: none;
           margin: var(--p3-gap-sm) 0 0;
-          padding: 0;
           display: flex;
           flex-direction: column;
-          gap: 0.4rem;
           max-width: var(--p3-inner);
+          --p5-fr-branch: 1.1rem;
+          --p5-fr-gap: 0.4rem;
+          --p5-fr-line: rgba(240, 237, 230, 0.4);
         }
-        .p5-fr__li { display: block; }
+        /* A ramificacao: tronco vertical que nasce embaixo da .TBF. e um galho fino
+           para cada vertical, com a ponta de seta minima (dois tracos de 1px). */
+        .p5-fr__kids {
+          list-style: none;
+          margin: 0;
+          padding: var(--p5-fr-gap) 0 0 var(--p5-fr-branch);
+          /* O tronco cai do centro do anel da .TBF. (recuo da linha + metade do anel). */
+          margin-left: calc(0.7rem + 22px);
+          display: flex;
+          flex-direction: column;
+          gap: var(--p5-fr-gap);
+        }
+        .p5-fr__li { position: relative; display: block; }
+        .p5-fr__li::before {
+          content: '';
+          position: absolute;
+          left: calc(var(--p5-fr-branch) * -1);
+          top: calc(var(--p5-fr-gap) * -1);
+          bottom: calc(var(--p5-fr-gap) * -1);
+          border-left: 1px solid var(--p5-fr-line);
+          pointer-events: none;
+        }
+        .p5-fr__li:first-child::before { top: calc(var(--p5-fr-gap) * -1); }
+        .p5-fr__li:last-child::before { bottom: 50%; }
+        .p5-fr__li::after {
+          content: '';
+          position: absolute;
+          left: calc(var(--p5-fr-branch) * -1);
+          top: 50%;
+          width: calc(var(--p5-fr-branch) - 0.2rem);
+          height: 0;
+          border-top: 1px solid var(--p5-fr-line);
+          pointer-events: none;
+        }
+        .p5-fr__tip {
+          position: absolute;
+          left: -0.48rem;
+          top: 50%;
+          width: 0.36rem;
+          height: 0.36rem;
+          border-top: 1px solid var(--p5-fr-line);
+          border-right: 1px solid var(--p5-fr-line);
+          transform: translateY(-50%) rotate(45deg);
+          pointer-events: none;
+        }
         .p5-fr__row {
           position: relative;
           display: flex;
@@ -692,7 +748,8 @@ export function FrontsScene() {
           pointer-events: none;
         }
         @media (min-width: 768px) {
-          .p5-fr { gap: 0.6rem; max-width: 60rem; margin-top: var(--p3-gap); }
+          .p5-fr { --p5-fr-gap: 0.6rem; --p5-fr-branch: 1.6rem; max-width: 60rem; margin-top: var(--p3-gap); }
+          .p5-fr__kids { margin-left: calc(0.9rem + 22px); }
           .p5-fr__row { min-height: 4.4rem; padding: 0.8rem 1.1rem 0.8rem 0.9rem; gap: 1.1rem; }
           .p5-fr__name { font-size: 1.15rem; }
           .p5-fr__tag { font-size: 0.72rem; }

@@ -23,21 +23,18 @@
 // =============================================================================
 
 import { MetaPitchEvent } from '@/components/Analytics/MetaEvent'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { TbfLink as Link } from '@/components/TbfLink/TbfLink'
-import { PressLogosCarousel } from '../v1/PressLogosCarousel'
 import { HeroVideo } from '@/components/HeroVideo/HeroVideo'
 import { V5Cover } from './V5Cover'
 import { Ticker } from '@/components/Ticker/Ticker'
 import { TbfWordmark } from '../v3/TbfWordmark'
 import { DeckTimer } from './DeckTimer'
 import { StoryPlayer } from '@/components/StoryPlayer/StoryPlayer'
-// O anel abre o StoryPlayer, o layout padrao de stories da .TBF. (regra 4: apontar, nao copiar).
-import { StoryRing } from '@/components/tavaristico/StoryRing'
-import { COVER, REFERENCE, CASE } from '@/content/pitch/v3-scenes'
-import { SCENES_V5, TOTAL_V5, FOUNDER, VERAOZAO_METRICS, VERAOZAO_REEL, OPENING, CASE_V5 } from '@/content/pitch/v5-scenes'
-import { OpeningScene, QuestionPanel } from './ThesisScene'
+import { CASE } from '@/content/pitch/v3-scenes'
+import { SCENES_V5, TOTAL_V5, FOUNDER, VERAOZAO_METRICS, VERAOZAO_REEL, VERAOZAO_STORIES, OPENING, CASE_V5 } from '@/content/pitch/v5-scenes'
+import { OpeningScene } from './ThesisScene'
 import { FrontsScene } from './FrontsScene'
 import { CloseScene } from './CloseScene'
 // ─── O casco do formato mora fora deste arquivo ──────────────────────────────
@@ -67,74 +64,8 @@ const EDITORIAL_VIDEO = {
   mobile: { av1: '/videos/editorial-mobile.av1.mp4', h264: '/videos/editorial-mobile.mp4' },
 }
 
-// ─── Mosaico do fundador (cena-01): esteira vertical, MESMA velocidade em todas ─
-// Rodada 29/10 (CHANGES #01, itens 133 a 137). Pedido: "deixe todas essas peças na
-// mesma velocidade". Velocidade em px/s é altura do laço ÷ duração; com a duração igual
-// e laços de alturas diferentes, cada coluna andava num ritmo (61 a 78 px/s no desktop).
-// Agora a duração de CADA coluna sai da altura do laço dela: `--p5-dur` = laço ÷
-// REEL_PX_PER_S, medida no navegador porque o laço depende da largura da coluna, que muda
-// com a tela. Sentido de cada coluna e defasagem entre elas ficam no CSS (`--p5-phase`).
-//
-// O laço é UMA cópia da lista. O trilho leva REEL_COPIES cópias e anda de 0 a uma cópia
-// (-100% / REEL_COPIES), então a volta fecha sem emenda. O vão aparece quando a janela da
-// coluna passa de (REEL_COPIES - 1) laços; com 3 cópias a janela pode ter até 2 laços.
-// Medido: ela ocupa 18% de um laço no celular (390x664), 40% no desktop (1440x900) e 113%
-// num tablet em pé (768x1024), onde duas cópias já abririam vão no fim do laço.
-// Sem a medição (antes de montar) vale o 24s do CSS, igual para todas.
-const REEL_PX_PER_S = 68
-const REEL_COPIES = 3
-
-function FounderReel() {
-  const gridRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return
-    const tune = () => {
-      grid.querySelectorAll<HTMLElement>('.p5-reel__track').forEach((track) => {
-        const height = parseFloat(getComputedStyle(track).height)
-        // Coluna escondida no celular (display: none) não tem altura: fica no 24s do CSS
-        // e é medida quando a grade mudar de largura e ela aparecer.
-        if (!height) return
-        track.style.setProperty('--p5-dur', `${(height / REEL_COPIES / REEL_PX_PER_S).toFixed(3)}s`)
-      })
-    }
-    tune()
-    const ro = new ResizeObserver(tune)
-    ro.observe(grid)
-    return () => ro.disconnect()
-  }, [])
-
-  return (
-    <div className="p5-reel" aria-hidden="true">
-      <div className="p5-reel__grid" ref={gridRef}>
-        {FOUNDER.reel.map((col, ci) => (
-          <div key={ci} className={`p5-reel__col p5-reel__col--${ci}`}>
-            <div className="p5-reel__track" style={{ '--p5-copies': REEL_COPIES } as React.CSSProperties}>
-              {Array.from({ length: REEL_COPIES }, (_, copy) => (
-                <Fragment key={copy}>
-                  {col.map((t, i) => (
-                    <div key={t.src} className="p5-reel__tile" style={{ aspectRatio: t.ar }}>
-                      <Image
-                        src={t.src}
-                        alt=""
-                        fill
-                        sizes="(max-width: 767px) 38vw, 20vw"
-                        quality={90}
-                        className="p5-reel__img"
-                        loading={copy === 0 && i < 4 ? 'eager' : 'lazy'}
-                      />
-                    </div>
-                  ))}
-                </Fragment>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+// O mosaico do fundador (FounderReel) saiu na rodada 04/12/2026 com o resto da
+// antiga cena 01; o CSS .p5-reel ficou sem uso e pode ser arquivado.
 
 // ─── Cartão de portfólio expansível (cena-05) ────────────────────────────────
 // Cada propriedade mostra nome + papel na primeira leitura. Por que e formas
@@ -169,7 +100,8 @@ function FounderReel() {
 // carregadas; só a visibilidade muda. Com prefers-reduced-motion, fica na primeira.
 const CASE_CUT_MS = 2400
 function CaseFilm() {
-  const frames = CASE.media
+  // Rodada 04/12/2026: as pecas novas da pasta PITCH (VERAOZAO_STORIES), como vieram.
+  const frames = VERAOZAO_STORIES
   const [i, setI] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -181,10 +113,10 @@ function CaseFilm() {
   // porque quem manda na largura dele é a grade, não o conteúdo.
   return (
     <div className="p5-case__video" role="img" aria-label={VERAOZAO_REEL.alt.pt}>
-      {frames.map((m, idx) => (
+      {frames.map((src, idx) => (
         <Image
-          key={m.src}
-          src={m.src}
+          key={src}
+          src={src}
           alt=""
           fill
           sizes="(max-width: 767px) 54vw, 30vw"
@@ -240,65 +172,11 @@ export function PitchV5Client() {
           geometria do deck não muda, ela só passa a valer de verdade. */}
       <Ticker />
 
-      {/* ── CENA 01 · O FUNDADOR (novo na 4.0) ─────────────────────────────────
-             Primeira cena depois da capa: quem está por trás. Só fato já
-             publicado (ver `v5-scenes.ts`). O retrato é o mesmo de
-             /creators/tavaristico, em círculo como os retratos do deck. */}
-      <section id="cena-01" style={{ ...S, background: '#000000' }} aria-label="The Founder">
-        <Kicker n="01" pt="The Founder" en="" />
-
-        <PitchReveal delay={100} slot="head">
-          <h2 className="p3-h2 p3-h2--md p5-founder__title">
-            {FOUNDER.headline.en[0]} {FOUNDER.headline.en[1]}
-          </h2>
-        </PitchReveal>
-
-        <div className="p5-founder">
-          <PitchReveal delay={200}>
-            <div className="p5-founder__info">
-              <div className="p5-founder__id">
-                <Image
-                  src={FOUNDER.portrait}
-                  alt={FOUNDER.alt}
-                  width={400}
-                  height={400}
-                  sizes="(max-width: 767px) 18vw, 8vw"
-                  className="p5-founder__img"
-                />
-                <div>
-                  <p className="p5-founder__name" style={{ color: PAPER }}>
-                    {FOUNDER.name}
-                  </p>
-                  <p className="p5-founder__alias" style={{ color: ACCENT }}>
-                    {FOUNDER.alias}
-                  </p>
-                  <p className="p3-item-desc">{FOUNDER.role.en}</p>
-                </div>
-              </div>
-              {/* O momento da casa: rotulo em bold, a linha do meio em medium, a ultima em light. */}
-              <p className="p5-founder__moment">
-                <span className="p5-founder__m-label">{FOUNDER.moment.label}</span>
-                <span className="p5-founder__m-mid">{FOUNDER.moment.lines[0]}</span>
-                <span className="p5-founder__m-light">{FOUNDER.moment.lines[1]}</span>
-              </p>
-              <ul className="p5-founder__disc">
-                {FOUNDER.disciplines.map((d) => (
-                  <li key={d.en} className="p5-founder__chip">
-                    {d.en}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </PitchReveal>
-
-          {/* O PORTFÓLIO EM MOVIMENTO (ver `FounderReel`, acima). Decorativo (aria-hidden). */}
-          <PitchReveal delay={320} style={{ minHeight: 0, height: '100%' }}>
-            <FounderReel />
-          </PitchReveal>
-        </div>
-      </section>
-
-      {/* ── CENA 02 · ABERTURA ────────────────────────────────────────────────────
+      {/* ── CENA 01 · O FUNDADOR + ABERTURA (rodada 04/12/2026) ─────────────────
+             A cena do fundador e a abertura viraram uma: abre so com o bloco de
+             bio (retrato, nome, papel, momento da casa); um toque e entra a casa.
+             O titulo, as disciplinas e o mosaico do fundador sairam.
+             Abaixo, o texto da antiga CENA 02 · ABERTURA ────────────────────────────────────────────────────
              As duas telas antigas (o hero da home + a Abertura) viraram uma:
              o vídeo editorial dá a presença, o letreiro do fundador dá a
              frase, e Culture™ mora aqui, onde o direcionamento pede que
@@ -322,6 +200,38 @@ export function PitchV5Client() {
 
           </>
         }
+        bio={
+          <div className="p5-bio">
+            <div className="p5-founder__info">
+              <div className="p5-founder__id">
+                <Image
+                  src={FOUNDER.portrait}
+                  alt={FOUNDER.alt}
+                  width={400}
+                  height={400}
+                  sizes="(max-width: 767px) 18vw, 8vw"
+                  priority
+                  className="p5-founder__img"
+                />
+                <div>
+                  <p className="p5-founder__name" style={{ color: PAPER }}>
+                    {FOUNDER.name}
+                  </p>
+                  <p className="p5-founder__alias" style={{ color: ACCENT }}>
+                    {FOUNDER.alias}
+                  </p>
+                  <p className="p3-item-desc">{FOUNDER.role.en}</p>
+                </div>
+              </div>
+              {/* O momento da casa: rotulo em bold, a linha do meio em medium, a ultima em light. */}
+              <p className="p5-founder__moment">
+                <span className="p5-founder__m-label">{FOUNDER.moment.label}</span>
+                <span className="p5-founder__m-mid">{FOUNDER.moment.lines[0]}</span>
+                <span className="p5-founder__m-light">{FOUNDER.moment.lines[1]}</span>
+              </p>
+            </div>
+          </div>
+        }
         cover={
           <div
             style={{
@@ -334,139 +244,26 @@ export function PitchV5Client() {
             {/* 5.0: sairam o carimbo CONFIDENTIAL, o Culture(TM) com a linha de origem e a
                 headline SP BASED. No lugar, a definicao da casa, como o fundador escreveu.
                 O rotulo "WTF is TBF?" mora no canto superior esquerdo (OpeningScene). */}
-            <PitchReveal delay={200}>
-              <h1 className="p3-cover-headline p5-cover-headline">{OPENING.coverText}</h1>
-            </PitchReveal>
-
-            <PitchReveal delay={330}>
-              <TbfWordmark className="p3-cover-wordmark" />
-            </PitchReveal>
-
-            <PitchReveal delay={450}>
-              <p className="p3-body" style={{ maxWidth: 'var(--p3-measure)' }}>
-                {COVER.body}
-              </p>
-            </PitchReveal>
+            {/* Rodada 04/12/2026: a identidade primeiro, a definicao embaixo, as duas a
+                direita. A linha "A Brazilian Cultural Venture Studio" (COVER.body) saiu. */}
+            <TbfWordmark className="p3-cover-wordmark" />
+            <h1 className="p3-cover-headline p5-cover-headline">{OPENING.coverText}</h1>
           </div>
         }
       />
 
-      {/* ── CENA 03 · CAMPO DE REFERÊNCIA ───────────────────────────────────── */}
-      <section
-        id="cena-03"
-        style={{
-          ...S,
-          // O trilho de logos é sangrado: o respiro lateral vive no cabeçalho da
-          // seção, não na seção, senão o carrossel deixa de correr de ponta a ponta.
-          paddingInline: 0,
-          background: '#000000',
-          position: 'relative',
-        }}
-        aria-label="Question and Reference Field"
-      >
-        {/* 5.0: a pergunta e a cadeia (imagens 5 e 6) ficam na mesma pagina, em cima do
-            campo de referencia, em portugues. Sem camada, sem toque. */}
-        <Kicker n="03" pt="Valor Cultural" en="" />
-        <QuestionPanel />
-
-        {/* O kicker traz o próprio recuo lateral (`.p3-kicker-slot`), então
-            esta cena não precisa mais do invólucro que devolvia a margem
-            que a seção sangrada tirou. */}
-        <Kicker n="03" pt="Campo de Referência" en="" />
-
-        <PitchReveal delay={100} slot="head" style={{ paddingInline: 'clamp(1.25rem, 5vw, 6rem)' }}>
-          <h2 className="p3-h2 p3-h2--md p3-refs-headline">
-            {REFERENCE.headline.pt[0]}
-            <br />
-            <span style={{ color: ACCENT }}>{REFERENCE.headline.pt[1]}</span>
-          </h2>
-        </PitchReveal>
-
-        {/* O TRILHO VAI PARA O MEIO DA CENA (#02, #01 CHANGES 2026-08-14:
-            "coloque esse carrossel no meio do slide, acima dele: apenas o
-            título"). A cena ancora no topo (é a regra do deck, ver `S`), então
-            tudo nascia grudado em cima e sobrava um terço de tela preta embaixo
-           , foi o "layout mal distribuído" que ele viu.
-
-            `margin-block: auto` num filho de coluna flex reparte o espaço livre
-            IGUALMENTE acima e abaixo dele: o trilho passa a flutuar no centro do
-            que sobra entre o título e a ponte, e a cena se distribui sozinha em
-            qualquer altura de janela. É uma propriedade, não uma altura chutada,
-            e por isso não precisa ser remedida a cada viewport. */}
-        <div className="p3-refs-rail">
-          <PressLogosCarousel spacing="wide" />
-        </div>
-
-        {/* ── As DUAS personalidades de referência ─────────────────────────────
-               Selecionadas pelo fundador em CHANGES/PERSONALITIES (prefixo
-               SELECTED no arquivo). Licença livre, crédito e origem registrados
-               no _CREDITOS.md daquela pasta. O retrato é 1:1 na origem, então o
-               quadro nunca deforma.
-
-               UM EM CADA EXTREMIDADE, LIGADOS POR PONTOS (pedido #04). A fila
-               virou uma PONTE: Warhol numa ponta, Oswald na outra, e entre eles
-               a mesma linha pontilhada que corre embaixo de HOME no menu. É a
-               cena inteira dizendo, sem escrever, o que a frase de baixo depois
-               escreve, "campos diferentes, a mesma capacidade".
-
-               Por que a linha é um elemento à parta e não uma borda de um dos
-               dois: ela precisa nascer no centro e crescer para os dois lados
-               quando a cena entra (ver `.p3-refs-bridge__line`), e borda de
-               figura não faz isso sem empurrar o retrato de lugar. */}
-        <div className="p3-refs-people">
-          <div className="p3-refs-bridge">
-            {REFERENCE.people.map((person, i) => (
-              <Fragment key={person.name}>
-                {/* A linha entra entre os dois, e só entre os dois. */}
-                {i > 0 && (
-                  <PitchReveal delay={340}>
-                    <span className="p3-refs-bridge__line" aria-hidden="true" />
-                  </PitchReveal>
-                )}
-                <PitchReveal delay={200 + i * 90}>
-                  <figure className="p3-person">
-                    <Image
-                      src={person.src}
-                      alt={person.name}
-                      width={1200}
-                      height={1200}
-                      className="p3-person__img"
-                      sizes="(max-width: 767px) 30vw, 14vw"
-                    />
-                    {/* SÓ O NOME. O papel de cada um já é dito pela frase que
-                        fecha o bloco; aqui basta o rosto e o nome. */}
-                    <figcaption>
-                      <p className="p3-person__name">{person.name}</p>
-                    </figcaption>
-                  </figure>
-                </PitchReveal>
-              </Fragment>
-            ))}
-          </div>
-
-          {/* A frase fecha o bloco, não abre: entra depois dos cinco rostos,
-              como conclusão do que a pessoa acabou de ver. Por isso o delay é
-              o maior da seção. */}
-          <PitchReveal delay={650}>
-            <p className="p3-assert p3-refs-people__lead">
-              {REFERENCE.close.pt}
-            </p>
-          </PitchReveal>
-        </div>
-      </section>
-
-      {/* ── CENA 04 · DA CULTURA AO NEGOCIO (rodada 23/10/2026) ──────────────────
+      {/* ── CENA 02 · DA CULTURA AO NEGOCIO (rodada 23/10/2026) ──────────────────
              As quatro frentes empilhadas; cada uma abre em tela cheia.
              Fundiu as antigas cenas 06 e 07. `FrontsScene.tsx`. */}
       <FrontsScene />
 
-      {/* ── CENA 05 · CASE SELECIONADO ───────────────────────────────────────────
+      {/* ── CENA 03 · CASE SELECIONADO ───────────────────────────────────────────
              Mídia protagonista, texto mínimo. O filme vertical dá a atmosfera;
              as nove imagens correm em faixa horizontal, respeitando o arco
              narrativo do array (atmosfera → no ar), sem empurrar a cena para
              fora da tela: o scroll é da faixa, não da cena. ────────────────── */}
-      <section id="cena-05" style={{ ...S, background: '#000000' }} aria-label="Selected Case">
-        <Kicker n="05" pt="Case" en="" />
+      <section id="cena-03" style={{ ...S, background: '#000000' }} aria-label="Selected Case">
+        <Kicker n="03" pt="Case" en="" />
 
         {/* O TÍTULO SAIU DE CIMA DA CENA e foi para o lado do story (pedido do
             fundador 2026-08-14: "verãozão + nome do cliente do lado direito do
@@ -499,19 +296,16 @@ export function PitchV5Client() {
         <div className="p5-case">
           <div className="p5-case__media">
             <PitchReveal delay={100}>
-              <div className="p5-case__film">
+              {/* Rodada 04/12/2026: saiu o icone de stories; fica so o quadro 9:16, e
+                  o toque no proprio quadro abre o StoryPlayer. */}
+              <button
+                type="button"
+                className="p5-case__film p5-case__film--btn"
+                aria-label={`Open ${caseStoryLabel}`}
+                onClick={() => setCaseStoryOpen(true)}
+              >
                 <CaseFilm />
-                {/* O icone de stories mora DENTRO do quadro, no canto, como no layout de stories. */}
-                <div className="p5-case__ring">
-                  <StoryRing
-                    cover="/images/pitch/veraozao/o-avatar.webp"
-                    alt="Ô De Casa"
-                    size={44}
-                    ariaLabel={`Open ${caseStoryLabel}`}
-                    onClick={() => setCaseStoryOpen(true)}
-                  />
-                </div>
-              </div>
+              </button>
             </PitchReveal>
           </div>
 
@@ -573,10 +367,10 @@ export function PitchV5Client() {
                   handle: 'Ô De Casa',
                   avatarSrc: '/images/pitch/veraozao/o-avatar.webp',
                   timeLabel: 'fev 2026',
-                  items: CASE.media.map((m) => ({
-                    src: m.src,
-                    alt: m.alt.pt,
-                    role: m.role.pt,
+                  items: VERAOZAO_STORIES.map((src, i) => ({
+                    src,
+                    alt: `VERÃOZÃO, peça ${i + 1} de ${VERAOZAO_STORIES.length}`,
+                    role: `Peça ${i + 1}`,
                   })),
                 },
               ]}
@@ -587,7 +381,7 @@ export function PitchV5Client() {
         </div>
       </section>
 
-      {/* ── CENA 07 · PARCEIROS, MARCOS E FECHO (rodada 23/10/2026) ─────────────
+      {/* ── CENA 04 · PARCEIROS, MARCOS E FECHO (rodada 23/10/2026) ─────────────
              Fundiu a antiga 09 (o que construimos juntos) no fecho, no layout
              da cena 06 do pitch v3. `CloseScene.tsx`. */}
       <CloseScene />
@@ -653,7 +447,6 @@ export function PitchV5Client() {
         .p5-q-layer--on { opacity: 1; visibility: visible; transition: opacity 600ms ${EASE}, visibility 0s linear 0s; }
         .p5-q-layer__body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
         .p5-q-hint { z-index: 7; }
-        #cena-03 .p3-refs-people { padding-bottom: 1.6rem; }
         .p5-cover-headline {
           font-size: clamp(1.25rem, 5.6vw, 2.6rem);
           max-width: 24ch;
@@ -698,6 +491,19 @@ export function PitchV5Client() {
         .p5-founder__info {
           padding-inline: var(--p3-pad-x);
         }
+        /* Rodada 04/12/2026: a bio abre a cena 01 sozinha, sobre o video. Ela herda o
+           recuo da capa (padding do invólucro), entao o info nao soma o proprio. */
+        .p5-bio {
+          position: relative;
+          z-index: 1;
+          padding: clamp(2rem, 6vw, 5rem);
+          padding-bottom: clamp(5.75rem, 8vw, 7rem);
+        }
+        .p5-bio .p5-founder__info { padding-inline: 0; }
+        .p5-bio .p5-founder__img { width: clamp(4.2rem, 18vw, 6.5rem); }
+        .p5-bio .p5-founder__name { font-size: clamp(1.05rem, 4.4vw, 1.6rem); }
+        .p5-bio .p5-founder__alias { font-size: clamp(0.72rem, 2.8vw, 1rem); }
+        .p5-bio .p5-founder__moment { font-size: clamp(0.95rem, 4vw, 1.4rem); margin-top: 1.1rem; }
         .p5-founder__id {
           display: flex;
           align-items: center;
@@ -874,12 +680,16 @@ export function PitchV5Client() {
           min-width: 0;
         }
         .p5-case__film { position: relative; }
-        .p5-case__ring {
-          position: absolute;
-          top: 0.55rem;
-          left: 0.55rem;
-          z-index: 2;
+        .p5-case__film--btn {
+          display: block;
+          width: 100%;
+          padding: 0;
+          border: 0;
+          background: none;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
         }
+        .p5-case__film--btn:focus-visible { outline: 2px solid ${ACCENT}; outline-offset: 2px; border-radius: var(--tbf-radius-card); }
         .p5-case__video {
           position: relative;
           width: 100%;
