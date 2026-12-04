@@ -570,15 +570,16 @@ export const OPENING = {
   // Escurecimento unico, o mesmo nas quatro telas da cena.
   dim: 0.55,
   steps: [
-    // Rodada 3 (04/12/2026): o bloco "Na prática:" saiu. Texto antigo:
-    // 'Identificamos movimentações culturais/comerciais no mercado. E desenvolvemos
-    // propriedades intelectuais como resultado que acabam se tornando marcas,
-    // produtos, experiências e negócios.'
-    { label: 'Em essência:', text: 'Transforma cultura em IP\ne IP em cultura.' },
     {
-      label: 'Objetivo:',
-      text: 'transformar o potencial cultural\ne criativo brasileiro em propriedades intelectuais\ne ativos econômicos capazes de gerar valor no mercado.',
+      label: 'Na prática:',
+      text: 'Identificamos movimentações culturais/comerciais no mercado.\nE desenvolvemos propriedades intelectuais\ncomo resultado que acabam se tornando\nmarcas, produtos, experiências e negócios.',
     },
+    { label: 'Em essência:', text: 'Transforma cultura em IP\ne IP em cultura.' },
+    // Rodada 3 (04/12/2026): o bloco "Objetivo:" saiu. Texto antigo:
+    //     {
+    //       label: 'Objetivo:',
+    //       text: 'transformar o potencial cultural\ne criativo brasileiro em propriedades intelectuais\ne ativos econômicos capazes de gerar valor no mercado.',
+    //     },
   ],
 }
 
