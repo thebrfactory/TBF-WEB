@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/image-dims.mjs && node scripts/build-guard.mjs",
+    "prebuild": "node scripts/check-design-system.mjs && node scripts/image-dims.mjs && node scripts/build-guard.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -12,6 +12,8 @@
     "check:zine": "node scripts/check-zine-contract.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:stories": "node scripts/check-stories.mjs",
+    "test:article-reading-time": "node scripts/test-article-reading-time.cjs",
+    "test:article-interactions": "node scripts/test-article-interactions.cjs",
     "deploy:count": "node scripts/bump-deploy-count.mjs"
   },
   "dependencies": {

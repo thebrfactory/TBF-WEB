@@ -1,22 +1,5 @@
-// =============================================================================
-// /creators/tavaristico/hospitality — A PROPOSTA DE FOTOGRAFIA COMERCIAL
-// -----------------------------------------------------------------------------
-// Pedido do fundador (#01 CHANGES 2026-08-14). O porquê da página, o argumento
-// que ela faz e a origem das catorze fotos estão no cabeçalho do dicionário:
-// `src/content/i18n/pages/hospitality.ts`. Aqui mora só a composição.
-//
-// UMA VIEW, DOIS IDIOMAS, como o resto do site: as cascas em app/(en) e
-// app/(pt)/pt montam esta mesma view passando `lang`. Diferente do portfólio,
-// AQUI TUDO É TRADUZIDO — inclusive as legendas das fotos. Case de portfólio não
-// se traduz porque nome de obra e de cliente não têm versão; proposta comercial
-// se traduz porque ela é dirigida a quem vai contratar, e quem contrata hostel
-// no Brasil lê em português.
-//
-// SEM ANIMAÇÃO DE ROLAGEM. O motor de scrolly do site existe e é bom, e esta
-// página não o usa: proposta comercial se lê de cima a baixo com pressa, e
-// animação de entrada em catorze fotos vira espera. A página é HTML servido,
-// server component, zero JavaScript de cliente (exceto a galeria em tela cheia, GalleryScope).
-// =============================================================================
+// Portfólio Where Brazil Stays. Uma view, dois idiomas.
+// As rotas localizadas entregam esta composição e os textos do dicionário.
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -68,10 +51,7 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
         <header className={styles.hero}>
           <p className={styles.eyebrow}>{t.eyebrow}</p>
           {/* Quebra forçada depois de "Ô De Casa!" em todos os viewports (12/10/2026). */}
-          <h1 className={styles.title}>
-            {t.title.split('! ')[0]}!<br />
-            {t.title.split('! ').slice(1).join('! ')}
-          </h1>
+          <h1 className={styles.title}>{t.title}</h1>
           <p className={styles.deck}>{t.deck}</p>
           <p className={styles.thesis}>{t.thesis}</p>
           <p className={styles.thesisSub}>{t.thesisSub}</p>
@@ -133,7 +113,7 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
 
         {/* ── A prova: as catorze fotos ────────────────────────────────────
                A ordem é a de decisão do hóspede (chegada, espaço, gente,
-               noite), não a de captura — ver a nota em `SHOTS`.
+               noite), não a de captura. Ver a nota em `SHOTS`.
 
                `priority` só na primeira: ela é a capa da seção e a única acima
                da dobra em qualquer tela. As outras treze carregam preguiçosas,
@@ -202,14 +182,6 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
             {t.ctaTitle}
           </h2>
           <p className={styles.sectionDeck}>{t.ctaBody}</p>
-          <div className={styles.ctaRow}>
-            <Link href={path('/access')} className="btn btn--primary">
-              {t.ctaButton} &#8594;
-            </Link>
-            <a href={`mailto:${t.ctaMail}`} className={styles.ctaMail}>
-              {t.ctaMail}
-            </a>
-          </div>
           <p className={styles.clientNote}>{t.clientNote}</p>
         </section>
       </div>

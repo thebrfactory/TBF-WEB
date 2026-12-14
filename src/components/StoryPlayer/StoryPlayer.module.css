@@ -323,7 +323,7 @@
   display: grid;
   place-items: center;
   border: 0;
-  box-shadow: 0 0 0 2px #ff6500;
+  box-shadow: 0 0 0 2px var(--tbf-color-parchment);
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -471,10 +471,15 @@
 .thumb:hover,
 .thumb:focus-visible { opacity: 0.85; }
 
+.thumb:focus-visible {
+  outline: 2px solid var(--tbf-focus-ring-color);
+  outline-offset: 4px;
+}
+
 .thumbOn,
 .thumbOn:hover {
   opacity: 1;
-  box-shadow: 0 0 0 2px #ff6500;
+  box-shadow: 0 0 0 2px var(--tbf-color-parchment);
 }
 
 .thumbImg {

@@ -29,7 +29,7 @@
 }
 
 .nav__link--active {
-  color: var(--tbf-accent);
+  color: var(--tbf-text-primary);
 }
 
 /* Slot esquerdo do header: abaixo de 1024px mostra MAG (/editorial), pois o

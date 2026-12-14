@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
+import { META_TRACKING_ENABLED } from '@/lib/meta-tracking-config'
 
 // =============================================================================
 // META API DE CONVERSOES (server-side). Inerte sem META_CAPI_TOKEN: 204 e nada.
@@ -54,6 +55,9 @@ function sameSite(req: NextRequest, url: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  if (!META_TRACKING_ENABLED) {
+    return NextResponse.json({ disabled: true }, { status: 410 })
+  }
   const token = process.env.META_CAPI_TOKEN
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID
   if (!token || !pixelId) return new NextResponse(null, { status: 204 })

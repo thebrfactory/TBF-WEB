@@ -1,0 +1,27 @@
+/* ARQUIVO GERADO por _SHARED/DESIGN-SYSTEM/sync/build.py a partir de tokens/tokens.json.
+   NAO EDITE. Mudou o token: edite o JSON e rode o build. */
+:root {
+  --tbf-color-obsidian: #000000;
+  --tbf-color-parchment: #F0EDE6;
+  --tbf-color-amber: #FF6500;
+  --tbf-color-amber-bright: #FF8C00;
+  --tbf-color-crimson: #8B1A1A;
+  --tbf-color-melfiore: #CC2020;
+  --tbf-color-editorial-gray: #4A4744;
+  --tbf-color-smoke: #1E1C1A;
+  --tbf-color-mist: #2C2A27;
+  --tbf-color-quartz: #6E6B67;
+  --tbf-color-success: #3A7A4A;
+  --tbf-color-error: #B54040;
+  --tbf-color-warning: #8B6914;
+  --tbf-radius-raw-base: 8px;
+  --tbf-radius-raw-campo: 12px;
+  --tbf-radius-raw-cartao: 20px;
+  --tbf-radius-raw-pilula: 9999px;
+  --tbf-radius-focus: 2px;
+  --tbf-radius-input: var(--tbf-radius-raw-campo);
+  --tbf-radius-card: var(--tbf-radius-raw-cartao);
+  --tbf-radius-button: var(--tbf-radius-raw-pilula);
+  --tbf-radius-tag: var(--tbf-radius-raw-pilula);
+  --tbf-radius-full: var(--tbf-radius-raw-pilula);
+}

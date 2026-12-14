@@ -17,7 +17,8 @@ import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { readConsent } from '@/lib/consent'
-import { META_PIXEL_ID, readSavedUserData, safeJsonForScript, trackMetaEvent } from '@/lib/meta-pixel'
+import { META_TRACKING_ENABLED } from '@/lib/meta-tracking-config'
+import { META_AM_STORAGE_KEY, META_PIXEL_ID, readSavedUserData, safeJsonForScript, trackMetaEvent } from '@/lib/meta-pixel'
 
 export function MetaPixel() {
   const [allowed, setAllowed] = useState(false)
@@ -25,7 +26,12 @@ export function MetaPixel() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (!META_PIXEL_ID) return
+    if (META_TRACKING_ENABLED) return
+    try { localStorage.removeItem(META_AM_STORAGE_KEY) } catch { /* storage bloqueado */ }
+  }, [])
+
+  useEffect(() => {
+    if (!META_TRACKING_ENABLED || !META_PIXEL_ID) return
     const read = () => setAllowed(readConsent()?.marketing === true)
     read()
     window.addEventListener('tbf-cookie-choice', read)
@@ -34,7 +40,7 @@ export function MetaPixel() {
 
   // O snippet avisa quando o fbq existe: o PageView sai do efeito abaixo, com eventID.
   useEffect(() => {
-    if (!META_PIXEL_ID) return
+    if (!META_TRACKING_ENABLED || !META_PIXEL_ID) return
     const ready = () => setLoaded(true)
     if (typeof window.fbq === 'function') ready()
     window.addEventListener('tbf-meta-loaded', ready)
@@ -43,7 +49,7 @@ export function MetaPixel() {
 
   // Contact: clique em mailto:, tel: ou WhatsApp, delegado no documento.
   useEffect(() => {
-    if (!META_PIXEL_ID || !allowed) return
+    if (!META_TRACKING_ENABLED || !META_PIXEL_ID || !allowed) return
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]')
       const href = a?.getAttribute('href')?.trim().toLowerCase()
@@ -59,7 +65,7 @@ export function MetaPixel() {
   }, [allowed])
 
   useEffect(() => {
-    if (!META_PIXEL_ID || !loaded || typeof window.fbq !== 'function') return
+    if (!META_TRACKING_ENABLED || !META_PIXEL_ID || !loaded || typeof window.fbq !== 'function') return
     if (!allowed) {
       window.fbq('consent', 'revoke')
       return
@@ -69,7 +75,7 @@ export function MetaPixel() {
     trackMetaEvent('PageView')
   }, [allowed, pathname, loaded])
 
-  if (!META_PIXEL_ID || !allowed) return null
+  if (!META_TRACKING_ENABLED || !META_PIXEL_ID || !allowed) return null
 
   // Correspondência avançada manual: precisa estar no init do código base.
   const userData = safeJsonForScript(readSavedUserData())

@@ -74,6 +74,9 @@ Sem estes dados, o site funciona via fallbacks estáticos, mas a experiência é
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | ID do projeto Sanity | [sanity.io/manage](https://sanity.io/manage) → selecionar projeto → URL: `manage.sanity.io/projects/<ID>` |
 | `NEXT_PUBLIC_SANITY_DATASET` | Dataset do Sanity | Usar `production` para produção, `staging` para testes |
 | `SANITY_API_TOKEN` | Token de leitura do Sanity (para ISR e SSR) | Sanity Manage → Settings → API → Tokens → Create Token → Permission: **Viewer** |
+| `ARTICLE_INTERACTIONS_TOKEN` | Opcional. Token server-only com permissão de escrita em documentos `articleInteraction`. Se ausente, a rota tenta `SANITY_API_TOKEN`; tokens só de leitura deixam curtidas/comentários indisponíveis. | Sanity Manage → Settings → API → Tokens. Não usar prefixo `NEXT_PUBLIC_`. |
+
+Interações recebem IDs no namespace `articleInteractions.*`, com ponto no ID para que consultas sem autenticação ao dataset público não leiam esses documentos. A API consulta com token server-side e devolve apenas comentários aprovados, sem o hash usado para controlar repetição. Comentários pendentes permanecem privados até a moderação.
 | `RESEND_API_KEY` | Chave da API do Resend para emails transacionais | [resend.com](https://resend.com) → API Keys → Create API Key → Nome: `tbf-production` |
 | `CONTACT_EMAIL` | E-mail que recebe os formulários de /access e /collective | `thebrazilianfactory@gmail.com` (ou criar endereço dedicado `contato@thebrfactory.com`) |
 
@@ -91,7 +94,7 @@ No Vercel Dashboard → Project → Settings → Environment Variables:
 
 1. Adicionar cada variável da tabela 2.1 com scope **Production**
 2. Para variáveis `NEXT_PUBLIC_*`: scope **Production + Preview + Development**
-3. Para `SANITY_API_TOKEN` e `RESEND_API_KEY`: scope **Production** apenas (segurança)
+3. Para `SANITY_API_TOKEN`, `ARTICLE_INTERACTIONS_TOKEN` e `RESEND_API_KEY`: scope **Production** apenas (segurança)
 4. Para `CONTACT_EMAIL`: scope **Production** (não expor em Preview)
 
 **Importante:** Variáveis `NEXT_PUBLIC_*` são expostas no bundle do browser. Nunca usar `NEXT_PUBLIC_` para tokens secretos.

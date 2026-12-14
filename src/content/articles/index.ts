@@ -23,6 +23,7 @@ import { troughCopperAndOak } from './trough-copper-and-oak'
 import { theScumWearsACrown } from './the-scum-wears-a-crown'
 
 const PUBLICADAS: ManifestoArticle[] = [
+  ifYouKnowYouKnow,
   brazilianCountrySide,
   theLabelThatLearnedToAskItself,
   theDayBrazilStoppedTranslatingItself,
@@ -37,7 +38,6 @@ const PUBLICADAS: ManifestoArticle[] = [
 const NA_FILA: ManifestoArticle[] = [
   theScumWearsACrown,
   troughCopperAndOak,
-  ifYouKnowYouKnow,
 ]
 
 export const LOCAIS: ManifestoArticle[] =

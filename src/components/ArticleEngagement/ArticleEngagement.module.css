@@ -1,0 +1,142 @@
+.engagement {
+  width: min(100% - 2 * var(--tbf-grid-margin-sm), 42.5rem);
+  margin: var(--tbf-space-16) auto var(--tbf-space-24);
+  padding: var(--tbf-space-6);
+  border-radius: var(--tbf-radius-card);
+  background: var(--tbf-bg-secondary);
+  color: var(--tbf-text-primary);
+}
+
+.title {
+  margin: 0 0 var(--tbf-space-5);
+  font-family: var(--tbf-type-h3-family);
+  font-size: var(--tbf-type-h3-size-sm);
+  font-weight: var(--tbf-type-h3-weight);
+}
+
+.note {
+  margin: 0;
+  color: var(--tbf-text-secondary);
+  font-size: var(--tbf-type-caption-size-sm);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--tbf-space-5);
+  margin-bottom: var(--tbf-space-5);
+}
+
+.like,
+.commentLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--tbf-space-2);
+  padding: var(--tbf-space-2) var(--tbf-space-3);
+  border: 0;
+  border-radius: var(--tbf-radius-button);
+  background: transparent;
+  color: var(--tbf-text-primary);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.like svg,
+.commentLink svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heartLiked { fill: var(--tbf-text-primary) !important; }
+
+.like:hover,
+.commentLink:hover { background: var(--tbf-bg-tertiary); }
+
+.like:focus-visible,
+.commentLink:focus-visible,
+.form button:focus-visible,
+.form textarea:focus-visible {
+  outline: var(--tbf-focus-ring-width) solid var(--tbf-focus-ring-color);
+  outline-offset: var(--tbf-focus-ring-offset);
+}
+
+.like:disabled,
+.form button:disabled { opacity: 0.55; cursor: wait; }
+
+.count,
+.status {
+  color: var(--tbf-text-secondary);
+  font-size: var(--tbf-type-caption-size-sm);
+}
+
+.form {
+  display: grid;
+  gap: var(--tbf-space-3);
+}
+
+.form textarea {
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--tbf-space-3);
+  border: 1px solid var(--tbf-border);
+  border-radius: var(--tbf-radius-input);
+  background: var(--tbf-bg-primary);
+  color: var(--tbf-text-primary);
+  font: inherit;
+  resize: vertical;
+}
+
+.form textarea::placeholder { color: var(--tbf-text-tertiary); }
+
+.form button {
+  min-height: 44px;
+  justify-self: start;
+  padding: var(--tbf-space-3) var(--tbf-space-5);
+  border: 0;
+  border-radius: var(--tbf-radius-button);
+  background: var(--tbf-cta-bg);
+  color: var(--tbf-cta-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.status { margin: var(--tbf-space-4) 0; }
+
+.comments {
+  display: grid;
+  gap: var(--tbf-space-4);
+  margin-top: var(--tbf-space-6);
+}
+
+.comment {
+  margin: 0;
+  padding: var(--tbf-space-4);
+  border-radius: var(--tbf-radius-card);
+  background: var(--tbf-bg-primary);
+  color: var(--tbf-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 768px) {
+  .engagement { padding: var(--tbf-space-8); }
+}

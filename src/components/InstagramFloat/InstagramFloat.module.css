@@ -7,7 +7,7 @@
 .fab {
   position: fixed;
   right: var(--tbf-space-4);
-  bottom: calc(var(--tbf-space-4) + env(safe-area-inset-bottom));
+  bottom: calc(var(--tbf-space-4) + var(--tbf-safe-bottom));
   z-index: var(--tbf-z-sticky);
   display: flex;
   align-items: center;
@@ -26,10 +26,17 @@
     color var(--tbf-motion-duration-micro) var(--tbf-motion-easing-micro);
 }
 
-.fab:hover,
-.fab:focus-visible {
+.fab:hover {
   background-color: var(--tbf-color-amber);
   color: var(--tbf-color-obsidian);
+  transform: translateY(-2px);
+}
+
+.fab:focus-visible {
+  background-color: var(--tbf-color-parchment);
+  color: var(--tbf-color-obsidian);
+  outline: var(--tbf-focus-ring-width) solid var(--tbf-focus-ring-color);
+  outline-offset: var(--tbf-focus-ring-offset);
   transform: translateY(-2px);
 }
 

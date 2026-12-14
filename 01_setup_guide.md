@@ -39,6 +39,10 @@ NEXT_PUBLIC_SANITY_DATASET=production
 # Sanity token — necessário para ISR / revalidation (read token)
 SANITY_API_TOKEN=<seu-read-token>
 
+# Opcional. Ativa curtidas e comentários de artigos. Não expor no browser.
+# Use token de escrita; sem ele a interface informa que as interações estão indisponíveis.
+ARTICLE_INTERACTIONS_TOKEN=<seu-write-token>
+
 # Resend — opcional em dev, obrigatório em produção para formulários
 RESEND_API_KEY=<sua-api-key>
 

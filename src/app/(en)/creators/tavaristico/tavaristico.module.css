@@ -511,8 +511,8 @@
 }
 .chip:hover { color: var(--tbf-text-primary); }
 .chipActive {
-  color: var(--tbf-cta-text);
-  background: var(--tbf-accent);
+  color: var(--tbf-text-primary);
+  background: var(--tbf-bg-secondary);
 }
 
 /* Masonry via colunas CSS: cards fluem preservando ritmo de alturas. */
@@ -971,7 +971,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: var(--tbf-space-10, 2.5rem) var(--tbf-grid-margin-sm) calc(var(--tbf-space-3) + 0.75rem + env(safe-area-inset-bottom));
+  padding: var(--tbf-space-10, 2.5rem) var(--tbf-grid-margin-sm) calc(var(--tbf-space-3) + 0.75rem + var(--tbf-safe-bottom));
   background: linear-gradient(
     to top,
     color-mix(in srgb, var(--tbf-nav-bg-scrolled) 82%, #000) 0%,

@@ -16,6 +16,8 @@ import { materiaLocal } from '@/content/articles'
 import { article as dict } from '@/content/i18n/pages/article'
 import { localizedPath, type Lang } from '@/lib/i18n'
 import { zineHref } from '@/lib/zine-url'
+import { estimateReadingMinutes, portableTextBodyText } from '@/lib/article-reading-time'
+import { ArticleEngagement } from '@/components/ArticleEngagement/ArticleEngagement'
 
 // ─── Helper: formatar data ─────────────────────────────────────────────────────
 
@@ -225,6 +227,8 @@ export default async function ArticleView({
     : null
 
   const CATEGORY_LABELS = t.categories
+  const articleBody = lang === 'en' ? (post.bodyEn ?? post.body) : post.body
+  const readingMinutes = estimateReadingMinutes(portableTextBodyText(articleBody))
 
   return (
     <article>
@@ -275,6 +279,9 @@ export default async function ArticleView({
                 >
                   {formatDate(post.publishedAt, lang)}
                 </time>
+                <span className="article-reading-time">
+                  {lang === 'pt' ? `Leitura estimada: ${readingMinutes} min` : `Estimated reading time: ${readingMinutes} min`}
+                </span>
               </div>
 
               {/* Título */}
@@ -352,12 +359,11 @@ export default async function ArticleView({
           o browser não tem para onde levar a imagem.
           Sem capa no CMS, o bloco segue como placeholder marcado. */}
       <div
-        className="layout-e article-morph-target"
+        className="layout-e article-morph-target article-hero-frame"
         style={{
           marginLeft: 'calc(-1 * var(--tbf-grid-margin-sm))',
           marginBottom: 'var(--tbf-space-16)',
           position: 'relative',
-          aspectRatio: '32 / 9',
           background: '#060d18',
           overflow: 'hidden',
         }}
@@ -410,7 +416,7 @@ export default async function ArticleView({
             className="article-body"
             style={{ maxWidth: 'var(--tbf-type-body-max-width)', marginInline: 'auto', width: '100%' }}
           >
-            {renderPortableText(post.body)}
+            {renderPortableText(articleBody)}
           </div>
 
           {/* Sidebar — só desktop via CSS grid override */}
@@ -569,6 +575,8 @@ export default async function ArticleView({
           </div>
         </section>
       )}
+
+      <ArticleEngagement slug={slug} lang={lang} />
 
       {/* ─── ARTIGOS RELACIONADOS — CTA primário ────────────────────────── */}
       {post.relatedPosts && post.relatedPosts.length > 0 && (

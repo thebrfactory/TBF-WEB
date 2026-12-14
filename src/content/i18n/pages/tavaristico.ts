@@ -38,6 +38,9 @@ const en = {
     introStatement:
       'My background is in advertising and creative direction. Today, I work across brands, products and businesses, exploring how technology and AI can turn ideas into new forms of value.',
     selectedWorkLabel: 'Selected Work',
+    summerCampaignTitle: 'VERÃOZÃO',
+    summerCampaignDescription: 'Selected campaign imagery for Ô de Casa Hostel.',
+    summerCampaignAlt: 'VERÃOZÃO campaign visual',
     // Título de campanhas, correção 09/09/2026: o convite entra no próprio
     // título, em itálico, e sai do componente Campaigns (inviteLabel="").
     campaignsLabel: 'Selected Campaigns',
@@ -113,6 +116,9 @@ const pt: typeof en = {
     introStatement:
       'Venho da publicidade e da direção de arte. Hoje trabalho entre marcas, produtos e negócios, explorando como tecnologia e IA transformam ideias em novas formas de valor.',
     selectedWorkLabel: 'Trabalhos Selecionados',
+    summerCampaignTitle: 'VERÃOZÃO',
+    summerCampaignDescription: 'Imagens selecionadas da campanha do Ô de Casa Hostel.',
+    summerCampaignAlt: 'Imagem da campanha VERÃOZÃO',
     campaignsLabel: 'Campanhas Selecionadas',
     campaignsParenthetical: '(toque para abrir)',
     campaignsCaseLabel: 'Caso Selecionado',

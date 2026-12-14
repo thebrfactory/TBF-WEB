@@ -1,5 +1,5 @@
 /* =============================================================================
-   /creators/tavaristico/hospitality — a proposta de fotografia comercial
+   /creators/tavaristico/hospitality, portfólio editorial
    -----------------------------------------------------------------------------
    MOBILE-FIRST, sem exceção (regra 1 do ecossistema): tudo aqui nasce em uma
    coluna e só abre em grade quando há largura. Os breakpoints são os mesmos do
@@ -133,6 +133,8 @@
    pedida). O cromo do player não é tocado por CSS de página. */
 .listingStory {
   width: min(100%, calc(min(72vh, 34rem) * 9 / 16));
+  max-width: 100%;
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -214,8 +216,9 @@
    `align-items: start` para o story não esticar até a altura dos quadros. */
 .argumentSplit {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tbf-space-10);
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {
@@ -238,9 +241,11 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--tbf-space-4);
+  min-width: 0;
 }
 
 .argumentCard {
+  min-width: 0;
   background: #0a0a09;
   border-top: 2px solid var(--tbf-color-accent, #ff6500);
   border-radius: var(--tbf-radius-card);
@@ -278,9 +283,8 @@
    foto num aparelho vertical, e é o que o fundador aprovou no artigo do
    Gurgel na mesma leva de mudanças.
 
-   No desktop vira duas colunas com as proporções NATIVAS preservadas — nada de
-   quadro fixo com recorte. Numa proposta de fotografia, recortar a foto do
-   próprio portfólio para caber numa grade é dar um tiro no pé. */
+   No desktop vira duas colunas com as proporções nativas preservadas, sem
+   quadro fixo com recorte. */
 .gallery {
   display: grid;
   grid-template-columns: 1fr;

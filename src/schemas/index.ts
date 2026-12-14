@@ -701,6 +701,37 @@ export const siteSettingsSchema = defineType({
   },
 })
 
+// Interações anônimas de artigo. Comentários nascem pendentes e só aparecem
+// publicamente após aprovação manual no Studio. visitorHash é usado só em likes.
+export const articleInteractionSchema = defineType({
+  name: 'articleInteraction',
+  title: 'Interação de artigo',
+  type: 'document',
+  fields: [
+    defineField({ name: 'articleSlug', title: 'Slug do artigo', type: 'string', validation: (Rule) => Rule.required() }),
+    defineField({
+      name: 'kind', title: 'Tipo', type: 'string',
+      options: { list: [{ title: 'Curtida', value: 'like' }, { title: 'Comentário', value: 'comment' }] },
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({ name: 'liked', title: 'Curtida ativa', type: 'boolean' }),
+    defineField({ name: 'visitorHash', title: 'Identificador anônimo da curtida', type: 'string', readOnly: true }),
+    defineField({ name: 'body', title: 'Comentário', type: 'text', rows: 5, validation: (Rule) => Rule.max(1000) }),
+    defineField({
+      name: 'moderationStatus', title: 'Moderação', type: 'string',
+      options: { list: [{ title: 'Pendente', value: 'pending' }, { title: 'Aprovado', value: 'approved' }, { title: 'Rejeitado', value: 'rejected' }] },
+      initialValue: 'pending', validation: (Rule) => Rule.required(),
+    }),
+    defineField({ name: 'createdAt', title: 'Recebido em', type: 'datetime', validation: (Rule) => Rule.required() }),
+  ],
+  preview: {
+    select: { title: 'body', subtitle: 'articleSlug', status: 'moderationStatus' },
+    prepare({ title, subtitle, status }) {
+      return { title: title || 'Curtida', subtitle: `${subtitle} · ${status}` }
+    },
+  },
+})
+
 // ─── Schema Export ────────────────────────────────────────────────────────────
 
 export const schemas = [
@@ -711,4 +742,5 @@ export const schemas = [
   fashionFilmSchema,
   tgfProgramSchema,
   siteSettingsSchema,
+  articleInteractionSchema,
 ]

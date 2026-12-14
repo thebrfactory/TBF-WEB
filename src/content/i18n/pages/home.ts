@@ -17,6 +17,15 @@ const en = {
     cta: 'Zine',
   },
 
+  services: {
+    label: 'What we do',
+    cards: [
+      { title: 'Publishing', body: 'Editorial, cultural research and stories that build cultural memory.', href: '/publishing' },
+      { title: 'Labels', body: 'Brazilian labels built to create, distribute and grow culture.', href: '/labels' },
+      { title: 'Consulting', body: 'Brand, business and structure as one decision.', href: '/consulting' },
+    ],
+  },
+
   // Capas de exemplo, exibidas só enquanto o CMS não tem matéria publicada.
   mockCards: [
     { category: 'Editorial', title: 'What about the Brazilian fashion culture?', date: '01 Jun. 2026', ratio: '3/4' },
@@ -52,6 +61,15 @@ const pt: typeof en = {
   magazine: {
     sectionLabel: 'Zine',
     cta: 'Zine',
+  },
+
+  services: {
+    label: 'O que fazemos',
+    cards: [
+      { title: 'Publishing', body: 'Editorial, pesquisa cultural e histórias que constroem memória.', href: '/publishing' },
+      { title: 'Labels', body: 'Labels brasileiras feitas para criar, circular e ampliar cultura.', href: '/labels' },
+      { title: 'Consulting', body: 'Marca, negócio e estrutura como uma única decisão.', href: '/consulting' },
+    ],
   },
 
   mockCards: [

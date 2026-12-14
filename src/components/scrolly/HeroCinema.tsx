@@ -29,6 +29,7 @@ interface HeroCinemaProps {
   beltLabel?: string
   /** Aviso de ficção (`ManifestoArticle.fiction`), letra pequena abaixo do subtítulo. */
   note?: string
+  readingTime?: string
 }
 
 // Ponto focal por capa, para o recorte vertical do celular (9:16) não cortar
@@ -40,7 +41,7 @@ const HERO_FOCUS: Record<string, string> = {
   '/images/editorial/gurgel/18-x15-estrada.webp': '30% 50%',
 }
 
-export function HeroCinema({ title, subtitle, eyebrow, image, lang, belt, beltLabel, note }: HeroCinemaProps) {
+export function HeroCinema({ title, subtitle, eyebrow, image, lang, belt, beltLabel, note, readingTime }: HeroCinemaProps) {
   return (
     <section className="scrolly-hero" aria-label="Abertura da matéria">
       {image ? (
@@ -74,6 +75,7 @@ export function HeroCinema({ title, subtitle, eyebrow, image, lang, belt, beltLa
         {eyebrow && <p className="scrolly-hero__eyebrow">{eyebrow}</p>}
         <h1 className="scrolly-hero__title">{title}</h1>
         {subtitle && <p className="scrolly-hero__subtitle">{subtitle}</p>}
+        {readingTime && <p className="scrolly-hero__reading-time">{readingTime}</p>}
         {note && <p className="scrolly-hero__note">{note}</p>}
         {lang && <AuthorSignature lang={lang} shareTitle={title} />}
       </div>

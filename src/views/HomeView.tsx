@@ -20,6 +20,7 @@ import { MonogramDivider } from '@/components/MonogramDivider/MonogramDivider'
 import { InstagramFloat } from '@/components/InstagramFloat/InstagramFloat'
 import { LOCAIS } from '@/content/articles'
 import { home } from '@/content/i18n/pages/home'
+import serviceStyles from './HomeServices.module.css'
 import { localizedPath, type Lang } from '@/lib/i18n'
 import { zineHref } from '@/lib/zine-url'
 import type { CarouselArticle } from '@/components/PhotoCarousel/PhotoCarousel'
@@ -141,6 +142,19 @@ export default async function HomeView({ lang }: { lang: Lang }) {
 
       {/* ─── TICKER ──────────────────────────────────────────────────────────── */}
       <Ticker />
+
+      <section className={`container ${serviceStyles.section}`} aria-label={t.services.label}>
+        <p className={serviceStyles.label}>{t.services.label}</p>
+        <div className={serviceStyles.grid}>
+          {t.services.cards.map((card) => (
+            <Link key={card.title} href={path(card.href)} className={serviceStyles.card}>
+              <h2 className={serviceStyles.title}>{card.title}</h2>
+              <p className={serviceStyles.body}>{card.body}</p>
+              <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* ─── PHOTO CAROUSEL ──────────────────────────────────────────────────────
              Acima do trilho, o respiro é este paddingTop: nasce centrado entre

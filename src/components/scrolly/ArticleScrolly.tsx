@@ -32,6 +32,8 @@ import { MediaBelt } from '@/components/StoryPlayer/StoryPlayer'
 import type { ManifestoArticle, ManifestoBlock } from '@/content/articles/the-day-brazil-stopped-translating-itself'
 import type { Lang } from '@/lib/i18n'
 import { withTbf } from '@/lib/tbf-text'
+import { estimateReadingMinutes, manifestoBodyText } from '@/lib/article-reading-time'
+import { ArticleEngagement } from '@/components/ArticleEngagement/ArticleEngagement'
 
 interface ArticleScrollyProps {
   tone: 'manifesto' | 'narrativa' | 'jornalismo' | 'ensaio'
@@ -88,6 +90,9 @@ export function ArticleScrolly({ article, lang }: ArticleScrollyProps) {
               eyebrow={article.category}
               image={{ src: article.cover.src, alt: article.cover.alt[lang] }}
               lang={lang}
+              readingTime={lang === 'pt'
+                ? `Leitura estimada: ${estimateReadingMinutes(manifestoBodyText(article, lang))} min`
+                : `Estimated reading time: ${estimateReadingMinutes(manifestoBodyText(article, lang))} min`}
             />
             {hasBelt && !beltInHeader && <MediaBelt className="scrolly-reel fade-edges" items={strip} />}
             {/* 10/10/2026, fundador: a esteira com legenda sai do topo do Hero e
@@ -131,6 +136,7 @@ export function ArticleScrolly({ article, lang }: ArticleScrollyProps) {
       )}
 
       <ShareRow title={article.heroTitle[lang]} />
+      <ArticleEngagement slug={article.slug} lang={lang} />
     </div>
   )
 }

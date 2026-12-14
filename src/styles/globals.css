@@ -3,7 +3,9 @@
    Ordem de importação imutável: tokens → components → globals
    ============================================================================= */
 
+@import './tokens.canonical.css';
 @import './tokens.css';
+@import './brand-tbf.tokens.css';
 @import './components.css';
 @import './scrolly.css';
 
@@ -326,11 +328,11 @@ button {
 }
 
 .intent-option:has(input:checked) {
-  border-color: var(--tbf-border-active);
+  border-color: var(--tbf-border);
 }
 
 .intent-option:has(input:focus-visible) {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-accent) 28%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-focus-ring-color) 42%, transparent);
 }
 
 .intent-option input[type="radio"] {
@@ -363,7 +365,7 @@ button {
 }
 
 .intent-option:has(input:checked) .intent-option__name {
-  color: var(--tbf-accent);
+  color: var(--tbf-text-primary);
 }
 
 .intent-option__indicator {
@@ -381,8 +383,8 @@ button {
 }
 
 .intent-option:has(input:checked) .intent-option__indicator {
-  border-color: var(--tbf-accent);
-  background-color: var(--tbf-accent);
+  border-color: var(--tbf-border);
+  background-color: var(--tbf-bg-tertiary);
 }
 
 /* =============================================================================

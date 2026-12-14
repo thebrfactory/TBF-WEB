@@ -1,4 +1,5 @@
 import { readConsent } from '@/lib/consent'
+import { META_TRACKING_ENABLED } from '@/lib/meta-tracking-config'
 
 // Meta Pixel: ID por env. Vazio = integração inerte (ver components/Analytics/MetaPixel).
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? ''
@@ -46,6 +47,7 @@ export function normalizeUserData(input: {
 
 /** Dados salvos (objeto vazio se nada ou sem consentimento). Uso no cliente. */
 export function readSavedUserData(): MetaUserData {
+  if (!META_TRACKING_ENABLED) return {}
   try {
     const raw = localStorage.getItem(META_AM_STORAGE_KEY)
     if (!raw) return {}
@@ -126,6 +128,7 @@ export function trackMetaEvent(
   custom: Record<string, unknown> = {},
   userData: MetaUserData = {},
 ): boolean {
+  if (!META_TRACKING_ENABLED) return false
   if (typeof window === 'undefined') return false
   try {
     if (readConsent()?.marketing !== true) return false
@@ -160,6 +163,10 @@ export function trackMetaEvent(
  * (pixel + API de Conversoes, mesmo eventID).
  */
 export function trackMetaLead(input: { email?: string; phone?: string; name?: string } = {}): void {
+  if (!META_TRACKING_ENABLED) {
+    try { localStorage.removeItem(META_AM_STORAGE_KEY) } catch { /* storage bloqueado */ }
+    return
+  }
   if (typeof window === 'undefined') return
   try {
     if (readConsent()?.marketing !== true) return

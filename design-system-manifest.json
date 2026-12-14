@@ -1,0 +1,7 @@
+{
+  "updateCommand": "node scripts/update-design-system.mjs",
+  "canonicalHash": "2443df115287",
+  "canonicalArtifactSha256": "2de49efa50928724fabe18182e5e72f1bbb2d72aaf974854e771601568f80924",
+  "tokensJsonSha256": "522662d8708ebc23ce83b5f392129d50ea54e1d85c81343138722034b2353e41",
+  "brandArtifactSha256": "a1342c71a3eaab2f4ec213772c677b98483a9889be57fde147dc32ddbe4e40f8"
+}

@@ -42,9 +42,27 @@ import { RepresentedBy } from '@/components/tavaristico/RepresentedBy'
 import { BasedInShadow } from '@/components/tavaristico/BasedInShadow'
 import { localizedPath, type Lang } from '@/lib/i18n'
 import Image from 'next/image'
+import { StoryPlayer, type StoryGroup } from '@/components/StoryPlayer/StoryPlayer'
 
 export default function TavaristicoView({ lang }: { lang: Lang }) {
   const t = tavaristico[lang]
+  const veraozao: StoryGroup[] = [{
+    id: 'veraozao',
+    handle: 'VERÃOZÃO',
+    avatarSrc: '/images/pitch/veraozao/o-avatar.webp',
+    items: [
+      ['story-01-chave', 'Key visual'],
+      ['story-02-atmosfera', 'Atmosphere'],
+      ['story-03-rua', 'The street'],
+      ['story-04-marca', 'The brand'],
+      ['story-05-pessoas', 'People'],
+      ['story-06-publico', 'Audience'],
+    ].map(([file, role]) => ({
+      src: `/images/pitch/veraozao/${file}.webp`,
+      alt: `VERÃOZÃO campaign, ${role.toLowerCase()}`,
+      role: `VERÃOZÃO · ${role}`,
+    })),
+  }]
 
   const socialLinks: SocialLink[] = [
     { key: 'instagram', href: IDENTITY.socials.instagram, label: t.index.instagramLabel },
@@ -147,6 +165,17 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
           <SocialIcons links={socialLinks} className={styles.heroSocial} />
         </div>
       </header>
+
+      <section className="container" aria-labelledby="veraozao-title" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))', alignItems: 'center', gap: 'var(--tbf-space-6)', paddingBlock: 'var(--tbf-space-8)' }}>
+        <div style={{ width: 'min(100%, calc(min(72vh, 34rem) * 9 / 16))' }}>
+          <StoryPlayer variant="inline" thumbs lang={lang} label={t.index.summerCampaignTitle} groups={veraozao} />
+        </div>
+        <div>
+          <span className={styles.label}>{t.index.campaignsLabel}</span>
+          <h2 id="veraozao-title">{t.index.summerCampaignTitle}</h2>
+          <p>{t.index.summerCampaignDescription}</p>
+        </div>
+      </section>
 
       {/* SELECTED WORK, partes 10 e 11: peças editoriais com hierarquia, não
           grade uniforme. Correção 09/09/2026: o trabalho vem antes da

@@ -10,6 +10,10 @@
 
 :root {
   /* ─── 1.1 Color Primitives ─── */
+  --tbf-safe-top: env(safe-area-inset-top, 0px);
+  --tbf-safe-right: env(safe-area-inset-right, 0px);
+  --tbf-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tbf-safe-left: env(safe-area-inset-left, 0px);
   --tbf-color-obsidian:       #000000;
   --tbf-color-parchment:      #F0EDE6;
   --tbf-color-amber:          #FF6500;
@@ -205,9 +209,9 @@
   /* ─── 2.3 Color Interactive & Accent ─── */
   --tbf-accent:               var(--tbf-color-amber);
   --tbf-accent-melfiore:      var(--tbf-color-crimson);
-  --tbf-focus:                var(--tbf-color-amber);
+  --tbf-focus:                var(--tbf-color-parchment);
   --tbf-border:               var(--tbf-color-mist);
-  --tbf-border-active:        var(--tbf-color-amber);
+  --tbf-border-active:        var(--tbf-color-parchment);
   --tbf-cta-bg:               var(--tbf-color-parchment);
   --tbf-cta-text:             var(--tbf-color-obsidian);
   --tbf-cta-bg-hover:         var(--tbf-color-amber);
@@ -460,7 +464,7 @@
 
   /* ─── 2.11 Focus Ring Semantic ─── */
   --tbf-focus-ring-width:  2px;
-  --tbf-focus-ring-color:  var(--tbf-focus);
+  --tbf-focus-ring-color:  var(--tbf-color-parchment);
   --tbf-focus-ring-offset: 3px;
   --tbf-focus-ring-radius: var(--tbf-radius-focus);
 
@@ -486,8 +490,8 @@
 
 :root {
   /* ─── 3.1 Navigation Header ─── */
-  --tbf-nav-height-sm:       var(--tbf-space-raw-48);
-  --tbf-nav-height-xl:       var(--tbf-space-raw-64);
+  --tbf-nav-height-sm:       calc(var(--tbf-space-raw-48) + var(--tbf-safe-top));
+  --tbf-nav-height-xl:       calc(var(--tbf-space-raw-64) + var(--tbf-safe-top));
   --tbf-nav-bg:              transparent;
   --tbf-nav-bg-scrolled:     var(--tbf-bg-primary);
   --tbf-nav-border-scrolled: var(--tbf-border);
@@ -650,7 +654,7 @@
   --tbf-select-border:           var(--tbf-border);
   --tbf-select-border-focus:     var(--tbf-border-active);
   --tbf-select-option-hover:     var(--tbf-accent);
-  --tbf-select-option-selected:  var(--tbf-accent);
+  --tbf-select-option-selected:  var(--tbf-bg-tertiary);
   --tbf-select-disabled-opacity: 0.4;
   --tbf-select-dropdown-bg:      var(--tbf-bg-secondary);
   --tbf-select-dropdown-border:  var(--tbf-border);
@@ -662,8 +666,8 @@
   --tbf-tag-border:      var(--tbf-border);
   --tbf-tag-bg-hover:    var(--tbf-accent);
   --tbf-tag-text-hover:  var(--tbf-color-obsidian);
-  --tbf-tag-bg-active:   var(--tbf-accent);
-  --tbf-tag-text-active: var(--tbf-color-obsidian);
+  --tbf-tag-bg-active:   var(--tbf-bg-tertiary);
+  --tbf-tag-text-active: var(--tbf-text-primary);
   --tbf-tag-radius:      var(--tbf-radius-tag);
   --tbf-tag-padding-x:   var(--tbf-space-raw-12);
   --tbf-tag-padding-y:   var(--tbf-space-raw-4);

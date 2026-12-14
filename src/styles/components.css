@@ -14,6 +14,7 @@
   left: 0;
   right: 0;
   height: var(--tbf-nav-height-sm);
+  padding-top: var(--tbf-safe-top);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -211,7 +212,7 @@
 .lang-switch {
   position: fixed;
   /* Centrada na altura da barra de navegacao, nao colada no topo. */
-  top: calc((var(--tbf-nav-height-sm) - var(--tbf-lang-switch-h)) / 2);
+  top: calc(var(--tbf-safe-top) + (var(--tbf-nav-height-sm) - var(--tbf-safe-top) - var(--tbf-lang-switch-h)) / 2);
   right: var(--tbf-grid-margin-sm);
   z-index: calc(var(--tbf-nav-z) + 1);
   box-sizing: border-box;
@@ -233,7 +234,7 @@
 
 @media (min-width: 1280px) {
   .lang-switch {
-    top: calc((var(--tbf-nav-height-xl) - var(--tbf-lang-switch-h)) / 2);
+    top: calc(var(--tbf-safe-top) + (var(--tbf-nav-height-xl) - var(--tbf-safe-top) - var(--tbf-lang-switch-h)) / 2);
     right: var(--tbf-grid-margin-xl);
   }
 }
@@ -544,7 +545,7 @@
    borda). Fica position: fixed → não trava o scroll da página. */
 .newsletter-popup {
   position: fixed;
-  bottom: calc(var(--tbf-space-4) + env(safe-area-inset-bottom));
+  bottom: calc(var(--tbf-space-4) + var(--tbf-safe-bottom));
   left: 50%;
   width: min(420px, calc(100vw - var(--tbf-space-8)));
   background-color: var(--tbf-bg-primary);
@@ -2028,7 +2029,7 @@ textarea.field__input {
    ============================================================================= */
 .cookie-banner {
   position: fixed;
-  bottom: calc(var(--tbf-space-4) + env(safe-area-inset-bottom));
+  bottom: calc(var(--tbf-space-4) + var(--tbf-safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: min(420px, calc(100vw - var(--tbf-space-8)));
@@ -2252,10 +2253,14 @@ button.tag {
 }
 
 a.tag:hover,
-button.tag:hover,
-.tag--active {
+button.tag:hover {
   background-color: var(--tbf-tag-bg-hover);
   color: var(--tbf-tag-text-hover);
+}
+
+.tag--active {
+  background-color: var(--tbf-tag-bg-active);
+  color: var(--tbf-tag-text-active);
 }
 
 a.tag:focus-visible,

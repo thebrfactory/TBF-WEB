@@ -1,34 +1,5 @@
-// =============================================================================
-// Dicionário de /creators/tavaristico/hospitality — A PROPOSTA COMERCIAL
-// -----------------------------------------------------------------------------
-// Pedido do fundador (#01 CHANGES 2026-08-14): "preciso que crie uma página no
-// site que vai ser para uma proposta diferente. Preciso selecionar as fotos mais
-// comerciais do Ô De Casa Hostel (...) É uma proposta de fotografias mais
-// comerciais com foco em apresentação dentro do Booking e outros motores de
-// hospedagem."
-//
-// O QUE ESTA PÁGINA É, e o que ela não é. Ela NÃO é um case do portfólio: o Ô de
-// Casa já tem o dele (`o-18-years` em `_data.ts`), e case olha para trás. Esta
-// olha para frente — é uma OFERTA, endereçada a quem administra uma hospedagem e
-// vive de conversão dentro do Booking, do Airbnb, do Hostelworld. Por isso ela
-// mora numa rota-filha do portfólio em vez de virar mais um item da vitrine:
-// serve de prova de que o autor da oferta é o mesmo autor daquelas fotos.
-//
-// O ARGUMENTO, e ele é o miolo da página. Todo anúncio de hospedagem em motor de
-// reserva foi fotografado do mesmo jeito: a cama de frente, o banheiro de canto,
-// a fachada às onze da manhã. O hóspede compara vinte anúncios idênticos e
-// escolhe por preço, porque foi a única variável que sobrou. Uma hospedagem que
-// mostra CULTURA sai da comparação por preço, porque passa a ser a única com
-// aquilo. As catorze fotos são o argumento: nenhuma delas é uma cama.
-//
-// Fonte das fotos: seleção do próprio fundador em
-// `TAV05 → TBF .Ô De Casa → RAW → SAÍDA`, 14 arquivos, convertidos para webp a
-// 2000px. Cliente real, trabalho real — o Ô de Casa é o primeiro cliente da casa.
-//
-// As catorze legendas são as FUNÇÕES de cada foto num anúncio, não descrições
-// bonitas: é isso que transforma a galeria em argumento comercial em vez de
-// álbum. Ver `SHOTS` no fim do arquivo.
-// =============================================================================
+// Dicionário do portfólio Where Brazil Stays, com texto em inglês e português.
+// SHOTS e HIGHLIGHTS contêm os arquivos, créditos, descrições e dimensões.
 
 import type { Lang } from '@/lib/i18n'
 
@@ -39,16 +10,12 @@ export interface Shot {
   /** Proporção nativa do arquivo. Evita salto de layout no carregamento. */
   w: number
   h: number
-  /** A FUNÇÃO da foto dentro de um anúncio de hospedagem. */
+  /** Contexto desta foto na sequência do portfólio. */
   role: { en: string; pt: string }
   alt: { en: string; pt: string }
 }
 
-/**
- * As catorze, na ordem de leitura da página — que é uma ORDEM DE ANÚNCIO, não a
- * ordem em que foram tiradas: chegada, espaço, gente, noite. É a sequência em
- * que o hóspede decide.
- */
+/** As catorze fotografias seguem a sequência de chegada, espaço, gente e noite. */
 export const SHOTS: Shot[] = [
   {
     src: `${base}/13-recepcao.webp`,
@@ -193,24 +160,7 @@ export const SHOTS: Shot[] = [
 ]
 
 
-// =============================================================================
-// OS DESTAQUES DO PERFIL — a segunda leva de material (2026-08-14)
-// -----------------------------------------------------------------------------
-// Pedido do fundador: "use também esses materiais seguindo a mesma lógica do
-// layout 05 no pitch". A pasta é `TAV05 → TBF .Ô De Casa → 02. MARÇO →
-// DESTAQUES`, 81 arquivos; entram treze.
-//
-// POR QUE ESTES TREZE, e por que eles fecham o argumento da página. As catorze
-// fotos de cima são FOTOGRAFIA: provam que a casa foi bem fotografada. Estas
-// são os DESTAQUES do perfil, e provam outra coisa, que é o que um hoteleiro
-// precisa ver: que o mesmo material vira um anúncio navegável, tipo por tipo de
-// quarto, com o preço da diária longe da conversa. É literalmente um anúncio de
-// Booking, só que contado por quem tem voz.
-//
-// A ordem é a de um anúncio de verdade: o que fazer, onde dormir (por tipo de
-// acomodação, que é como o hóspede filtra), o que comer, a prova social, e a
-// cidade. O último quadro é o único com número, e o número é deles, não nosso.
-// =============================================================================
+// Seleção de quadros do perfil social do Ô de Casa, mantidos na sequência original.
 
 const destaques = '/images/creators/tavaristico/hospitality/destaques'
 
@@ -246,85 +196,75 @@ const en = {
   meta: {
     title: 'Where Brazil Stays · Tavarístico',
     description:
-      'Commercial photography for hostels, hotels and guesthouses, made for Booking, Airbnb and the other booking engines. Selected work: Ô de Casa Hostel, São Paulo.',
+      'Where Brazil Stays. A photographic portrait of Ô de Casa Hostel in São Paulo, by Tavarístico.',
   },
-  eyebrow: 'Creators · Tavarístico · Proposal',
+  eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfolio',
-  title: 'Ô De Casa! Somebody just arrived.',
+  title: 'Where Brazil Stays: Make Brazil impossible to ignore',
   deck:
     'Ô de Casa is a hostel in São Paulo and the first client of .TBF. A mural at the door, plants in the hallway, a hammock, a sax over the DJ deck, a room in Brazil shirts for the match. This is the house, and this is why people stay.',
   thesis: 'Make Brazil impossible to ignore, one house at a time.',
-  thesisSub:
-    'That is what .TBF. does. It started at Ô de Casa.',
+  thesisSub: 'A photographic portrait of Ô de Casa Hostel, São Paulo.',
 
-  argumentTitle: 'What the engines actually reward',
+  argumentTitle: 'A hostel told through the people who stay there',
   argument: [
     {
       n: '01',
       title: 'The first photo decides',
-      body:
-        'On a phone, a listing is one image and a number. The image has under a second to say something the next twenty will not say.',
+      body: 'The entrance mural, reception and shared spaces introduce the hostel before the rooms.',
     },
     {
       n: '02',
       title: 'People in the frame',
-      body:
-        'An empty room says the room is available. A room with people in it says the stay is worth having. Booking listings are almost always empty.',
+      body: 'Guests appear in the pool, lounge and outdoor areas throughout the photographs.',
     },
     {
       n: '03',
       title: 'Night counts as a room',
-      body:
-        'Properties are photographed by daylight and sold for the night. What the place is like after dark is exactly what the guest is trying to imagine, and almost nobody shows it.',
+      body: 'The lit pool and the street outside show the hostel after dark.',
     },
     {
       n: '04',
       title: 'The neighbourhood is part of the room',
-      body:
-        'Nobody travels to a bed. The street, the bar on the corner, the walk back. All of it is inventory, and none of it is in the gallery.',
+      body: 'The night street outside the hostel extends the portrait into its neighbourhood.',
     },
   ],
 
   reelLabel: 'Ô de Casa Hostel, São Paulo. Fourteen frames, none of them a bed.',
 
-  listingTitle: 'And then it becomes a listing.',
+  listingTitle: 'Ô de Casa, in moments',
   listingDeck:
-    'The same material, cut for the place people actually browse. Room type by room type, with the nightly rate nowhere near the argument. This is the hostel profile as it stands today.',
-  listingRole: 'What this frame answers',
+    'A closer look at the details, people and shared spaces that make Ô de Casa what it is.',
+  listingRole: 'In the sequence',
 
   galleryTitle: 'Ô de Casa Hostel, São Paulo',
   galleryDeck:
-    'Fourteen frames. Not one of them is a bed. This is what the same property looks like when it is photographed as a place instead of as a room count.',
-  roleLabel: 'Role in a listing',
+    'Fourteen photographs of the entrance, rooms, shared spaces, guests, staff and the street outside.',
+  roleLabel: 'In the sequence',
 
-  deliverableTitle: 'What the work is',
+  deliverableTitle: 'The photographic approach',
   deliverables: [
     {
-      title: 'A shoot built around the listing',
-      body:
-        'Shot list written from what the engines rank and what the guest scrolls past, not from a generic interiors brief.',
+      title: 'The place, as it is lived',
+      body: 'Shared spaces, small details and the people who give the hostel its character.',
     },
     {
-      title: 'Day and night, guests included',
-      body:
-        'Arrival, common areas, the amenity after dark, staff and guests in frame with releases signed on the day.',
+      title: 'Day and night',
+      body: 'The pool after dark, arrival, common areas, staff and guests in the frame.',
     },
     {
-      title: 'Delivered in the formats the engines want',
-      body:
-        'Sized and cropped for Booking, Airbnb, Hostelworld and Google, plus verticals for stories and reels. One shoot, every surface.',
+      title: 'A lived in portrait',
+      body: 'A sequence that presents the hostel as a place and a meeting point, beyond its rooms.',
     },
     {
-      title: 'An ordered gallery, not a folder',
-      body:
-        'The photographs arrive in the sequence the guest decides in, with the role of each frame written down, in the same order used on this page.',
+      title: 'Fourteen frames',
+      body: 'The gallery follows the experience of arriving, moving through the house and staying there.',
     },
   ],
 
-  ctaTitle: 'Bring your property.',
-  ctaBody:
-    'Tell us where it is, how many rooms, and what people say when they leave. We answer with a shot list.',
-  ctaButton: 'Start a conversation',
+  ctaTitle: 'Ô de Casa Hostel',
+  ctaBody: 'São Paulo, Brazil',
+  ctaButton: 'View the portfolio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Photographs: Ô de Casa Hostel, São Paulo. Client of .TBF. inc.',
 }
@@ -333,84 +273,75 @@ const pt: typeof en = {
   meta: {
     title: 'Onde o Brasil se hospeda · Tavarístico',
     description:
-      'Fotografia comercial para hostels, hotéis e pousadas, feita para o Booking, o Airbnb e os outros motores de reserva. Trabalho selecionado: Ô de Casa Hostel, São Paulo.',
+    'Where Brazil Stays. Um retrato fotográfico do Ô de Casa Hostel, em São Paulo, por Tavarístico.',
   },
-  eyebrow: 'Creators · Tavarístico · Proposta',
+  eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfólio',
-  title: 'Ô De Casa! Chegou alguém.',
+  title: 'Where Brazil Stays: Make Brazil impossible to ignore',
   deck:
     'O Ô de Casa é um hostel em São Paulo e o primeiro cliente da .TBF. Um mural na porta, plantas no corredor, uma rede, um sax em cima da mesa de DJ, uma sala de camisa do Brasil para o jogo. Esta é a casa, e é por isso que o povo fica.',
   thesis: 'Tornar o Brasil impossível de ignorar, uma casa de cada vez.',
-  thesisSub: 'É o que a .TBF. faz. Começou no Ô de Casa.',
+  thesisSub: 'Um retrato fotográfico do Ô de Casa Hostel, em São Paulo.',
 
-  argumentTitle: 'O que os motores realmente premiam',
+  argumentTitle: 'Um hostel contado por quem se hospeda nele',
   argument: [
     {
       n: '01',
       title: 'A primeira foto decide',
-      body:
-        'No celular, um anúncio é uma imagem e um número. A imagem tem menos de um segundo para dizer alguma coisa que os próximos vinte não vão dizer.',
+      body: 'O mural da entrada, a recepção e os espaços compartilhados apresentam o hostel antes dos quartos.',
     },
     {
       n: '02',
       title: 'Gente dentro do quadro',
-      body:
-        'Quarto vazio diz que o quarto está disponível. Quarto com gente diz que a estadia vale a pena. Anúncio de Booking é quase sempre vazio.',
+      body: 'Hóspedes aparecem na piscina, na sala e nas áreas externas ao longo das fotografias.',
     },
     {
       n: '03',
       title: 'A noite conta como cômodo',
-      body:
-        'A hospedagem é fotografada de dia e vendida para a noite. Como é o lugar depois que escurece é exatamente o que o hóspede está tentando imaginar, e quase ninguém mostra.',
+      body: 'A piscina iluminada e a rua em frente mostram o hostel depois que escurece.',
     },
     {
       n: '04',
       title: 'O bairro faz parte do quarto',
-      body:
-        'Ninguém viaja para uma cama. A rua, o bar da esquina, a volta a pé. Tudo isso é inventário, e nada disso está na galeria.',
+      body: 'A rua à noite estende o retrato do hostel para o bairro ao redor.',
     },
   ],
 
   reelLabel: 'Ô de Casa Hostel, São Paulo. Catorze quadros, nenhum deles uma cama.',
 
-  listingTitle: 'E aí vira anúncio.',
+  listingTitle: 'Ô de Casa, em momentos',
   listingDeck:
-    'O mesmo material, recortado para o lugar onde as pessoas de fato procuram. Tipo de quarto por tipo de quarto, com o valor da diária longe do argumento. É o perfil do hostel como ele está hoje.',
-  listingRole: 'O que este quadro responde',
+    'Um olhar mais próximo para os detalhes, as pessoas e os espaços compartilhados que fazem o Ô de Casa ser o que é.',
+  listingRole: 'Na sequência',
 
   galleryTitle: 'Ô de Casa Hostel, São Paulo',
   galleryDeck:
-    'Catorze quadros. Nenhum deles é uma cama. É assim que a mesma hospedagem fica quando é fotografada como lugar, e não como número de quartos.',
-  roleLabel: 'Função no anúncio',
+    'Catorze fotografias da entrada, dos quartos, dos espaços compartilhados, dos hóspedes, da equipe e da rua.',
+  roleLabel: 'Na sequência',
 
-  deliverableTitle: 'O que é o trabalho',
+  deliverableTitle: 'O olhar fotográfico',
   deliverables: [
     {
-      title: 'Um ensaio construído em cima do anúncio',
-      body:
-        'Lista de fotos escrita a partir do que os motores rankeiam e do que o hóspede pula, não de um briefing genérico de interiores.',
+      title: 'O lugar como ele é vivido',
+      body: 'Espaços compartilhados, pequenos detalhes e as pessoas que dão personalidade ao hostel.',
     },
     {
-      title: 'Dia e noite, com hóspede dentro',
-      body:
-        'Chegada, áreas comuns, o diferencial depois de escurecer, equipe e hóspedes no quadro com autorização de imagem assinada no dia.',
+      title: 'Dia e noite',
+      body: 'A piscina depois que escurece, a chegada, áreas comuns, equipe e hóspedes no quadro.',
     },
     {
-      title: 'Entregue nos formatos que os motores pedem',
-      body:
-        'Dimensionado e recortado para Booking, Airbnb, Hostelworld e Google, mais os verticais para stories e reels. Um ensaio, todas as superfícies.',
+      title: 'Um retrato vivido',
+      body: 'Uma sequência que apresenta o hostel como lugar e ponto de encontro, além dos quartos.',
     },
     {
-      title: 'Uma galeria ordenada, não uma pasta',
-      body:
-        'As fotos chegam na sequência em que o hóspede decide, com a função de cada quadro escrita, na mesma ordem usada nesta página.',
+      title: 'Catorze quadros',
+      body: 'A galeria percorre a chegada, o movimento pela casa e a experiência de ficar ali.',
     },
   ],
 
-  ctaTitle: 'Traga a sua hospedagem.',
-  ctaBody:
-    'Conte onde fica, quantos quartos tem e o que as pessoas falam quando vão embora. A gente responde com uma lista de fotos.',
-  ctaButton: 'Começar uma conversa',
+  ctaTitle: 'Ô de Casa Hostel',
+  ctaBody: 'São Paulo, Brasil',
+  ctaButton: 'Ver portfólio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Fotografias: Ô de Casa Hostel, São Paulo. Cliente da .TBF. inc.',
 }
