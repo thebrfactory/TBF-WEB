@@ -1,6 +1,5 @@
-// Rota `/pt/creators/tavaristico/hospitality` — português.
-// Mesma view da rota em inglês; aqui a proposta É traduzida por inteiro,
-// inclusive as legendas das fotos (ver o cabeçalho da view).
+// Rota `/pt/creators/tavaristico/hospitality`, português.
+// Portfólio Where Brazil Stays. Mesma view da rota em inglês, com textos em português.
 
 import type { Metadata } from 'next'
 import { hospitality } from '@/content/i18n/pages/hospitality'

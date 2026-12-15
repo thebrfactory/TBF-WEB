@@ -71,9 +71,11 @@
   margin-top: calc(33px - 0.525em);
 }
 
-a.ventureName:hover,
-a.ventureName:focus-visible {
+a.ventureName:hover {
   color: var(--tbf-accent);
+}
+a.ventureName:focus-visible {
+  color: var(--tbf-focus, #fff);
 }
 
 /* Tags em letreiro (09/10/2026): entram pela direita, saem pela esquerda
@@ -174,7 +176,7 @@ a.ventureName:focus-visible {
   inset: -16px -8px;
 }
 .moreBtn:hover,
-.moreBtn:focus-visible { color: var(--tbf-accent); }
+.moreBtn:focus-visible { color: var(--tbf-focus, #fff); }
 .moreBtn:focus-visible { outline: 2px solid var(--tbf-color-parchment); outline-offset: 4px; }
 
 .moreIcon {

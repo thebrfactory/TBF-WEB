@@ -374,7 +374,8 @@ export default async function ArticleView({
             alt={post.heroImage?.alt ?? post.title}
             fill
             priority
-            sizes="100vw"
+            quality={80}
+            sizes="(min-width: 1280px) 1280px, 100vw"
             style={{ objectFit: 'cover' }}
           />
         ) : (

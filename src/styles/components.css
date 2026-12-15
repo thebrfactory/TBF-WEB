@@ -1924,7 +1924,7 @@
 .field__input:focus-visible {
   outline: none;
   border-color: var(--tbf-input-border-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-accent) 28%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-focus) 28%, transparent);
 }
 
 .field--error .field__input {
@@ -2214,7 +2214,7 @@ textarea.field__input {
 .select:focus-visible {
   outline: none;
   border-color: var(--tbf-select-border-focus);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-accent) 28%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tbf-focus) 28%, transparent);
 }
 
 .select:disabled {

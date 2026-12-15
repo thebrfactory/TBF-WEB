@@ -31,8 +31,8 @@
    evidência logo de cara, com uma dinâmica tipo um carrossel bem rápido".
 
    Ele está certo sobre o problema. A página abria com três parágrafos de texto,
-   e a primeira foto só aparecia depois de duas dobras. Numa proposta de
-   FOTOGRAFIA, isso é pedir para o cliente acreditar antes de ver.
+   e a primeira foto só aparecia depois de duas dobras. Num portfólio de
+   FOTOGRAFIA, a imagem vem antes do texto.
 
    O reel corre de ponta a ponta, fora do `.container`, logo abaixo da migalha.
    RÁPIDO de propósito (18s contra os 42s da esteira do rodapé da página): a
@@ -102,8 +102,8 @@
 }
 
 /* ─── ABERTURA ─────────────────────────────────────────────────────────────
-   O título é a frase mais dura da página, e é de propósito: a proposta abre
-   dizendo o problema do cliente, não o nome de quem assina. */
+   O título é a frase mais dura da página, e é de propósito: o título abre
+   a página antes do nome de quem assina. */
 .hero {
   padding-block: var(--tbf-space-8) var(--tbf-space-20);
 }

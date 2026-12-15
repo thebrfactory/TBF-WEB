@@ -458,11 +458,11 @@
 }
 .socialLink:hover,
 .socialLink:focus-visible {
-  color: var(--tbf-accent);
+  color: var(--tbf-text-primary);
   opacity: 1;
 }
 .socialLink:focus-visible {
-  outline: 2px solid var(--tbf-accent);
+  outline: 2px solid var(--tbf-focus, #fff);
   outline-offset: 2px;
 }
 
@@ -607,7 +607,7 @@
 .venturePrimary .ventureName { font-size: var(--tav-text-title-lg); line-height: 1; }
 .ventureSecondary .ventureName { font-size: var(--tav-text-title); line-height: 1.05; }
 .ventureRow:hover .ventureName,
-.ventureRow:focus-visible .ventureName { color: var(--tbf-accent); }
+.ventureRow:focus-visible .ventureName { color: var(--tbf-focus, #fff); }
 .ventureCategory {
   font-family: var(--mono);
   font-size: var(--tav-text-micro);
@@ -1000,4 +1000,59 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .basedInShadow { transition: none; }
+}
+
+/* ─── CAMPANHA VERÃOZÃO, logo depois do hero ───────────────────────────── */
+.veraozao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--tbf-space-8);
+  padding-block: var(--tbf-space-12);
+}
+.veraozaoText { display: flex; flex-direction: column; gap: var(--tbf-space-4); min-width: 0; }
+.veraozaoTitle {
+  font-family: var(--tbf-font-family-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 13vw, 6rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.veraozaoLine {
+  font-family: var(--tbf-font-family-display);
+  font-weight: 500;
+  font-size: var(--tav-text-body-lg);
+  line-height: 1.25;
+}
+.veraozaoDescription {
+  font-family: var(--tbf-font-family-display);
+  font-weight: 300;
+  font-size: var(--tav-text-body);
+  line-height: 1.5;
+  color: var(--tbf-text-secondary);
+  max-width: 36rem;
+}
+.veraozaoMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tbf-space-3);
+  margin-top: var(--tbf-space-2);
+}
+.veraozaoMetric dt {
+  font-family: var(--tbf-font-family-display);
+  font-weight: 800;
+  font-size: clamp(1.2rem, 5.2vw, 2rem);
+  line-height: 1.1;
+  color: var(--tbf-accent);
+}
+.veraozaoMetric dd {
+  margin: 0.25rem 0 0;
+  font-size: var(--tav-text-meta);
+  line-height: 1.3;
+  color: var(--tbf-text-secondary);
+}
+.veraozaoSource { font-size: var(--tav-text-label); color: var(--tbf-text-secondary); }
+.veraozaoPlayer { width: min(100%, 24rem); justify-self: center; min-width: 0; }
+@media (min-width: 900px) {
+  .veraozao { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: var(--tbf-space-12); }
+  .veraozaoPlayer { width: min(100%, 26rem); justify-self: end; }
 }

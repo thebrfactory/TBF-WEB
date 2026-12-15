@@ -38,9 +38,21 @@ const en = {
     introStatement:
       'My background is in advertising and creative direction. Today, I work across brands, products and businesses, exploring how technology and AI can turn ideas into new forms of value.',
     selectedWorkLabel: 'Selected Work',
-    summerCampaignTitle: 'VERÃOZÃO',
-    summerCampaignDescription: 'Selected campaign imagery for Ô de Casa Hostel.',
-    summerCampaignAlt: 'VERÃOZÃO campaign visual',
+    veraozao: {
+      label: 'Campaign',
+      title: 'VERÃOZÃO',
+      line: 'When the summer season becomes a lifestyle.',
+      description:
+        'A summer campaign for Ô de Casa Hostel, created by .TBF.: key visuals, stories and party programming across the season.',
+      metrics: [
+        { value: '408,992', label: 'views in 30 days' },
+        { value: '31.9%', label: 'of viewers did not follow the account' },
+        { value: '+28.3%', label: 'taps on external links' },
+      ],
+      source: 'Instagram @odecasahostel, professional dashboard, Jan 28 to Feb 26, 2026.',
+      roles: ['Cover', 'Cover', 'Key visual', 'Atmosphere', 'The street', 'The brand', 'People', 'Audience'],
+      alt: 'VERÃOZÃO campaign story',
+    },
     // Título de campanhas, correção 09/09/2026: o convite entra no próprio
     // título, em itálico, e sai do componente Campaigns (inviteLabel="").
     campaignsLabel: 'Selected Campaigns',
@@ -116,9 +128,21 @@ const pt: typeof en = {
     introStatement:
       'Venho da publicidade e da direção de arte. Hoje trabalho entre marcas, produtos e negócios, explorando como tecnologia e IA transformam ideias em novas formas de valor.',
     selectedWorkLabel: 'Trabalhos Selecionados',
-    summerCampaignTitle: 'VERÃOZÃO',
-    summerCampaignDescription: 'Imagens selecionadas da campanha do Ô de Casa Hostel.',
-    summerCampaignAlt: 'Imagem da campanha VERÃOZÃO',
+    veraozao: {
+      label: 'Campanha',
+      title: 'VERÃOZÃO',
+      line: 'Quando a temporada de verão passa a ser um lifestyle.',
+      description:
+        'Campanha de verão do Ô de Casa Hostel, criada pela .TBF.: peças, stories e programação de festas ao longo da temporada.',
+      metrics: [
+        { value: '408.992', label: 'visualizações em 30 dias' },
+        { value: '31,9%', label: 'de quem viu não seguia a conta' },
+        { value: '+28,3%', label: 'toques em links externos' },
+      ],
+      source: 'Instagram @odecasahostel, painel profissional, 28 jan a 26 fev 2026.',
+      roles: ['Capa', 'Capa', 'Peça-chave', 'Atmosfera', 'A rua', 'A marca', 'Pessoas', 'Público'],
+      alt: 'Story da campanha VERÃOZÃO',
+    },
     campaignsLabel: 'Campanhas Selecionadas',
     campaignsParenthetical: '(toque para abrir)',
     campaignsCaseLabel: 'Caso Selecionado',

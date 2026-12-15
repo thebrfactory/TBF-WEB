@@ -1,9 +1,17 @@
+/* Serviços da casa. Mobile: trilho horizontal com snap. Desktop: grade 3x2.
+   Só tokens do design system; seleção/hover em neutros, sem laranja. */
 .section {
   padding-block: var(--tbf-space-8);
 }
 
+.head {
+  display: grid;
+  gap: var(--tbf-space-2);
+  margin-bottom: var(--tbf-space-6);
+}
+
 .label {
-  margin: 0 0 var(--tbf-space-4);
+  margin: 0;
   color: var(--tbf-text-tertiary);
   font-family: var(--tbf-font-family-mono, monospace);
   font-size: 0.75rem;
@@ -11,33 +19,123 @@
   text-transform: uppercase;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
+.heading {
+  margin: 0;
+  font-family: var(--tbf-font-family-display);
+  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.rail {
+  display: flex;
   gap: var(--tbf-space-3);
+  margin: 0 calc(var(--tbf-space-4) * -1);
+  padding: 0 var(--tbf-space-4) var(--tbf-space-3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tbf-space-4);
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
+  display: flex;
 }
 
 .card {
+  position: relative;
   display: grid;
-  align-content: start;
-  min-height: 9rem;
-  gap: var(--tbf-space-2);
+  flex: 1;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 17rem;
+  gap: var(--tbf-space-3);
   padding: var(--tbf-space-5);
+  overflow: hidden;
+  border: 1px solid var(--tbf-border);
   border-radius: var(--tbf-radius-card);
   background: var(--tbf-bg-secondary);
   color: var(--tbf-text-primary);
   text-decoration: none;
+  isolation: isolate;
   transition:
-    background-color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element),
-    transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+    transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element),
+    border-color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
 }
 
-.card:hover {
+/* Preenchimento neutro que sobe do rodapé no hover/foco/toque. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--tbf-bg-tertiary);
+  transform: translateY(101%);
+  transition: transform 520ms var(--tbf-motion-easing-element);
 }
 
+.num {
+  font-family: var(--tbf-font-family-display);
+  font-size: clamp(3.5rem, 14vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--tbf-color-flint, var(--tbf-text-tertiary));
+  transition:
+    color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element),
+    -webkit-text-stroke-color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--tbf-font-family-display);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.body {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--tbf-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.arrow {
+  justify-self: end;
+  font-size: 1.5rem;
+  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+}
+
+.card:hover,
+.card:focus-visible,
 .card:active {
-  transform: scale(0.99);
+  border-color: var(--tbf-border-active);
+}
+
+.card:hover::before,
+.card:focus-visible::before,
+.card:active::before {
+  transform: translateY(0);
+}
+
+.card:hover .num,
+.card:focus-visible .num {
+  color: var(--tbf-text-primary);
+  -webkit-text-stroke-color: var(--tbf-text-primary);
+}
+
+.card:hover .arrow,
+.card:focus-visible .arrow {
+  transform: translate(0.25rem, -0.25rem);
 }
 
 .card:focus-visible {
@@ -45,24 +143,33 @@
   outline-offset: var(--tbf-focus-ring-offset);
 }
 
-.title {
-  margin: 0;
-  font-family: var(--tbf-font-family-display);
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 800;
-  line-height: 1.1;
+/* Entrada ligada ao scroll, onde houver suporte. */
+@supports (animation-timeline: view()) {
+  .item {
+    animation: fade linear both;
+    animation-timeline: view(inline);
+    animation-range: entry 0% entry 60%;
+  }
 }
 
-.body {
-  margin: 0;
-  max-width: 34ch;
-  color: var(--tbf-text-secondary);
+@keyframes fade {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-.arrow {
-  align-self: end;
-  margin-top: var(--tbf-space-2);
-  font-size: 1.25rem;
+@keyframes rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -70,7 +177,44 @@
     padding-block: var(--tbf-space-10);
   }
 
-  .grid {
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .rail {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .item {
+    flex: initial;
+  }
+
+  .card {
+    min-height: 18rem;
+  }
+
+  @supports (animation-timeline: view()) {
+    .item {
+      animation-name: rise;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    animation: none;
+  }
+
+  .card,
+  .card::before,
+  .arrow {
+    transition: none;
   }
 }

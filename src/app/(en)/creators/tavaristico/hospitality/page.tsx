@@ -1,7 +1,6 @@
-// Rota `/creators/tavaristico/hospitality` — inglês.
-// A proposta de fotografia comercial para hospedagem. A página vive em
-// src/views/HospitalityView.tsx; o porquê dela, no dicionário
-// src/content/i18n/pages/hospitality.ts.
+// Rota `/creators/tavaristico/hospitality`, inglês.
+// Portfólio Where Brazil Stays. A página vive em src/views/HospitalityView.tsx;
+// os textos, em src/content/i18n/pages/hospitality.ts.
 
 import type { Metadata } from 'next'
 import { hospitality } from '@/content/i18n/pages/hospitality'

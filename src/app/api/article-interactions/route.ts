@@ -11,6 +11,25 @@ import {
   visitorDigest,
 } from '@/lib/article-interactions'
 import { materiaLocal } from '@/content/articles'
+import { localAddComment, localSetLike, localView } from '@/lib/article-interactions-local'
+
+// Dev local sem credencial do Sanity: arquivo em .local-data. Produção nunca usa.
+const LOCAL_STORE = process.env.NODE_ENV !== 'production'
+
+// Limite por IP (memória do processo): barra rajada mesmo sem cookie.
+const hits = new Map<string, number[]>()
+function rateLimited(request: NextRequest, key: string, max: number, windowMs: number) {
+  const ip = (request.headers.get('x-forwarded-for') ?? 'local').split(',')[0].trim()
+  const k = `${key}:${ip}`
+  const now = Date.now()
+  const list = (hits.get(k) ?? []).filter((t) => now - t < windowMs)
+  if (list.length >= max) { hits.set(k, list); return true }
+  list.push(now)
+  hits.set(k, list)
+  if (hits.size > 5000) hits.clear()
+  return false
+}
+function tooManyLinks(text: string) { return (text.match(/https?:\/\/|www\./gi) ?? []).length > 2 }
 
 export const dynamic = 'force-dynamic'
 
@@ -74,7 +93,13 @@ export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get('slug')
   if (!isValidArticleSlug(slug)) return json({ error: 'invalid-slug' }, 400)
   const client = getSanityClient()
-  if (!client) return serviceUnavailable()
+  if (!client) {
+    if (!LOCAL_STORE) return serviceUnavailable()
+    if (!materiaLocal(slug)) return json({ error: 'not-found' }, 404)
+    const lid = visitorId(request) ?? randomBytes(32).toString('base64url')
+    const lres = json(await localView(slug, visitorDigest(lid)))
+    return visitorId(request) ? lres : attachVisitorCookie(lres, lid)
+  }
 
   const id = visitorId(request) ?? randomBytes(32).toString('base64url')
   const likeId = articleLikeDocumentId(slug, id)
@@ -105,7 +130,8 @@ export async function POST(request: NextRequest) {
   const contentLength = Number(request.headers.get('content-length') ?? 0)
   if (contentLength > 8192) return json({ error: 'payload-too-large' }, 413)
   const client = getSanityClient()
-  if (!client) return serviceUnavailable()
+  if (!client && !LOCAL_STORE) return serviceUnavailable()
+  if (rateLimited(request, 'any', 30, 60_000)) return json({ error: 'rate-limited' }, 429)
 
   let input: { slug?: unknown; kind?: unknown; liked?: unknown; body?: unknown }
   try {
@@ -133,6 +159,25 @@ export async function POST(request: NextRequest) {
   if (!isValidArticleSlug(input.slug)) return json({ error: 'invalid-slug' }, 400)
   const slug = input.slug
   const visitor = visitorId(request)
+
+  if (!client) {
+    if (!materiaLocal(slug)) return json({ error: 'not-found' }, 404)
+    const id = visitor ?? randomBytes(32).toString('base64url')
+    const hash = visitorDigest(id)
+    let response: NextResponse
+    if (input.kind === 'like') {
+      if (typeof input.liked !== 'boolean') return json({ error: 'invalid-like' }, 400)
+      await localSetLike(slug, hash, input.liked)
+      response = json({ liked: input.liked })
+    } else if (input.kind === 'comment') {
+      const body = normalizeComment(input.body)
+      if (!body || tooManyLinks(body)) return json({ error: 'invalid-comment' }, 400)
+      if (rateLimited(request, 'comment', 5, 10 * 60_000)) return json({ error: 'rate-limited' }, 429)
+      if ((await localAddComment(slug, hash, body)) === 'cooldown') return json({ error: 'comment-cooldown' }, 429)
+      response = json({ submitted: true, moderationStatus: 'approved' }, 201)
+    } else return json({ error: 'invalid-kind' }, 400)
+    return visitor ? response : attachVisitorCookie(response, id)
+  }
 
   try {
     const published = await client.fetch<boolean>(
@@ -163,7 +208,8 @@ export async function POST(request: NextRequest) {
 
     if (input.kind === 'comment') {
       const body = normalizeComment(input.body)
-      if (!body) return json({ error: 'invalid-comment' }, 400)
+      if (!body || tooManyLinks(body)) return json({ error: 'invalid-comment' }, 400)
+      if (rateLimited(request, 'comment', 5, 10 * 60_000)) return json({ error: 'rate-limited' }, 429)
       const id = visitor ?? randomBytes(32).toString('base64url')
       const hash = visitorDigest(id)
       const recentComments = await client.fetch<number>(

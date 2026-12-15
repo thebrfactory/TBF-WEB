@@ -19,10 +19,14 @@ const en = {
 
   services: {
     label: 'What we do',
+    title: 'Services of the house',
     cards: [
-      { title: 'Publishing', body: 'Editorial, cultural research and stories that build cultural memory.', href: '/publishing' },
-      { title: 'Labels', body: 'Brazilian labels built to create, distribute and grow culture.', href: '/labels' },
-      { title: 'Consulting', body: 'Brand, business and structure as one decision.', href: '/consulting' },
+      { title: 'Campaign', body: 'Ideas built to travel: concept, direction and production for brands that want cultural reach.', href: '/agency' },
+      { title: 'Positioning', body: 'Where the brand stands in culture, and why it matters there.', href: '/consulting' },
+      { title: 'Narrative', body: 'The story that holds every piece together, from manifesto to caption.', href: '/agency' },
+      { title: 'Content platform', body: 'Editorial, video and formats that turn a brand into a place people return to.', href: '/publishing' },
+      { title: 'Cultural research', body: 'Reading Brazilian culture before it becomes a trend.', href: '/consulting' },
+      { title: 'Proprietary project', body: 'Original IP and new businesses born from culture.', href: '/labels' },
     ],
   },
 
@@ -65,10 +69,14 @@ const pt: typeof en = {
 
   services: {
     label: 'O que fazemos',
+    title: 'Serviços da casa',
     cards: [
-      { title: 'Publishing', body: 'Editorial, pesquisa cultural e histórias que constroem memória.', href: '/publishing' },
-      { title: 'Labels', body: 'Labels brasileiras feitas para criar, circular e ampliar cultura.', href: '/labels' },
-      { title: 'Consulting', body: 'Marca, negócio e estrutura como uma única decisão.', href: '/consulting' },
+      { title: 'Campanha', body: 'Ideias feitas para circular: conceito, direção e produção para marcas que querem alcance cultural.', href: '/agency' },
+      { title: 'Posicionamento', body: 'Onde a marca está na cultura e por que isso importa lá.', href: '/consulting' },
+      { title: 'Narrativa', body: 'A história que costura cada peça, do manifesto à legenda.', href: '/agency' },
+      { title: 'Plataforma de conteúdo', body: 'Editorial, vídeo e formatos que fazem da marca um lugar para voltar.', href: '/publishing' },
+      { title: 'Pesquisa cultural', body: 'Ler a cultura brasileira antes de virar tendência.', href: '/consulting' },
+      { title: 'Projeto proprietário', body: 'IP original e negócios novos que nascem da cultura.', href: '/labels' },
     ],
   },
 

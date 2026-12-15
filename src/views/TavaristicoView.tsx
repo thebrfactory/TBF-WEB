@@ -46,21 +46,18 @@ import { StoryPlayer, type StoryGroup } from '@/components/StoryPlayer/StoryPlay
 
 export default function TavaristicoView({ lang }: { lang: Lang }) {
   const t = tavaristico[lang]
+  const vz = t.index.veraozao
+  // Peças reais da campanha, 9:16 com o texto já gravado no arquivo.
   const veraozao: StoryGroup[] = [{
     id: 'veraozao',
-    handle: 'VERÃOZÃO',
+    handle: vz.title,
     avatarSrc: '/images/pitch/veraozao/o-avatar.webp',
     items: [
-      ['story-01-chave', 'Key visual'],
-      ['story-02-atmosfera', 'Atmosphere'],
-      ['story-03-rua', 'The street'],
-      ['story-04-marca', 'The brand'],
-      ['story-05-pessoas', 'People'],
-      ['story-06-publico', 'Audience'],
-    ].map(([file, role]) => ({
-      src: `/images/pitch/veraozao/${file}.webp`,
-      alt: `VERÃOZÃO campaign, ${role.toLowerCase()}`,
-      role: `VERÃOZÃO · ${role}`,
+      'capa1', 'capa4', '01', '02', '03', '04', '05', '06',
+    ].map((file, i) => ({
+      src: `/images/pitch/v5/verao/${file}.webp`,
+      alt: `${vz.alt}, ${vz.roles[i].toLowerCase()}`,
+      role: `${vz.title} · ${vz.roles[i]}`,
     })),
   }]
 
@@ -166,14 +163,26 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-      <section className="container" aria-labelledby="veraozao-title" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))', alignItems: 'center', gap: 'var(--tbf-space-6)', paddingBlock: 'var(--tbf-space-8)' }}>
-        <div style={{ width: 'min(100%, calc(min(72vh, 34rem) * 9 / 16))' }}>
-          <StoryPlayer variant="inline" thumbs lang={lang} label={t.index.summerCampaignTitle} groups={veraozao} />
+      {/* CAMPANHA VERÃOZÃO: primeiro bloco depois do hero, com peso de campanha
+          (pedido do fundador 14/12/2026). Mobile empilha, desktop abre duas colunas. */}
+      <section className={`${styles.veraozao} container`} aria-labelledby="veraozao-title">
+        <div className={styles.veraozaoText}>
+          <span className={styles.label}>{vz.label}</span>
+          <h2 id="veraozao-title" className={styles.veraozaoTitle}>{vz.title}</h2>
+          <p className={styles.veraozaoLine}>{vz.line}</p>
+          <p className={styles.veraozaoDescription}>{vz.description}</p>
+          <dl className={styles.veraozaoMetrics}>
+            {vz.metrics.map((m) => (
+              <div key={m.value} className={styles.veraozaoMetric}>
+                <dt>{m.value}</dt>
+                <dd>{m.label}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.veraozaoSource}>{vz.source}</p>
         </div>
-        <div>
-          <span className={styles.label}>{t.index.campaignsLabel}</span>
-          <h2 id="veraozao-title">{t.index.summerCampaignTitle}</h2>
-          <p>{t.index.summerCampaignDescription}</p>
+        <div className={styles.veraozaoPlayer}>
+          <StoryPlayer variant="inline" thumbs lang={lang} label={vz.title} groups={veraozao} />
         </div>
       </section>
 

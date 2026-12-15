@@ -17,17 +17,13 @@ const LIGHTBOX_LABELS = {
 export default function HospitalityView({ lang }: { lang: Lang }) {
   const t = hospitality[lang]
   const path = (p: string) => localizedPath(p, lang)
-  // Toda foto da proposta, do carrossel e da galeria, abre em tela cheia.
+  // Toda foto, do carrossel e da galeria, abre em tela cheia.
   const lightboxItems = SHOTS.map((s) => ({ src: s.src, alt: s.alt[lang], w: s.w, h: s.h }))
 
   return (
     <main className={styles.page}>
-      {/* ── O REEL, ANTES DE QUALQUER PALAVRA ──────────────────────────────
-             Pedido do fundador: as imagens entram em evidência logo de cara.
-             Fora do `.container` de propósito, para correr de ponta a ponta.
-             Ver `.reel` no CSS para o porquê da velocidade. */}
+      {/* Reel de ponta a ponta, antes de qualquer texto. */}
       <div className="container">
-        {/* Link simples do Next: abre na mesma guia, sem o ↗ de guia nova (12/10/2026). */}
         <Link href={path('/creators/tavaristico')} className={styles.crumb}>
           {t.crumb}
         </Link>
@@ -50,27 +46,13 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
         {/* ── Abertura ─────────────────────────────────────────────────── */}
         <header className={styles.hero}>
           <p className={styles.eyebrow}>{t.eyebrow}</p>
-          {/* Quebra forçada depois de "Ô De Casa!" em todos os viewports (12/10/2026). */}
           <h1 className={styles.title}>{t.title}</h1>
           <p className={styles.deck}>{t.deck}</p>
           <p className={styles.thesis}>{t.thesis}</p>
           <p className={styles.thesisSub}>{t.thesisSub}</p>
         </header>
 
-        {/* ── O argumento, ao lado do anúncio rodando ──────────────────────
-               Pedido do fundador (2026-08-14): aqui entra o story com as
-               miniaturas grandes, na mesma lógica da cena 05 do deck, e os
-               quatro quadros ficam AO LADO.
-
-               A composição faz o argumento sozinha, e é por isso que ela é
-               melhor do que as duas seções separadas que existiam antes: à
-               esquerda, o que os motores de reserva premiam, escrito; à
-               direita, o perfil do Ô de Casa provando cada um dos quatro
-               pontos, quadro por quadro, clicável. O leitor confere a tese
-               contra a prova sem rolar a página.
-
-               As miniaturas comandam o quadro grande: ver o cabeçalho do
-               StoryDeck. */}
+        {/* Quatro pontos de vista, ao lado dos destaques do perfil do hostel. */}
         <section className={styles.section} aria-labelledby="hosp-argument">
           <h2 id="hosp-argument" className={styles.sectionTitle}>
             {t.argumentTitle}
@@ -111,25 +93,14 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* ── A prova: as catorze fotos ────────────────────────────────────
-               A ordem é a de decisão do hóspede (chegada, espaço, gente,
-               noite), não a de captura. Ver a nota em `SHOTS`.
-
-               `priority` só na primeira: ela é a capa da seção e a única acima
-               da dobra em qualquer tela. As outras treze carregam preguiçosas,
-               que é o padrão do next/image e é o que mantém a página leve com
-               5,5 MB de foto no diretório. */}
+        {/* Galeria: catorze fotos na ordem de chegada, espaço, gente e noite. `priority` só na primeira. */}
         <section className={styles.section} aria-labelledby="hosp-gallery">
           <h2 id="hosp-gallery" className={styles.sectionTitle}>
             {t.galleryTitle}
           </h2>
           <p className={styles.sectionDeck}>{t.galleryDeck}</p>
 
-          {/* SEM LEGENDA (pedido do fundador 2026-08-14: "pode tirar as
-              descrições das fotos"). A função de cada quadro continua no dado e
-              continua no `alt`, que é onde ela serve a quem não vê a imagem.
-              Numa página cujo produto É a fotografia, rótulo embaixo de cada
-              foto disputa atenção com a foto. */}
+          {/* Sem legenda visível: a função de cada quadro fica no `alt`. */}
           <GalleryScope items={lightboxItems} labels={LIGHTBOX_LABELS[lang]}>
           <div className={styles.gallery}>
             {SHOTS.map((shot, i) => (
@@ -155,13 +126,7 @@ export default function HospitalityView({ lang }: { lang: Lang }) {
           </GalleryScope>
         </section>
 
-        {/* A SEÇÃO SEPARADA "E aí vira anúncio" FOI ABSORVIDA pelo bloco do
-            argumento, acima (2026-08-14). Ela mostrava o mesmo story dos
-            destaques numa seção própria, duas dobras depois da tese que ele
-            prova. Colado ao lado dos quatro quadros, o material passa a
-            responder à tese na mesma tela, que é o que ele estava pedindo. */}
-
-        {/* ── O que é o trabalho ───────────────────────────────────────── */}
+        {/* ── Abordagem fotográfica ───────────────────────────────────────── */}
         <section className={styles.section} aria-labelledby="hosp-deliver">
           <h2 id="hosp-deliver" className={styles.sectionTitle}>
             {t.deliverableTitle}

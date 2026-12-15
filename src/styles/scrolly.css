@@ -197,7 +197,7 @@
 
 .scrolly-hero {
   position: relative;
-  min-height: min(82svh, 760px);
+  min-height: min(68svh, 600px);
   display: flex;
   align-items: flex-end;
   overflow: clip;
@@ -210,7 +210,7 @@
 
 @media (min-width: 1280px) {
   .scrolly-hero {
-    min-height: min(88svh, 840px);
+    min-height: min(70svh, 640px);
     padding-top: calc(var(--tbf-nav-height-xl) + var(--tbf-space-4));
   }
 }
@@ -235,11 +235,11 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.12) 0%,
-    rgba(0, 0, 0, 0.18) 34%,
-    rgba(0, 0, 0, 0.48) 52%,
-    rgba(0, 0, 0, 0.78) 72%,
-    rgba(0, 0, 0, 0.90) 100%
+    rgba(0, 0, 0, 0.30) 0%,
+    rgba(0, 0, 0, 0.45) 30%,
+    rgba(0, 0, 0, 0.70) 55%,
+    rgba(0, 0, 0, 0.88) 80%,
+    rgba(0, 0, 0, 0.94) 100%
   );
 }
 
@@ -249,16 +249,29 @@
   .article-hero-frame { aspect-ratio: 16 / 7; }
 }
 
+/* Mobile: a capa vira faixa quadrada no topo, esmaecendo no preto onde o título
+   começa. Foto paisagem em caixa de 100vw nunca passa da fonte (sem upscale) e
+   deixa de competir com o título. */
+@media (max-width: 767px) {
+  .scrolly-hero { background: #000; }
+  .scrolly-hero__media {
+    bottom: auto;
+    height: 100vw;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
+}
+
 /* Desktop: viewport baixa e larga, o texto sobe para ~27% da altura. */
 @media (min-width: 1024px) {
   .scrolly-hero__overlay {
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0) 20%,
-      rgba(0, 0, 0, 0.40) 40%,
-      rgba(0, 0, 0, 0.72) 62%,
-      rgba(0, 0, 0, 0.88) 100%
+      rgba(0, 0, 0, 0.30) 0%,
+      rgba(0, 0, 0, 0.42) 25%,
+      rgba(0, 0, 0, 0.68) 50%,
+      rgba(0, 0, 0, 0.86) 75%,
+      rgba(0, 0, 0, 0.94) 100%
     );
   }
 }
@@ -272,6 +285,7 @@
 }
 
 .scrolly-hero__img {
+  filter: brightness(0.72) saturate(0.92);
   transform: scale(1.01);
   will-change: transform;
   animation: scrolly-hero-drift 36s ease-in-out infinite alternate;

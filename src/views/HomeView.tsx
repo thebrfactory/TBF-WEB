@@ -144,16 +144,22 @@ export default async function HomeView({ lang }: { lang: Lang }) {
       <Ticker />
 
       <section className={`container ${serviceStyles.section}`} aria-label={t.services.label}>
-        <p className={serviceStyles.label}>{t.services.label}</p>
-        <div className={serviceStyles.grid}>
-          {t.services.cards.map((card) => (
-            <Link key={card.title} href={path(card.href)} className={serviceStyles.card}>
-              <h2 className={serviceStyles.title}>{card.title}</h2>
-              <p className={serviceStyles.body}>{card.body}</p>
-              <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
-            </Link>
+        <header className={serviceStyles.head}>
+          <p className={serviceStyles.label}>{t.services.label}</p>
+          <h2 className={serviceStyles.heading}>{t.services.title}</h2>
+        </header>
+        <ul className={serviceStyles.rail}>
+          {t.services.cards.map((card, i) => (
+            <li key={card.title} className={serviceStyles.item}>
+              <Link href={path(card.href)} className={serviceStyles.card}>
+                <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className={serviceStyles.title}>{card.title}</h3>
+                <p className={serviceStyles.body}>{card.body}</p>
+                <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* ─── PHOTO CAROUSEL ──────────────────────────────────────────────────────

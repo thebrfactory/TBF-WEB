@@ -194,9 +194,9 @@ export const HIGHLIGHT_PROFILE = {
 
 const en = {
   meta: {
-    title: 'Where Brazil Stays · Tavarístico',
+    title: 'Where Brazil Stays: Make Brazil impossible to ignore · Tavarístico',
     description:
-      'Where Brazil Stays. A photographic portrait of Ô de Casa Hostel in São Paulo, by Tavarístico.',
+      'Where Brazil Stays: Make Brazil impossible to ignore. A photographic portfolio of Ô de Casa Hostel in São Paulo, by Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfolio',
@@ -271,9 +271,9 @@ const en = {
 
 const pt: typeof en = {
   meta: {
-    title: 'Onde o Brasil se hospeda · Tavarístico',
+    title: 'Where Brazil Stays: Make Brazil impossible to ignore · Tavarístico',
     description:
-    'Where Brazil Stays. Um retrato fotográfico do Ô de Casa Hostel, em São Paulo, por Tavarístico.',
+      'Where Brazil Stays: Make Brazil impossible to ignore. Portfólio fotográfico do Ô de Casa Hostel, em São Paulo, por Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfólio',

@@ -54,8 +54,8 @@ export function HeroCinema({ title, subtitle, eyebrow, image, lang, belt, beltLa
             alt={image.alt}
             fill
             priority
-            quality={90}
-            sizes="100vw"
+            quality={80}
+            sizes="(min-width: 1280px) 1280px, 100vw"
             style={{ objectFit: 'cover', objectPosition: HERO_FOCUS[image.src] ?? '50% 35%' }}
           />
           <div className="scrolly-hero__overlay" aria-hidden="true" />
