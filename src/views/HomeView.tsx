@@ -21,6 +21,7 @@ import { InstagramFloat } from '@/components/InstagramFloat/InstagramFloat'
 import { LOCAIS } from '@/content/articles'
 import { home } from '@/content/i18n/pages/home'
 import serviceStyles from './HomeServices.module.css'
+import zineStyles from './HomeZine.module.css'
 import { localizedPath, type Lang } from '@/lib/i18n'
 import { zineHref } from '@/lib/zine-url'
 import type { CarouselArticle } from '@/components/PhotoCarousel/PhotoCarousel'
@@ -129,6 +130,31 @@ export default async function HomeView({ lang }: { lang: Lang }) {
     ? LOCAIS.length
     : (featuredWithCover ? 1 : 0) + postsWithCover.length
 
+  // GRADE EM BLOCOS DE TRÊS (15/12/2026). Cada bloco tem 3 cards; o último
+  // bloco termina no card de sombra. Com N matérias: linhas = N/3 (de 1 a 3),
+  // slots = 3 por linha, os (slots - 1) primeiros são cards e a matéria do
+  // slot final vira o fundo esmaecido do card de acesso à zine.
+  const itens: { key: string; node: React.ReactNode }[] = usandoLocais
+    ? LOCAIS.map((a, i) => ({
+        key: a.slug,
+        node: (
+          <LocalArticleCard key={a.slug} article={a} lang={lang} variant={i === 0 ? 'featured' : 'standard'} />
+        ),
+      }))
+    : [
+        ...(featuredWithCover
+          ? [{ key: featuredWithCover._id, node: <ArticleCard key={featuredWithCover._id} post={featuredWithCover} variant="featured" /> }]
+          : []),
+        ...postsWithCover.map((post) => ({
+          key: post._id,
+          node: <ArticleCard key={post._id} post={post} variant="standard" />,
+        })),
+      ]
+  const linhas = Math.min(3, Math.max(1, Math.floor(itens.length / 3)))
+  const slots = linhas * 3
+  const blocos = itens.slice(0, Math.min(slots - 1, itens.length))
+  const fade = itens.length >= slots ? itens[slots - 1] : undefined
+
   return (
     <>
       <LoadingScreen />
@@ -152,10 +178,12 @@ export default async function HomeView({ lang }: { lang: Lang }) {
           {t.services.cards.map((card, i) => (
             <li key={card.title} className={serviceStyles.item}>
               <Link href={path(card.href)} className={serviceStyles.card}>
-                <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className={serviceStyles.top}>
+                  <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
+                </span>
                 <h3 className={serviceStyles.title}>{card.title}</h3>
                 <p className={serviceStyles.body}>{card.body}</p>
-                <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
               </Link>
             </li>
           ))}
@@ -192,45 +220,24 @@ export default async function HomeView({ lang }: { lang: Lang }) {
           paddingBottom: 'var(--tbf-space-10)',
         }}
       >
-        <div
-          className={`editorial-grid container${homeCardCount === 1 ? ' editorial-grid--solo' : ''}`}
-        >
-          {/* SÓ MATÉRIA COM CAPA (pedido do fundador 2026-08-12, #01 CHANGES).
-              A home é vitrine: card sem capa aparecia como bloco chapado em
-              parchment com o selo de dimensão, o que é ferramenta de produção e
-              não peça de vitrine. Duas coisas saíram por causa disso:
-              1) os mocks TBFipsum, que nunca tiveram capa nem matéria por trás;
-              2) qualquer post do Sanity publicado sem heroImage — o filtro é por
-                 DADO, não por lista, então um post sem capa não volta a vazar
-                 aqui só porque alguém publicou com pressa.
-              O /editorial (o arquivo) segue mostrando tudo: lá o bloco chapado
-              tem função, é o inventário do que existe. */}
-          {featuredWithCover && (
-            <ArticleCard post={featuredWithCover} variant="featured" />
-          )}
-          {postsWithCover.map((post) => (
-            <ArticleCard key={post._id} post={post} variant="standard" />
-          ))}
+        <div className="editorial-grid editorial-grid--blocks container">
+          {blocos.map((item) => item.node)}
 
-          {/* Sanity vazio (ou sem nenhum post com capa): as matérias reais que
-              vivem no repo abrem a grade. Cada uma tem capa própria, vinda do
-              próprio artigo. A mais nova entra em destaque. */}
-          {usandoLocais &&
-            LOCAIS.map((a, i) => (
-              <LocalArticleCard
-                key={a.slug}
-                article={a}
-                lang={lang}
-                variant={i === 0 ? 'featured' : 'standard'}
-              />
-            ))}
-        </div>
-
-        <div className="container" style={{ marginTop: 'var(--tbf-space-8)' }}>
-          <Link href={zineHref(undefined, lang)} className="btn btn--secondary">
-            {t.magazine.cta}
-            <span className="btn__arrow" aria-hidden="true">→</span>
-          </Link>
+          {/* O TERCEIRO CARD DO ÚLTIMO BLOCO é a porta para o resto da zine:
+              a matéria seguinte, esmaecida por um gradiente, e o botão central.
+              O card de baixo é só imagem de fundo (inert: sem foco, sem leitor
+              de tela); o link que vale é o botão. */}
+          <div className={zineStyles.fade}>
+            {fade && (
+              <div className={zineStyles.ghost} inert aria-hidden="true">
+                {fade.node}
+              </div>
+            )}
+            <Link href={zineHref(undefined, lang)} className={`btn ${zineStyles.fadeCta}`}>
+              {t.magazine.more}
+              <span className="btn__arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 

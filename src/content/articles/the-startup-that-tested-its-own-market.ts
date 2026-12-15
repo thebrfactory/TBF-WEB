@@ -81,12 +81,12 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
   // LABEL. Doze marcas, uma por hipótese do mapa: 3 caíram, 1 sinal, 8 não
   // testadas. Gerar a partir de R04 §4. Arquivo a produzir: crivo-capa.webp.
   cover: {
-    src: '/images/editorial/crivo/00-marca.webp', // [CONFERIR] capa provisoria: sem capa de dados pronta
+    src: '/images/editorial/crivo/crivo-06-xadrez-em-espiral.webp', // foto ATON Praxis; capa de dados (12 marcas) segue proposta
     alt: {
-      en: 'Twelve marks, one per hypothesis: three fallen, one signal, eight never tested.',
-      pt: 'Doze marcas, uma por hipótese: três caíram, um sinal, oito nunca testadas.',
+      en: 'A white and a lime green chess piece inside a spiral of light.',
+      pt: 'Uma peça de xadrez branca e uma verde-limão dentro de uma espiral de luz.',
     },
-    credit: '.TBF. inc',
+    credit: 'ATON Praxis / .TBF. inc',
   },
 
   blocks: [
@@ -145,6 +145,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       theme: 'dark',
     },
 
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-01-caderno-e-peao.webp',
+      alt: {
+        en: 'A hand-written notebook on a white desk, a lime green chess pawn beside it.',
+        pt: 'Caderno escrito à mão sobre mesa branca, com um peão de xadrez verde-limão ao lado.',
+      },
+      caption: {
+        en: 'Notes before the numbers.',
+        pt: 'Anotações antes dos números.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 910,
+      height: 1365,
+    },
+
     // ─── CAPÍTULO 1: O PLANO. O que a gente achava que sabia.
     { kind: 'word', label: { en: 'THE PLAN', pt: 'O PLANO' }, theme: 'dark' },
     {
@@ -163,6 +180,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         { en: 'Stopping was also a result.', pt: 'Parar também era um resultado.' },
         { en: 'We took the permission. We were slower to take the hint.', pt: 'A gente aceitou a permissão. Demorou mais para aceitar a dica.' },
       ],
+    },
+
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-02-post-its-mesa.webp',
+      alt: {
+        en: 'Green sticky notes spread over printed sheets, half in shadow.',
+        pt: 'Post-its verdes espalhados sobre folhas impressas, metade na sombra.',
+      },
+      caption: {
+        en: 'The plan, written on paper first.',
+        pt: 'O plano, escrito primeiro no papel.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 1920,
+      height: 1280,
     },
 
     // ─── CAPÍTULO 2: O CAMPO. O que a primeira pesquisa devolveu.
@@ -192,6 +226,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         { en: 'The sample was small and mostly not the right audience. The result is a direction, not a verdict.', pt: 'A amostra era pequena e quase toda fora do público certo. O resultado é uma direção, não um veredito.' },
       ],
       emphasize: [2],
+    },
+
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-03-post-its-luz.webp',
+      alt: {
+        en: 'Green sticky notes curling up from printed sheets in hard light.',
+        pt: 'Post-its verdes se curvando sobre folhas impressas, sob luz dura.',
+      },
+      caption: {
+        en: 'What the field sent back, note by note.',
+        pt: 'O que o campo devolveu, nota por nota.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 1920,
+      height: 1280,
     },
 
     // ─── CAPÍTULO 3: A VIRADA. O pivô.
@@ -225,6 +276,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         { en: 'A thesis, not a finding.', pt: 'Tese, não achado.' },
       ],
       emphasize: [1],
+    },
+
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-04-pecas-em-giro.webp',
+      alt: {
+        en: 'Chess pieces in orange, blue and green seen from above over sticky notes, blurred by a spin.',
+        pt: 'Peças de xadrez laranja, azul e verde vistas de cima sobre post-its, borradas por um giro.',
+      },
+      caption: {
+        en: 'The pivot: same pieces, other board.',
+        pt: 'A virada: as mesmas peças, outro tabuleiro.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 910,
+      height: 1365,
     },
 
     // ─── CAPÍTULO 4: O TESTE. Pesquisa de Compras e anúncio.
@@ -296,6 +364,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       emphasize: [0],
     },
 
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-05-notebook-e-torre.webp',
+      alt: {
+        en: 'A laptop, a black tumbler and a small orange and blue rook on the desk.',
+        pt: 'Notebook, copo preto e uma pequena torre laranja e azul sobre a mesa.',
+      },
+      caption: {
+        en: 'The test ran on a desk like this one.',
+        pt: 'O teste rodou numa mesa como esta.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 910,
+      height: 1365,
+    },
+
     // ─── CAPÍTULO 5: O ERRO. O contrapeso honesto, nosso.
     { kind: 'word', label: { en: 'THE ERROR', pt: 'O ERRO' }, theme: 'dark' },
     {
@@ -320,6 +405,23 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         { en: 'An empty field looks the same as a field nobody visited.', pt: 'Campo vazio é igual a campo que ninguém visitou.' },
       ],
       emphasize: [2],
+    },
+
+    {
+      kind: 'image',
+      src: '/images/editorial/crivo/crivo-07-notebook-camadas.webp',
+      alt: {
+        en: 'Double exposure of a laptop and a rook, the screen layered over the keyboard.',
+        pt: 'Dupla exposição de um notebook e uma torre, com a tela sobreposta ao teclado.',
+      },
+      caption: {
+        en: 'The tool and the sample, on top of each other.',
+        pt: 'A ferramenta e a amostra, uma sobre a outra.',
+      },
+      credit: 'ATON Praxis / .TBF. inc',
+      variant: 'plate',
+      width: 910,
+      height: 1365,
     },
 
     // ─── CAPÍTULO 6: O RELATÓRIO. O que foi escrito ao programa. SEM citação do

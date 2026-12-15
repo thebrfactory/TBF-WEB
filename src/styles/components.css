@@ -222,14 +222,13 @@
   align-items: center;
   gap: 0;
   padding: var(--tbf-lang-switch-pad);
-  background: none;
-  /* CONTORNO CONCENTRICO (09/10/2026): 1px a 40% de opacidade (a do antigo
-     hover, agora fixa em repouso por pedido do fundador). A folga ate a
-     bolinha e a mesma (pad) em cima, embaixo e nos lados, e o raio da pilula e
-     o da bolinha mais a folga, entao as duas curvas tem o mesmo centro. */
-  border: 1px solid color-mix(in srgb, var(--tbf-text-primary) 40%, transparent);
+  /* SEM CONTORNO (15/12/2026): fundo chapado de cor unica, o mesmo tom dos
+     botoes do banner de cookies (.btn = branco a 10%), so que resolvido sobre
+     o fundo da pagina para ficar opaco sobre qualquer imagem. A borda
+     transparente de 1px mantem a geometria da conta da bolinha. */
+  background: color-mix(in srgb, var(--tbf-text-primary) 10%, var(--tbf-bg-primary));
+  border: 1px solid transparent;
   border-radius: var(--tbf-radius-full);
-  transition: border-color var(--tbf-duration-raw-400) var(--tbf-easing-raw-ease-out);
 }
 
 @media (min-width: 1280px) {
@@ -1143,15 +1142,20 @@
    sozinho para a composição desenhada.
    Só o hero da home: nas outras rotas a assinatura não disputa esse canto. */
 [data-cookie-banner='open'] .hero--home {
-  padding-bottom: calc(
-    var(--tbf-hero-padding-sm) + var(--tbf-cookie-banner-h, 0px) + var(--tbf-space-4)
+  /* 15/12/2026: sobe SO o necessario para limpar o card (base do card = space-4
+     + altura; mais uma folga de space-4). Antes somava padding + altura e
+     jogava o nome para o meio da tela. */
+  padding-bottom: max(
+    var(--tbf-hero-padding-sm),
+    calc(var(--tbf-cookie-banner-h, 0px) + var(--tbf-space-4) * 2 + var(--tbf-safe-bottom))
   );
 }
 
 @media (min-width: 1280px) {
   [data-cookie-banner='open'] .hero--home {
-    padding-bottom: calc(
-      var(--tbf-hero-padding-xl) + var(--tbf-cookie-banner-h, 0px) + var(--tbf-space-4)
+    padding-bottom: max(
+      var(--tbf-hero-padding-xl),
+      calc(var(--tbf-cookie-banner-h, 0px) + var(--tbf-space-4) * 2)
     );
   }
 }
@@ -3016,6 +3020,31 @@ html[data-morphing] ::view-transition-new(root) {
 @media (min-width: 768px) {
   .editorial-grid--solo { column-count: 1; }
   .editorial-grid--solo .card { max-width: 66%; }
+}
+
+/* BLOCOS DE TRES (home, 15/12/2026). Grade de verdade, nao masonry: todo card
+   com a mesma proporcao e a linha sempre fecha. Mobile: 2 colunas, o primeiro
+   card de cada bloco ocupa a linha inteira e os outros dois dividem a de baixo.
+   Desktop: 3 colunas, um bloco = uma linha. */
+.editorial-grid--blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-count: auto;
+  column-gap: var(--tbf-space-4);
+  row-gap: var(--tbf-space-6);
+  align-items: stretch;
+}
+
+.editorial-grid.editorial-grid--blocks > :nth-child(3n + 1) { grid-column: 1 / -1; }
+
+.editorial-grid--blocks > * { min-width: 0; }
+.editorial-grid.editorial-grid--blocks .card { margin-bottom: 0; }
+
+.editorial-grid--blocks .card__image-wrapper { aspect-ratio: 3 / 2 !important; }
+
+@media (min-width: 768px) {
+  .editorial-grid--blocks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .editorial-grid.editorial-grid--blocks > :nth-child(3n + 1) { grid-column: auto; }
 }
 
 .editorial-grid .card {

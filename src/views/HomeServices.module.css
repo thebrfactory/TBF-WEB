@@ -1,76 +1,66 @@
-/* Serviços da casa. Mobile: trilho horizontal com snap. Desktop: grade 3x2.
-   Só tokens do design system; seleção/hover em neutros, sem laranja. */
+/* Servicos da casa. Mobile-first: lista de cards em coluna unica, todos com a
+   mesma estrutura (numero e seta no topo, titulo, texto). 640px: duas colunas.
+   1024px: tres colunas, duas linhas. Sem trilho de rolagem, sem tracos.
+   So tokens do design system; hover em neutros. */
 .section {
-  padding-block: var(--tbf-space-8);
+  padding-block: var(--tbf-space-10);
 }
 
 .head {
   display: grid;
-  gap: var(--tbf-space-2);
+  gap: var(--tbf-space-3);
   margin-bottom: var(--tbf-space-6);
 }
 
 .label {
   margin: 0;
   color: var(--tbf-text-tertiary);
-  font-family: var(--tbf-font-family-mono, monospace);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-family: var(--tbf-type-micro-family);
+  font-size: var(--tbf-type-micro-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .heading {
   margin: 0;
   font-family: var(--tbf-font-family-display);
-  font-size: clamp(2rem, 8vw, 4.5rem);
+  font-size: clamp(2rem, 9vw, 4rem);
   font-weight: 800;
   line-height: 0.95;
   text-transform: uppercase;
 }
 
 .rail {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--tbf-space-3);
-  margin: 0 calc(var(--tbf-space-4) * -1);
-  padding: 0 var(--tbf-space-4) var(--tbf-space-3);
+  margin: 0;
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--tbf-space-4);
-  scrollbar-width: none;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
 }
 
 .item {
-  flex: 0 0 78%;
-  scroll-snap-align: start;
   display: flex;
 }
 
 .card {
   position: relative;
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-rows: auto auto 1fr auto;
-  min-height: 17rem;
+  flex-direction: column;
   gap: var(--tbf-space-3);
   padding: var(--tbf-space-5);
   overflow: hidden;
-  border: 1px solid var(--tbf-border);
   border-radius: var(--tbf-radius-card);
   background: var(--tbf-bg-secondary);
   color: var(--tbf-text-primary);
   text-decoration: none;
   isolation: isolate;
-  transition:
-    transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element),
-    border-color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
 }
 
-/* Preenchimento neutro que sobe do rodapé no hover/foco/toque. */
+/* Preenchimento neutro que sobe do rodape no hover, foco e toque. */
 .card::before {
   content: '';
   position: absolute;
@@ -81,56 +71,47 @@
   transition: transform 520ms var(--tbf-motion-easing-element);
 }
 
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--tbf-space-4);
+}
+
 .num {
-  font-family: var(--tbf-font-family-display);
-  font-size: clamp(3.5rem, 14vw, 5.5rem);
-  font-weight: 800;
-  line-height: 0.85;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--tbf-color-flint, var(--tbf-text-tertiary));
-  transition:
-    color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element),
-    -webkit-text-stroke-color var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+  color: var(--tbf-text-tertiary);
+  font-family: var(--tbf-type-micro-family);
+  font-size: var(--tbf-type-micro-size);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.arrow {
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
 }
 
 .title {
   margin: 0;
   font-family: var(--tbf-font-family-display);
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
   font-weight: 800;
   line-height: 1.05;
 }
 
 .body {
   margin: 0;
-  max-width: 34ch;
+  max-width: 36ch;
   color: var(--tbf-text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.45;
-}
-
-.arrow {
-  justify-self: end;
-  font-size: 1.5rem;
-  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
-}
-
-.card:hover,
-.card:focus-visible,
-.card:active {
-  border-color: var(--tbf-border-active);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 .card:hover::before,
 .card:focus-visible::before,
 .card:active::before {
   transform: translateY(0);
-}
-
-.card:hover .num,
-.card:focus-visible .num {
-  color: var(--tbf-text-primary);
-  -webkit-text-stroke-color: var(--tbf-text-primary);
 }
 
 .card:hover .arrow,
@@ -143,75 +124,33 @@
   outline-offset: var(--tbf-focus-ring-offset);
 }
 
-/* Entrada ligada ao scroll, onde houver suporte. */
-@supports (animation-timeline: view()) {
-  .item {
-    animation: fade linear both;
-    animation-timeline: view(inline);
-    animation-range: entry 0% entry 60%;
+@media (min-width: 640px) {
+  .rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tbf-space-4);
   }
 }
 
-@keyframes fade {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0.2;
-    transform: translateY(1.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .section {
-    padding-block: var(--tbf-space-10);
+    padding-block: var(--tbf-space-16);
   }
 
   .head {
-    grid-template-columns: 1fr auto;
-    align-items: end;
+    margin-bottom: var(--tbf-space-8);
   }
 
   .rail {
-    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .item {
-    flex: initial;
   }
 
   .card {
-    min-height: 18rem;
-  }
-
-  @supports (animation-timeline: view()) {
-    .item {
-      animation-name: rise;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 50%;
-    }
+    min-height: 16rem;
+    padding: var(--tbf-space-6);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item {
-    animation: none;
-  }
-
   .card,
   .card::before,
   .arrow {

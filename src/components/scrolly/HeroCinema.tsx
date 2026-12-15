@@ -75,9 +75,8 @@ export function HeroCinema({ title, subtitle, eyebrow, image, lang, belt, beltLa
         {eyebrow && <p className="scrolly-hero__eyebrow">{eyebrow}</p>}
         <h1 className="scrolly-hero__title">{title}</h1>
         {subtitle && <p className="scrolly-hero__subtitle">{subtitle}</p>}
-        {readingTime && <p className="scrolly-hero__reading-time">{readingTime}</p>}
         {note && <p className="scrolly-hero__note">{note}</p>}
-        {lang && <AuthorSignature lang={lang} shareTitle={title} />}
+        {lang && <AuthorSignature lang={lang} shareTitle={title} readingTime={readingTime} />}
       </div>
     </section>
   )

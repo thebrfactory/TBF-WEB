@@ -26,6 +26,8 @@ interface AuthorSignatureProps {
   lang: Lang
   /** Titulo da materia. Passado, a fileira de compartilhar entra na mesma linha. */
   shareTitle?: string
+  /** Ex.: "5 min". Aparece com o icone de leitura ao lado do compartilhar. */
+  readingTime?: string
 }
 
 const BYLINE: Record<Lang, string> = {
@@ -33,7 +35,7 @@ const BYLINE: Record<Lang, string> = {
   en: '.TBF. Editorial',
 }
 
-export function AuthorSignature({ lang, shareTitle }: AuthorSignatureProps) {
+export function AuthorSignature({ lang, shareTitle, readingTime }: AuthorSignatureProps) {
   return (
     <div className="scrolly-signature">
       <Image
@@ -56,6 +58,18 @@ export function AuthorSignature({ lang, shareTitle }: AuthorSignatureProps) {
         <div className="scrolly-signature__share">
           <ShareRow title={shareTitle} variant="inline" />
         </div>
+      )}
+      {readingTime && (
+        <span
+          className="scrolly-signature__reading"
+          aria-label={`${lang === 'pt' ? 'tempo de leitura' : 'reading time'}: ${readingTime}`}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+            <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span aria-hidden="true">{readingTime}</span>
+        </span>
       )}
     </div>
   )

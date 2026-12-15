@@ -163,9 +163,14 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-      {/* CAMPANHA VERÃOZÃO: primeiro bloco depois do hero, com peso de campanha
-          (pedido do fundador 14/12/2026). Mobile empilha, desktop abre duas colunas. */}
-      <section className={`${styles.veraozao} container`} aria-labelledby="veraozao-title">
+      {/* SELECTED WORK, partes 10 e 11: peças editoriais com hierarquia, não
+          grade uniforme. Correção 09/09/2026: o trabalho vem antes da
+          declaração ("I build things"). 15/12/2026: a campanha VERÃOZÃO é o
+          PRIMEIRO item daqui (pedido do fundador), com peso de campanha.
+          Mobile empilha, desktop abre duas colunas. */}
+      <section className={`${styles.selectedWork} container`} id="selected-work">
+        <span className={styles.label}>{t.index.selectedWorkLabel}</span>
+      <div className={styles.veraozao} role="group" aria-labelledby="veraozao-title">
         <div className={styles.veraozaoText}>
           <span className={styles.label}>{vz.label}</span>
           <h2 id="veraozao-title" className={styles.veraozaoTitle}>{vz.title}</h2>
@@ -184,13 +189,7 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
         <div className={styles.veraozaoPlayer}>
           <StoryPlayer variant="inline" thumbs lang={lang} label={vz.title} groups={veraozao} />
         </div>
-      </section>
-
-      {/* SELECTED WORK, partes 10 e 11: peças editoriais com hierarquia, não
-          grade uniforme. Correção 09/09/2026: o trabalho vem antes da
-          declaração ("I build things"). */}
-      <section className={`${styles.selectedWork} container`} id="selected-work">
-        <span className={styles.label}>{t.index.selectedWorkLabel}</span>
+      </div>
         <SelectedWork ventures={VENTURES} lang={lang} />
       </section>
 

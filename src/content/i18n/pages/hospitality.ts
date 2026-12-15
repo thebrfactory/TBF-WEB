@@ -194,47 +194,47 @@ export const HIGHLIGHT_PROFILE = {
 
 const en = {
   meta: {
-    title: 'Where Brazil Stays: Make Brazil impossible to ignore · Tavarístico',
+    title: 'The route runs through the bar · Ô de Casa Hostel · Tavarístico',
     description:
-      'Where Brazil Stays: Make Brazil impossible to ignore. A photographic portfolio of Ô de Casa Hostel in São Paulo, by Tavarístico.',
+      'A photographic portfolio of Ô de Casa Hostel in São Paulo, a house where the party does the reception’s job. By Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfolio',
-  title: 'Where Brazil Stays: Make Brazil impossible to ignore',
+  title: 'The route runs through the bar',
   deck:
-    'Ô de Casa is a hostel in São Paulo and the first client of .TBF. A mural at the door, plants in the hallway, a hammock, a sax over the DJ deck, a room in Brazil shirts for the match. This is the house, and this is why people stay.',
+    'Ô de Casa is a hostel in São Paulo and the first client of .TBF. An orange mural at the door, a hammock in the plants, a sax over the DJ deck, a room in Brazil shirts for the match. Here the trip changes crew.',
   thesis: 'Make Brazil impossible to ignore, one house at a time.',
-  thesisSub: 'A photographic portrait of Ô de Casa Hostel, São Paulo.',
+  thesisSub: 'A portrait of Ô de Casa Hostel, São Paulo.',
 
-  argumentTitle: 'A hostel told through the people who stay there',
+  argumentTitle: 'Who did you meet?',
   argument: [
     {
       n: '01',
-      title: 'The first photo decides',
-      body: 'The entrance mural, reception and shared spaces introduce the hostel before the rooms.',
+      title: 'The party is the reception',
+      body: '60.9% of travellers made their first friend of the trip at the bar or common room, says Hostelworld (2026). Here the party does that job.',
     },
     {
       n: '02',
-      title: 'People in the frame',
-      body: 'Guests appear in the pool, lounge and outdoor areas throughout the photographs.',
+      title: 'Solo, with an audience',
+      body: 'On Hostelworld, 59.3% of solo travellers are women. The party is an invitation between equals, not a club flyer.',
     },
     {
       n: '03',
-      title: 'Night counts as a room',
-      body: 'The lit pool and the street outside show the hostel after dark.',
+      title: 'The night ends in a group chat',
+      body: 'You meet in person and make plans on WhatsApp. The mural photo is the opening line.',
     },
     {
       n: '04',
-      title: 'The neighbourhood is part of the room',
-      body: 'The night street outside the hostel extends the portrait into its neighbourhood.',
+      title: 'Chance has a schedule',
+      body: 'Live sax, the match in Brazil shirts, a city tour, a night out. The house introduces people to people.',
     },
   ],
 
   reelLabel: 'Ô de Casa Hostel, São Paulo. Fourteen frames, none of them a bed.',
 
-  listingTitle: 'Ô de Casa, in moments',
+  listingTitle: 'Who was there',
   listingDeck:
-    'A closer look at the details, people and shared spaces that make Ô de Casa what it is.',
+    'Details, people and the common room. What a photo of a bed never shows.',
   listingRole: 'In the sequence',
 
   galleryTitle: 'Ô de Casa Hostel, São Paulo',
@@ -242,76 +242,76 @@ const en = {
     'Fourteen photographs of the entrance, rooms, shared spaces, guests, staff and the street outside.',
   roleLabel: 'In the sequence',
 
-  deliverableTitle: 'The photographic approach',
+  deliverableTitle: 'How we shot it',
   deliverables: [
     {
-      title: 'The place, as it is lived',
-      body: 'Shared spaces, small details and the people who give the hostel its character.',
+      title: 'The house, in use',
+      body: 'Common rooms, small details and the people who set the tone.',
     },
     {
       title: 'Day and night',
-      body: 'The pool after dark, arrival, common areas, staff and guests in the frame.',
+      body: 'Arrival, the pool after dark, the street outside, staff and guests in frame.',
     },
     {
-      title: 'A lived in portrait',
-      body: 'A sequence that presents the hostel as a place and a meeting point, beyond its rooms.',
+      title: 'A meeting point',
+      body: 'A sequence that treats the hostel as a place to meet, beyond its rooms.',
     },
     {
       title: 'Fourteen frames',
-      body: 'The gallery follows the experience of arriving, moving through the house and staying there.',
+      body: 'The gallery follows arriving, moving through the house and staying.',
     },
   ],
 
   ctaTitle: 'Ô de Casa Hostel',
-  ctaBody: 'São Paulo, Brazil',
-  ctaButton: 'View the portfolio',
+  ctaBody: 'São Paulo, Brazil. 14 Hoscars, says the house.',
+  ctaButton: 'See the portfolio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Photographs: Ô de Casa Hostel, São Paulo. Client of .TBF. inc.',
 }
 
 const pt: typeof en = {
   meta: {
-    title: 'Where Brazil Stays: Make Brazil impossible to ignore · Tavarístico',
+    title: 'A rota passa pelo bar · Ô de Casa Hostel · Tavarístico',
     description:
-      'Where Brazil Stays: Make Brazil impossible to ignore. Portfólio fotográfico do Ô de Casa Hostel, em São Paulo, por Tavarístico.',
+      'Portfólio fotográfico do Ô de Casa Hostel, em São Paulo, a casa onde a festa faz o trabalho da recepção. Por Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfólio',
-  title: 'Where Brazil Stays: Make Brazil impossible to ignore',
+  title: 'A rota passa pelo bar',
   deck:
-    'O Ô de Casa é um hostel em São Paulo e o primeiro cliente da .TBF. Um mural na porta, plantas no corredor, uma rede, um sax em cima da mesa de DJ, uma sala de camisa do Brasil para o jogo. Esta é a casa, e é por isso que o povo fica.',
+    'O Ô de Casa é um hostel em São Paulo e o primeiro cliente da .TBF. Mural laranja na porta, rede entre as plantas, sax em cima da mesa de DJ, sala de camisa do Brasil no jogo. Aqui a viagem troca de turma.',
   thesis: 'Tornar o Brasil impossível de ignorar, uma casa de cada vez.',
-  thesisSub: 'Um retrato fotográfico do Ô de Casa Hostel, em São Paulo.',
+  thesisSub: 'Um retrato do Ô de Casa Hostel, em São Paulo.',
 
-  argumentTitle: 'Um hostel contado por quem se hospeda nele',
+  argumentTitle: 'Quem você conheceu?',
   argument: [
     {
       n: '01',
-      title: 'A primeira foto decide',
-      body: 'O mural da entrada, a recepção e os espaços compartilhados apresentam o hostel antes dos quartos.',
+      title: 'A festa é a recepção',
+      body: '60,9% dos viajantes fizeram o primeiro amigo da viagem no bar ou na sala comum, segundo o Hostelworld (2026). Aqui a festa faz esse trabalho.',
     },
     {
       n: '02',
-      title: 'Gente dentro do quadro',
-      body: 'Hóspedes aparecem na piscina, na sala e nas áreas externas ao longo das fotografias.',
+      title: 'Sozinha, com plateia',
+      body: 'No Hostelworld, 59,3% de quem viaja só é mulher. A festa é convite entre iguais, não cartaz de balada.',
     },
     {
       n: '03',
-      title: 'A noite conta como cômodo',
-      body: 'A piscina iluminada e a rua em frente mostram o hostel depois que escurece.',
+      title: 'A noite acaba no grupo',
+      body: 'Conhece ao vivo, combina no WhatsApp. A foto do mural é a primeira frase da conversa.',
     },
     {
       n: '04',
-      title: 'O bairro faz parte do quarto',
-      body: 'A rua à noite estende o retrato do hostel para o bairro ao redor.',
+      title: 'O acaso tem agenda',
+      body: 'Sax ao vivo, jogo de camisa do Brasil, rolê pela cidade, saída à noite. A casa apresenta gente a gente.',
     },
   ],
 
   reelLabel: 'Ô de Casa Hostel, São Paulo. Catorze quadros, nenhum deles uma cama.',
 
-  listingTitle: 'Ô de Casa, em momentos',
+  listingTitle: 'Quem estava ali',
   listingDeck:
-    'Um olhar mais próximo para os detalhes, as pessoas e os espaços compartilhados que fazem o Ô de Casa ser o que é.',
+    'Detalhes, gente e sala comum. O que a foto de uma cama não mostra.',
   listingRole: 'Na sequência',
 
   galleryTitle: 'Ô de Casa Hostel, São Paulo',
@@ -319,29 +319,29 @@ const pt: typeof en = {
     'Catorze fotografias da entrada, dos quartos, dos espaços compartilhados, dos hóspedes, da equipe e da rua.',
   roleLabel: 'Na sequência',
 
-  deliverableTitle: 'O olhar fotográfico',
+  deliverableTitle: 'Como a gente fotografou',
   deliverables: [
     {
-      title: 'O lugar como ele é vivido',
-      body: 'Espaços compartilhados, pequenos detalhes e as pessoas que dão personalidade ao hostel.',
+      title: 'A casa em uso',
+      body: 'Áreas comuns, pequenos detalhes e as pessoas que dão o tom.',
     },
     {
       title: 'Dia e noite',
-      body: 'A piscina depois que escurece, a chegada, áreas comuns, equipe e hóspedes no quadro.',
+      body: 'A chegada, a piscina depois que escurece, a rua em frente, equipe e hóspedes no quadro.',
     },
     {
-      title: 'Um retrato vivido',
-      body: 'Uma sequência que apresenta o hostel como lugar e ponto de encontro, além dos quartos.',
+      title: 'Ponto de encontro',
+      body: 'Uma sequência que trata o hostel como lugar de se encontrar, além dos quartos.',
     },
     {
       title: 'Catorze quadros',
-      body: 'A galeria percorre a chegada, o movimento pela casa e a experiência de ficar ali.',
+      body: 'A galeria segue a chegada, o trânsito pela casa e o ficar.',
     },
   ],
 
   ctaTitle: 'Ô de Casa Hostel',
-  ctaBody: 'São Paulo, Brasil',
-  ctaButton: 'Ver portfólio',
+  ctaBody: 'São Paulo, Brasil. 14 Hoscars, segundo a casa.',
+  ctaButton: 'Ver o portfólio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Fotografias: Ô de Casa Hostel, São Paulo. Cliente da .TBF. inc.',
 }

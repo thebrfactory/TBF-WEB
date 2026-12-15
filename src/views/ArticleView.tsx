@@ -279,8 +279,15 @@ export default async function ArticleView({
                 >
                   {formatDate(post.publishedAt, lang)}
                 </time>
-                <span className="article-reading-time">
-                  {lang === 'pt' ? `Leitura estimada: ${readingMinutes} min` : `Estimated reading time: ${readingMinutes} min`}
+                <span
+                  className="article-reading-time"
+                  aria-label={`${lang === 'pt' ? 'tempo de leitura' : 'reading time'}: ${readingMinutes} min`}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  <span aria-hidden="true">{readingMinutes} min</span>
                 </span>
               </div>
 

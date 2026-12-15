@@ -1,0 +1,53 @@
+/* Card de acesso a zine: a materia seguinte esmaecida por gradiente, botao
+   central. Mobile-first; so tokens. */
+.fade {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 14rem;
+  overflow: hidden;
+  border-radius: var(--tbf-radius-tile);
+  background: var(--tbf-bg-secondary);
+  isolation: isolate;
+}
+
+/* A materia de fundo: sem interacao, apagada a medida que desce. */
+.ghost {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.fade::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--tbf-bg-primary) 70%, transparent) 45%,
+    var(--tbf-bg-primary) 100%
+  );
+}
+
+.fadeCta {
+  align-self: center;
+  justify-self: center;
+  max-width: calc(100% - var(--tbf-space-4));
+  padding: var(--tbf-space-2) var(--tbf-space-4);
+  white-space: normal;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .fade {
+    min-height: 18rem;
+  }
+  .fadeCta {
+    padding-inline: var(--tbf-space-5);
+  }
+}

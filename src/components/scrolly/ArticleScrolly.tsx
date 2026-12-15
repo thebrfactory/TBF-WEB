@@ -90,9 +90,7 @@ export function ArticleScrolly({ article, lang }: ArticleScrollyProps) {
               eyebrow={article.category}
               image={{ src: article.cover.src, alt: article.cover.alt[lang] }}
               lang={lang}
-              readingTime={lang === 'pt'
-                ? `Leitura estimada: ${estimateReadingMinutes(manifestoBodyText(article, lang))} min`
-                : `Estimated reading time: ${estimateReadingMinutes(manifestoBodyText(article, lang))} min`}
+              readingTime={`${estimateReadingMinutes(manifestoBodyText(article, lang))} min`}
             />
             {hasBelt && !beltInHeader && <MediaBelt className="scrolly-reel fade-edges" items={strip} />}
             {/* 10/10/2026, fundador: a esteira com legenda sai do topo do Hero e

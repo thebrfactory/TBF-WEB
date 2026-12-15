@@ -15,6 +15,7 @@ const en = {
   magazine: {
     sectionLabel: 'Zine',
     cta: 'Zine',
+    more: 'Explore the zine',
   },
 
   services: {
@@ -65,6 +66,7 @@ const pt: typeof en = {
   magazine: {
     sectionLabel: 'Zine',
     cta: 'Zine',
+    more: 'Conheça a zine',
   },
 
   services: {
