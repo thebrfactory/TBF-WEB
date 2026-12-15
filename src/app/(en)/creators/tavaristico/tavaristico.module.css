@@ -1006,14 +1006,14 @@
 .veraozao {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--tbf-space-8);
-  padding-block: var(--tbf-space-12);
+  gap: var(--tbf-space-6);
+  padding-block: var(--tbf-space-4);
 }
 .veraozaoText { display: flex; flex-direction: column; gap: var(--tbf-space-4); min-width: 0; }
 .veraozaoTitle {
   font-family: var(--tbf-font-family-display);
   font-weight: 800;
-  font-size: clamp(2.6rem, 13vw, 6rem);
+  font-size: clamp(1.8rem, 8vw, 3rem);
   line-height: 0.95;
   text-transform: uppercase;
 }

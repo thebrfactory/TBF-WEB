@@ -42,6 +42,7 @@ import { RepresentedBy } from '@/components/tavaristico/RepresentedBy'
 import { BasedInShadow } from '@/components/tavaristico/BasedInShadow'
 import { localizedPath, type Lang } from '@/lib/i18n'
 import Image from 'next/image'
+import type { Venture } from '@/app/(en)/creators/tavaristico/_data'
 import { StoryPlayer, type StoryGroup } from '@/components/StoryPlayer/StoryPlayer'
 
 export default function TavaristicoView({ lang }: { lang: Lang }) {
@@ -60,6 +61,40 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
       role: `${vz.title} · ${vz.roles[i]}`,
     })),
   }]
+
+  // Mesma estrutura das outras linhas de Selected Work: primeiro item do array.
+  const veraozaoVenture: Venture = {
+    index: 'veraozao',
+    name: vz.title,
+    category: ['CAMPAIGN', 'KEY VISUALS', 'STORIES'],
+    description: vz.description,
+    weight: 'primary',
+    cover: '/images/pitch/veraozao/o-avatar.webp',
+    coverAlt: vz.title,
+    frames: veraozao[0].items.map(({ src, alt, role }) => ({ src, alt, role })),
+  }
+  const veraozaoContent = (
+      <div className={styles.veraozao} role="group" aria-labelledby="veraozao-title">
+      <div className={styles.veraozaoText}>
+        <span className={styles.label}>{vz.label}</span>
+        <h2 id="veraozao-title" className={styles.veraozaoTitle}>{vz.title}</h2>
+        <p className={styles.veraozaoLine}>{vz.line}</p>
+        <p className={styles.veraozaoDescription}>{vz.description}</p>
+        <dl className={styles.veraozaoMetrics}>
+          {vz.metrics.map((m) => (
+            <div key={m.value} className={styles.veraozaoMetric}>
+              <dt>{m.value}</dt>
+              <dd>{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={styles.veraozaoSource}>{vz.source}</p>
+      </div>
+      <div className={styles.veraozaoPlayer}>
+        <StoryPlayer variant="inline" thumbs lang={lang} label={vz.title} groups={veraozao} />
+      </div>
+    </div>
+  )
 
   const socialLinks: SocialLink[] = [
     { key: 'instagram', href: IDENTITY.socials.instagram, label: t.index.instagramLabel },
@@ -170,27 +205,7 @@ export default function TavaristicoView({ lang }: { lang: Lang }) {
           Mobile empilha, desktop abre duas colunas. */}
       <section className={`${styles.selectedWork} container`} id="selected-work">
         <span className={styles.label}>{t.index.selectedWorkLabel}</span>
-      <div className={styles.veraozao} role="group" aria-labelledby="veraozao-title">
-        <div className={styles.veraozaoText}>
-          <span className={styles.label}>{vz.label}</span>
-          <h2 id="veraozao-title" className={styles.veraozaoTitle}>{vz.title}</h2>
-          <p className={styles.veraozaoLine}>{vz.line}</p>
-          <p className={styles.veraozaoDescription}>{vz.description}</p>
-          <dl className={styles.veraozaoMetrics}>
-            {vz.metrics.map((m) => (
-              <div key={m.value} className={styles.veraozaoMetric}>
-                <dt>{m.value}</dt>
-                <dd>{m.label}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.veraozaoSource}>{vz.source}</p>
-        </div>
-        <div className={styles.veraozaoPlayer}>
-          <StoryPlayer variant="inline" thumbs lang={lang} label={vz.title} groups={veraozao} />
-        </div>
-      </div>
-        <SelectedWork ventures={VENTURES} lang={lang} />
+        <SelectedWork ventures={[veraozaoVenture, ...VENTURES]} lang={lang} extras={{ veraozao: veraozaoContent }} />
       </section>
 
       {/* CAMPAIGNS, partes 12, 13 e 14: lógica de stories navegável, sobre

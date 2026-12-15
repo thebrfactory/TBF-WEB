@@ -25,7 +25,7 @@
 
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { TbfLink as Link } from '@/components/TbfLink/TbfLink'
 import type { Venture } from '@/app/(en)/creators/tavaristico/_data'
 import { localizedPath, type Lang } from '@/lib/i18n'
@@ -114,8 +114,11 @@ function VentureRow({
   onOpen,
   registerRef,
   openLabel,
+  extra,
 }: {
   v: Venture
+  /** conteudo que substitui a descricao no expansor (ex.: VERAOZAO) */
+  extra?: ReactNode
   lang: Lang
   openLabel: string
   seen: boolean
@@ -163,9 +166,9 @@ function VentureRow({
         </svg>
         {MORE_LABEL[lang]}
       </button>
-      <span id={descId} className={`${styles.descWrap}${open ? ` ${styles.descWrapOpen}` : ''}`}>
+      <span id={descId} inert={!open} className={`${styles.descWrap}${open ? ` ${styles.descWrapOpen}` : ''}`}>
         <span className={styles.descInner}>
-          <span className={styles.ventureDescription}>{v.description}</span>
+          {extra ?? <span className={styles.ventureDescription}>{v.description}</span>}
         </span>
       </span>
     </span>
@@ -189,10 +192,13 @@ export function SelectedWork({
   ventures,
   lang,
   openLabel,
+  extras,
 }: {
   ventures: Venture[]
   lang: Lang
   openLabel?: string
+  /** conteudo do expansor por `index`, no lugar da descricao */
+  extras?: Record<string, ReactNode>
 }) {
   const open_ = openLabel ?? OPEN_LABEL[lang]
   const [seen, setSeen] = useState<Record<string, true>>({})
@@ -256,6 +262,7 @@ export function SelectedWork({
           v={v}
           lang={lang}
           openLabel={open_}
+          extra={extras?.[v.index]}
           seen={!!seen[v.index]}
           onOpen={open}
           registerRef={(index, el) => {
