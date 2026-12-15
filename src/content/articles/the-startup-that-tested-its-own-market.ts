@@ -81,12 +81,12 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
   // LABEL. Doze marcas, uma por hipótese do mapa: 3 caíram, 1 sinal, 8 não
   // testadas. Gerar a partir de R04 §4. Arquivo a produzir: crivo-capa.webp.
   cover: {
-    src: '/images/editorial/crivo/crivo-06-xadrez-em-espiral.webp', // foto ATON Praxis; capa de dados (12 marcas) segue proposta
+    src: '/images/editorial/crivo/crivo-06-xadrez-em-espiral.webp', // foto OVERLENS; capa de dados (12 marcas) segue proposta
     alt: {
       en: 'A white and a lime green chess piece inside a spiral of light.',
       pt: 'Uma peça de xadrez branca e uma verde-limão dentro de uma espiral de luz.',
     },
-    credit: 'ATON Praxis / .TBF. inc',
+    credit: 'OVERLENS (reprodução)',
   },
 
   blocks: [
@@ -156,7 +156,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'Notes before the numbers.',
         pt: 'Anotações antes dos números.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
       height: 1365,
@@ -193,7 +193,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'The plan, written on paper first.',
         pt: 'O plano, escrito primeiro no papel.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 1920,
       height: 1280,
@@ -239,7 +239,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'What the field sent back, note by note.',
         pt: 'O que o campo devolveu, nota por nota.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 1920,
       height: 1280,
@@ -289,7 +289,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'The pivot: same pieces, other board.',
         pt: 'A virada: as mesmas peças, outro tabuleiro.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
       height: 1365,
@@ -375,7 +375,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'The test ran on a desk like this one.',
         pt: 'O teste rodou numa mesa como esta.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
       height: 1365,
@@ -418,7 +418,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'The tool and the sample, on top of each other.',
         pt: 'A ferramenta e a amostra, uma sobre a outra.',
       },
-      credit: 'ATON Praxis / .TBF. inc',
+      credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
       height: 1365,

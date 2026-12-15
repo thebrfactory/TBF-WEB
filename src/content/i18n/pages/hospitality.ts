@@ -194,15 +194,15 @@ export const HIGHLIGHT_PROFILE = {
 
 const en = {
   meta: {
-    title: 'The route runs through the bar · Ô de Casa Hostel · Tavarístico',
+    title: 'Where Brazil Stays: Ô de Casa Hostel, São Paulo · Tavarístico',
     description:
-      'A photographic portfolio of Ô de Casa Hostel in São Paulo, a house where the party does the reception’s job. By Tavarístico.',
+      'Where Brazil Stays: a photographic portfolio of Ô de Casa Hostel, the São Paulo party hostel where the backpacker route changes crew. By Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfolio',
-  title: 'The route runs through the bar',
+  title: 'Where Brazil Stays',
   deck:
-    'Ô de Casa is a hostel in São Paulo and the first client of .TBF. An orange mural at the door, a hammock in the plants, a sax over the DJ deck, a room in Brazil shirts for the match. Here the trip changes crew.',
+    'The route runs through the bar. Ô de Casa is the party hostel in São Paulo where the trip changes crew, and the first client of .TBF. An orange mural at the door, a hammock in the plants, a sax over the DJ deck, a room in Brazil shirts for the match.',
   thesis: 'Make Brazil impossible to ignore, one house at a time.',
   thesisSub: 'A portrait of Ô de Casa Hostel, São Paulo.',
 
@@ -263,7 +263,8 @@ const en = {
   ],
 
   ctaTitle: 'Ô de Casa Hostel',
-  ctaBody: 'São Paulo, Brazil. 14 Hoscars, says the house.',
+  ctaBody:
+    'São Paulo, Brazil. Best hostel in Brazil at the Hoscars, two years running (2024 and 2025). 9.7 from 5,022 reviews on Hostelworld. 2nd in South America by country, Hoscars 2026. Sources: Hostelworld, Hoscars 2026; travel press for 2024 and 2025.',
   ctaButton: 'See the portfolio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Photographs: Ô de Casa Hostel, São Paulo. Client of .TBF. inc.',
@@ -271,15 +272,15 @@ const en = {
 
 const pt: typeof en = {
   meta: {
-    title: 'A rota passa pelo bar · Ô de Casa Hostel · Tavarístico',
+    title: 'Where Brazil Stays: Ô de Casa Hostel, São Paulo · Tavarístico',
     description:
-      'Portfólio fotográfico do Ô de Casa Hostel, em São Paulo, a casa onde a festa faz o trabalho da recepção. Por Tavarístico.',
+      'Where Brazil Stays: portfólio fotográfico do Ô de Casa Hostel, o party hostel de São Paulo onde a rota mochileira troca de turma. Por Tavarístico.',
   },
   eyebrow: 'Creators · Tavarístico · Portfolio',
   crumb: '← Portfólio',
-  title: 'A rota passa pelo bar',
+  title: 'Where Brazil Stays',
   deck:
-    'O Ô de Casa é um hostel em São Paulo e o primeiro cliente da .TBF. Mural laranja na porta, rede entre as plantas, sax em cima da mesa de DJ, sala de camisa do Brasil no jogo. Aqui a viagem troca de turma.',
+    'A rota passa pelo bar. O Ô de Casa é o party hostel de São Paulo onde a viagem troca de turma, e o primeiro cliente da .TBF. Mural laranja na porta, rede entre as plantas, sax em cima da mesa de DJ, sala de camisa do Brasil no jogo.',
   thesis: 'Tornar o Brasil impossível de ignorar, uma casa de cada vez.',
   thesisSub: 'Um retrato do Ô de Casa Hostel, em São Paulo.',
 
@@ -340,7 +341,8 @@ const pt: typeof en = {
   ],
 
   ctaTitle: 'Ô de Casa Hostel',
-  ctaBody: 'São Paulo, Brasil. 14 Hoscars, segundo a casa.',
+  ctaBody:
+    'São Paulo, Brasil. Melhor hostel do Brasil no Hoscar, bicampeão seguido (2024 e 2025). Nota 9,7 em 5.022 avaliações no Hostelworld. 2º lugar na América do Sul por país no Hoscar 2026. Fontes: Hostelworld, Hoscar 2026; imprensa de viagem para 2024 e 2025.',
   ctaButton: 'Ver o portfólio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Fotografias: Ô de Casa Hostel, São Paulo. Cliente da .TBF. inc.',
