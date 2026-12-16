@@ -152,13 +152,11 @@ export default async function HomeView({ lang }: { lang: Lang }) {
           node: <ArticleCard key={post._id} post={post} variant="standard" />,
         })),
       ]
-  // Grade: 2 linhas de 3 sempre visíveis (6 cards) e a linha seguinte (3) como
-  // teaser esmaecido. Com menos de 9 matérias disponíveis, a lista é repetida em
-  // ciclo só para preencher a grade (decisão de 15/12/2026, pedido do fundador).
-  const ciclo = (n: number) =>
-    itens.length === 0 ? [] : Array.from({ length: n }, (_, i) => itens[i % itens.length])
-  const blocos = ciclo(6).map((item, i) => ({ ...item, key: `${item.key}-${i}` }))
-  const teaser = itens.length === 0 ? [] : Array.from({ length: 3 }, (_, i) => itens[(6 + i) % itens.length])
+  // Grade: 6 cards completos e a linha-teaser esmaecida com as matérias
+  // seguintes, sem repetir nenhuma. Faltou para fechar a linha: ela mostra
+  // menos cards, nunca duplicados.
+  const blocos = itens.slice(0, 6)
+  const teaser = itens.slice(6, 9)
 
   return (
     <>
@@ -212,6 +210,7 @@ export default async function HomeView({ lang }: { lang: Lang }) {
           {/* A LINHA SEGUINTE é a porta para o resto da zine: três matérias
               esmaecidas e UM link só, sobre a linha inteira, com o botão ao
               centro. As matérias de fundo são inertes (sem foco, sem leitor). */}
+          {teaser.length > 0 && (
           <ZineTeaser href={zineHref(undefined, lang)} label={t.magazine.more}>
             {teaser.map((item, i) => (
               <div key={`${item.key}-t${i}`} className={zineStyles.ghostCell}>
@@ -219,6 +218,7 @@ export default async function HomeView({ lang }: { lang: Lang }) {
               </div>
             ))}
           </ZineTeaser>
+          )}
         </div>
       </section>
 
@@ -234,6 +234,7 @@ export default async function HomeView({ lang }: { lang: Lang }) {
         <blockquote className={`manifesto-fragment ${zineStyles.spQuote}`}>
           <span id="sp-quote-heading" style={{ display: 'none' }}>{t.saoPaulo.srHeading}</span>
           {t.saoPaulo.quote}
+          <span className={zineStyles.spGloss} lang="en">{t.saoPaulo.gloss}</span>
         </blockquote>
         <cite className={zineStyles.spCite}>{t.saoPaulo.credit}</cite>
       </section>
@@ -277,19 +278,33 @@ export default async function HomeView({ lang }: { lang: Lang }) {
         <div className={serviceStyles.services} aria-labelledby="services-heading">
           <h2 id="services-heading" className={serviceStyles.heading}>{t.services.title}</h2>
           <ul className={serviceStyles.rail}>
-            {t.services.cards.map((card, i) => (
-              <li key={card.title} className={serviceStyles.item}>
-                <Link href={path(card.href)} className={serviceStyles.card}>
-                  <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <span className={serviceStyles.text}>
-                    <span className={serviceStyles.title}>{card.title}</span>
-                    <span className={serviceStyles.body}>{card.body}</span>
-                  </span>
-                  <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            ))}
+            {t.services.cards.map((card, i) => {
+              // O número de 30 dias ganha destaque tipográfico; o resto do texto fica como veio.
+              const m = card.body.match(/^(.*?)(\d{3}[.,]\d{3})(.*)$/)
+              return (
+                <li key={card.title} className={serviceStyles.item}>
+                  <Link href={path('/contact-us')} className={serviceStyles.card}>
+                    <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className={serviceStyles.text}>
+                      <span className={serviceStyles.title}>{card.title}</span>
+                      <span className={serviceStyles.body}>
+                        {m ? (<>{m[1]}<strong className={serviceStyles.stat}>{m[2]}</strong>{m[3]}</>) : card.body}
+                      </span>
+                      {m && <span className={serviceStyles.note}>{t.services.statNote}</span>}
+                      <span className={serviceStyles.cardCta}>
+                        {card.cta}
+                        <span className={serviceStyles.arrow} aria-hidden="true">→</span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
+          <Link href={path('/contact-us')} className={`btn btn--primary ${serviceStyles.generalCta}`}>
+            {t.services.cta}
+            <span className="btn__arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
     </>

@@ -75,10 +75,16 @@
   max-width: calc(100% - var(--tbf-space-2));
   padding-inline: var(--tbf-space-4);
   gap: var(--tbf-space-1);
-  font-size: var(--tbf-font-size-raw-11);
-  letter-spacing: 0.04em;
+  font-size: var(--tbf-font-size-raw-12);
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-align: center;
-  background-color: rgb(255 255 255 / 0.16);
+  /* Legibilidade: pílula clara com texto escuro (contraste ~17:1), opaca,
+     com halo para soltar das fotos. Só a linha esmaece, o botão não. */
+  color: var(--tbf-text-inverse);
+  background-color: var(--tbf-bg-inverse);
+  opacity: 1;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 6px 22px rgb(0 0 0 / 0.55);
   animation: zinePulse 2.8s ease-in-out infinite;
 }
 
@@ -99,7 +105,7 @@
 .teaser:active .fadeCta,
 .teaser:focus-within .fadeCta {
   animation-duration: 1.2s;
-  background-color: rgb(255 255 255 / 0.28);
+  background-color: var(--tbf-bg-inverse);
 }
 
 .teaser:hover .fadeCta :global(.btn__arrow),
@@ -132,7 +138,7 @@
 
   .fadeCta {
     font-size: var(--tbf-font-size-raw-13);
-    letter-spacing: normal;
+    letter-spacing: 0.08em;
     padding-inline: var(--tbf-space-5);
   }
 }
@@ -169,21 +175,28 @@
   }
 }
 
-/* CITACAO DE OSWALD. Enxuta: pouco ar, fonte menor, credito em uma linha. */
+/* CITACAO DE OSWALD. Dois idiomas (PT original em cima, EN abaixo), compacta:
+   pouco ar, fonte pequena, medida larga, entrelinha justa. */
 .sp {
-  padding-block: var(--tbf-space-8);
+  padding-block: var(--tbf-space-5);
   text-align: center;
 }
 
 .spQuote {
-  max-width: 62ch;
-  margin: 0 auto var(--tbf-space-3);
+  max-width: 78ch;
+  margin: 0 auto var(--tbf-space-2);
   font-family: var(--tbf-font-family-display);
-  font-size: clamp(1rem, 2.4vw, 1.375rem);
+  font-size: var(--tbf-font-size-raw-13);
   font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
   color: var(--tbf-text-primary);
+}
+
+.spGloss {
+  display: block;
+  margin-top: var(--tbf-space-2);
+  color: var(--tbf-text-secondary);
 }
 
 .spCite {
@@ -191,13 +204,18 @@
   font-family: var(--tbf-font-family-ui);
   font-size: var(--tbf-type-micro-size);
   font-style: normal;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--tbf-text-tertiary);
 }
 
 @media (min-width: 1024px) {
   .sp {
-    padding-block: var(--tbf-space-10);
+    padding-block: var(--tbf-space-6);
+  }
+
+  .spQuote {
+    max-width: 112ch;
+    font-size: var(--tbf-font-size-raw-14);
   }
 }

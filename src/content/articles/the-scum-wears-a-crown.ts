@@ -32,7 +32,7 @@ export const theScumWearsACrown: ManifestoArticle = {
     pt: 'Da Bahia de 1711 a uma prateleira de Cotegipe: o nome do que o engenho jogava fora, hoje com coroa no rótulo.',
   },
   category: 'Field Research',
-  publishedAt: '2026-12-28',
+  publishedAt: '2026-12-15',
   deck: {
     en: 'In 1711, cachaça was the scum skimmed off the boiling juice and discarded. In Cotegipe, the oak-aged bottle has a crown, cursive lettering and the name of the town’s people.',
     pt: 'Em 1711, cachaça era a espuma tirada do caldo e descartada. Em Cotegipe, a garrafa envelhecida em carvalho tem coroa, letra cursiva e o nome da gente da cidade.',

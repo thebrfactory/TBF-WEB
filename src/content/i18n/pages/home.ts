@@ -19,14 +19,16 @@ const en = {
   },
 
   services: {
-    title: 'Services of the house',
+    title: 'A few projects at a time, made by hand for your brand',
+    cta: 'Tell us your project',
+    statNote: 'Source: Instagram Insights, Jan to Feb 2026',
     cards: [
-      { title: 'Campaign', body: 'Ideas built to travel: concept, direction and production for brands that want cultural reach.', href: '/agency' },
-      { title: 'Positioning', body: 'Where the brand stands in culture, and why it matters there.', href: '/consulting' },
-      { title: 'Narrative', body: 'The story that holds every piece together, from manifesto to caption.', href: '/agency' },
-      { title: 'Content platform', body: 'Editorial, video and formats that turn a brand into a place people return to.', href: '/publishing' },
-      { title: 'Cultural research', body: 'Reading Brazilian culture before it becomes a trend.', href: '/consulting' },
-      { title: 'Proprietary project', body: 'Original IP and new businesses born from culture.', href: '/labels' },
+      { title: 'Campaign', body: 'A good idea travels on its own. VERÃOZÃO: 408,992 views in 30 days for Ô de Casa.', cta: 'Commission your campaign', href: '/agency' },
+      { title: 'Positioning', body: 'A place in culture only your brand can hold, tailored to it. With a reason to stay.', cta: 'Claim your place', href: '/consulting' },
+      { title: 'Narrative', body: 'One story, from manifesto to caption, written by hand. Your brand stops speaking in several voices.', cta: 'Tell your story', href: '/agency' },
+      { title: 'Content platform', body: 'Content the audience comes looking for, edited with a curator’s eye. Your brand stops interrupting and becomes a destination.', cta: 'Build your platform', href: '/publishing' },
+      { title: 'Cultural research', body: 'Get to the trend before the competition. A hand-made street-level reading, not a report that sits in a drawer.', cta: 'Request the reading', href: '/consulting' },
+      { title: 'Proprietary project', body: 'Something that is yours and outlasts the campaign: original IP, new business, built to order.', cta: 'Start yours', href: '/labels' },
     ],
   },
 
@@ -39,10 +41,12 @@ const en = {
 
   saoPaulo: {
     srHeading: 'São Paulo, cidade-manifesto',
-    // Enxuta (15/12/2026): só o idioma da página, sem a tradução embaixo.
+    // Citação de 1922, em português: o original fica em cima, a tradução EN embaixo, nos dois idiomas do site.
     quote:
+      '“São Paulo é já a cidade que pede romancistas e poetas. Que impõe pasmosos problemas humanos e agita, no seu tumulto discreto, egoísta e inteligente, as profundas revoluções criadoras de imortalidades.”',
+    gloss:
       '“São Paulo is already the city that calls for novelists and poets. That imposes astonishing human problems and stirs, in its discreet, selfish and intelligent tumult, the profound revolutions that breed immortality.”',
-    credit: 'Oswald de Andrade, 1922',
+    credit: 'Oswald de Andrade, do grupo modernista, 1922, São Paulo, SP.',
   },
 
   manifesto: {
@@ -68,14 +72,16 @@ const pt: typeof en = {
   },
 
   services: {
-    title: 'Serviços da casa',
+    title: 'Poucos projetos por vez, feitos à mão para a sua marca',
+    cta: 'Conte seu projeto',
+    statNote: 'Fonte: Instagram Insights, jan a fev 2026',
     cards: [
-      { title: 'Campanha', body: 'Ideias feitas para circular: conceito, direção e produção para marcas que querem alcance cultural.', href: '/agency' },
-      { title: 'Posicionamento', body: 'Onde a marca está na cultura e por que isso importa lá.', href: '/consulting' },
-      { title: 'Narrativa', body: 'A história que costura cada peça, do manifesto à legenda.', href: '/agency' },
-      { title: 'Plataforma de conteúdo', body: 'Editorial, vídeo e formatos que fazem da marca um lugar para voltar.', href: '/publishing' },
-      { title: 'Pesquisa cultural', body: 'Ler a cultura brasileira antes de virar tendência.', href: '/consulting' },
-      { title: 'Projeto proprietário', body: 'IP original e negócios novos que nascem da cultura.', href: '/labels' },
+      { title: 'Campanha', body: 'Ideia boa circula sozinha. VERÃOZÃO: 408.992 visualizações em 30 dias para o Ô de Casa.', cta: 'Encomende sua campanha', href: '/agency' },
+      { title: 'Posicionamento', body: 'Um lugar na cultura que só a sua marca pode ter, desenhado sob medida. Com motivo para ficar.', cta: 'Defina seu lugar', href: '/consulting' },
+      { title: 'Narrativa', body: 'Uma história, do manifesto à legenda, escrita à mão. Sua marca para de falar em várias vozes.', cta: 'Conte sua história', href: '/agency' },
+      { title: 'Plataforma de conteúdo', body: 'Conteúdo que o público procura, editado com olhar de curadoria. Sua marca deixa de interromper e vira destino.', cta: 'Crie sua plataforma', href: '/publishing' },
+      { title: 'Pesquisa cultural', body: 'Chegue à tendência antes da concorrência. Leitura de rua feita à mão, não relatório de gaveta.', cta: 'Peça a leitura', href: '/consulting' },
+      { title: 'Projeto proprietário', body: 'Algo que é seu e dura mais que a campanha: IP original, negócio novo, feito por encomenda.', cta: 'Monte o seu', href: '/labels' },
     ],
   },
 
@@ -89,7 +95,9 @@ const pt: typeof en = {
     srHeading: 'São Paulo, cidade-manifesto',
     quote:
       '“São Paulo é já a cidade que pede romancistas e poetas. Que impõe pasmosos problemas humanos e agita, no seu tumulto discreto, egoísta e inteligente, as profundas revoluções criadoras de imortalidades.”',
-    credit: 'Oswald de Andrade, 1922',
+    gloss:
+      '“São Paulo is already the city that calls for novelists and poets. That imposes astonishing human problems and stirs, in its discreet, selfish and intelligent tumult, the profound revolutions that breed immortality.”',
+    credit: 'Oswald de Andrade, do grupo modernista, 1922, São Paulo, SP.',
   },
 
   manifesto: {

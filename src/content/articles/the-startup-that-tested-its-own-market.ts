@@ -5,8 +5,8 @@
 // Registrada em PUBLICADAS (index.ts). Publicação em produção depende do fundador.
 //
 // Título e slug conferidos em 15/12/2026 contra o padrão dos demais artigos.
-// Ângulo e justificativa: a CRIVO não "fracassou" nem "provou" nada. Provou onde
-// a dor NÃO estava e deixou um sinal fraco de onde pode estar. O texto segue a
+// Ângulo e justificativa: a CRIVO não "fracassou" nem "provou" nada. Apontou onde
+// a dor provavelmente NÃO estava e deixou um sinal fraco de onde pode estar. O texto segue a
 // lógica do LABEL: contexto explícito, números duros, contraponto honesto (o erro
 // foi construir mais rápido que a amostra) e fecho com a pergunta que ficou aberta.
 //
@@ -68,8 +68,8 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
   category: 'Field Research',
   publishedAt: '2026-12-15', // data da entrada na fila local; ajustar no dia da publicação em produção
   deck: {
-    en: 'We built a tool for people who organise events. Five interviews later, the pain was somewhere else. Then the clock ran out.',
-    pt: 'A gente construiu uma ferramenta para quem organiza evento. Cinco entrevistas depois, a dor estava em outro lugar. Aí o relógio acabou.',
+    en: 'We built a tool for people who organise events. Five interviews later, the pain seemed to be somewhere else. Then the clock ran out.',
+    pt: 'A gente construiu uma ferramenta para quem organiza evento. Cinco entrevistas depois, a dor parecia estar em outro lugar. Aí o relógio acabou.',
   },
   // CAPA PROPOSTA (não existe ainda): o próprio dado desenhado, como a capa do
   // LABEL. Doze marcas, uma por hipótese do mapa: 3 caíram, 1 sinal, 8 não
@@ -199,8 +199,8 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       kind: 'negation',
       pairs: [
         [
-          { en: 'The pain was not finding the supplier.', pt: 'A dor não era achar fornecedor.' },
-          { en: 'It was approval, briefing, deadlines, budget, and the supplier who fails after being found.', pt: 'Era aprovação, briefing, prazo, verba e o fornecedor que falha depois de achado.' },
+          { en: 'In our interviews, the pain did not look like finding the supplier.', pt: 'Nas nossas entrevistas, a dor não parecia ser achar fornecedor.' },
+          { en: 'It looked like approval, briefing, deadlines, budget, and the supplier who fails after being found.', pt: 'Parecia ser aprovação, briefing, prazo, verba e o fornecedor que falha depois de achado.' },
         ],
       ],
     },
@@ -360,7 +360,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       lines: [
         { en: 'The manual version of the service, the one the programme suggested on 16 September, never ran.', pt: 'A versão manual do serviço, a que o programa sugeriu em 16 de setembro, nunca rodou.' },
         { en: 'The team went from five people to two, with seven to nine hours a week declared and other work running in parallel.', pt: 'O time foi de cinco pessoas para duas, com sete a nove horas por semana declaradas e outro trabalho em paralelo.' },
-        { en: 'An empty field looks the same as a field nobody visited.', pt: 'Campo vazio é igual a campo que ninguém visitou.' },
+        { en: 'Zero responses on the form cannot tell rejection from an offer nobody tested.', pt: 'Zero resposta no formulário não distingue rejeição de falta de teste.' },
       ],
       emphasize: [2],
     },
@@ -425,7 +425,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     {
       kind: 'lines',
       lines: [
-        { en: 'It proved where the pain is not: with the people who organise events.', pt: 'Provou onde a dor não está: com quem organiza evento.' },
+        { en: 'It pointed to where the pain probably is not: with the people who organise events. A direction, not a verdict.', pt: 'Apontou onde a dor provavelmente não está: com quem organiza evento. Uma direção, não um veredito.' },
         { en: 'It left a weak signal of where it may be: with the people who buy for companies.', pt: 'Deixou um sinal fraco de onde ela pode estar: com quem compra para empresa.' },
         { en: 'Nobody has paid. Nobody outside the team has used it.', pt: 'Ninguém pagou. Ninguém de fora do time usou.' },
       ],

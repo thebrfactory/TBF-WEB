@@ -203,7 +203,7 @@ const en = {
   title: 'Where Brazil Stays',
   deck:
     'The route runs through the bar. Ô de Casa is the party hostel in São Paulo where the trip changes crew, and the first client of .TBF. An orange mural at the door, a hammock in the plants, a sax over the DJ deck, a room in Brazil shirts for the match.',
-  thesis: 'Make Brazil impossible to ignore, one house at a time.',
+  thesis: 'Brazil, told by the people staying in it.',
   thesisSub: 'A portrait of Ô de Casa Hostel, São Paulo.',
 
   argumentTitle: 'Who did you meet?',
@@ -211,7 +211,7 @@ const en = {
     {
       n: '01',
       title: 'The party is the reception',
-      body: '60.9% of travellers made their first friend of the trip at the bar or common room, says Hostelworld (2026). Here the party does that job.',
+      body: '60.9% of travellers made their first friend of the trip at the bar or common room, says Hostelworld (2026). At Ô de Casa, the party is designed for that.',
     },
     {
       n: '02',
@@ -221,7 +221,7 @@ const en = {
     {
       n: '03',
       title: 'The night ends in a group chat',
-      body: 'You meet in person and make plans on WhatsApp. The mural photo is the opening line.',
+      body: 'You meet in person and make plans on WhatsApp. The orange mural at the door is where the photos start.',
     },
     {
       n: '04',
@@ -264,7 +264,7 @@ const en = {
 
   ctaTitle: 'Ô de Casa Hostel',
   ctaBody:
-    'São Paulo, Brazil. Best hostel in Brazil at the Hoscars, two years running (2024 and 2025). 9.7 from 5,022 reviews on Hostelworld. 2nd in South America by country, Hoscars 2026. Sources: Hostelworld, Hoscars 2026; travel press for 2024 and 2025.',
+    'São Paulo, Brazil. Best hostel in Brazil at the Hoscars, 2024 and 2025. 9.7 from 5,022 reviews on Hostelworld (checked 15 Dec 2026). 2nd among the hostels of South America by country, Hoscars 2026. Sources: Hostelworld and Hoscars 2026; pontospravoar.com (2025); digitalnomadhub.com (2024); Catraca Livre (03/2025).',
   ctaButton: 'See the portfolio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Photographs: Ô de Casa Hostel, São Paulo. Client of .TBF. inc.',
@@ -281,7 +281,7 @@ const pt: typeof en = {
   title: 'Where Brazil Stays',
   deck:
     'A rota passa pelo bar. O Ô de Casa é o party hostel de São Paulo onde a viagem troca de turma, e o primeiro cliente da .TBF. Mural laranja na porta, rede entre as plantas, sax em cima da mesa de DJ, sala de camisa do Brasil no jogo.',
-  thesis: 'Tornar o Brasil impossível de ignorar, uma casa de cada vez.',
+  thesis: 'O Brasil, contado por quem está hospedado nele.',
   thesisSub: 'Um retrato do Ô de Casa Hostel, em São Paulo.',
 
   argumentTitle: 'Quem você conheceu?',
@@ -289,7 +289,7 @@ const pt: typeof en = {
     {
       n: '01',
       title: 'A festa é a recepção',
-      body: '60,9% dos viajantes fizeram o primeiro amigo da viagem no bar ou na sala comum, segundo o Hostelworld (2026). Aqui a festa faz esse trabalho.',
+      body: '60,9% dos viajantes fizeram o primeiro amigo da viagem no bar ou na sala comum, segundo o Hostelworld (2026). No Ô de Casa, a festa é desenhada para isso.',
     },
     {
       n: '02',
@@ -299,7 +299,7 @@ const pt: typeof en = {
     {
       n: '03',
       title: 'A noite acaba no grupo',
-      body: 'Conhece ao vivo, combina no WhatsApp. A foto do mural é a primeira frase da conversa.',
+      body: 'Conhece ao vivo, combina no WhatsApp. O mural laranja na porta é onde as fotos começam.',
     },
     {
       n: '04',
@@ -342,7 +342,7 @@ const pt: typeof en = {
 
   ctaTitle: 'Ô de Casa Hostel',
   ctaBody:
-    'São Paulo, Brasil. Melhor hostel do Brasil no Hoscar, bicampeão seguido (2024 e 2025). Nota 9,7 em 5.022 avaliações no Hostelworld. 2º lugar na América do Sul por país no Hoscar 2026. Fontes: Hostelworld, Hoscar 2026; imprensa de viagem para 2024 e 2025.',
+    'São Paulo, Brasil. Melhor hostel do Brasil no Hoscar, 2024 e 2025. Nota 9,7 em 5.022 avaliações no Hostelworld (consulta em 15/12/2026). 2º entre os hostels da América do Sul por país, Hoscar 2026. Fontes: Hostelworld e Hoscar 2026; pontospravoar.com (2025); digitalnomadhub.com (2024); Catraca Livre (03/2025).',
   ctaButton: 'Ver o portfólio',
   ctaMail: 'tavaristico@thebrfactory.com',
   clientNote: 'Fotografias: Ô de Casa Hostel, São Paulo. Cliente da .TBF. inc.',

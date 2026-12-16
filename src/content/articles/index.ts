@@ -25,22 +25,18 @@ import { theStartupThatTestedItsOwnMarket } from './the-startup-that-tested-its-
 
 const PUBLICADAS: ManifestoArticle[] = [
   theStartupThatTestedItsOwnMarket,
+  // Série Cotegipana, ordem de lançamento: visita, história cultural, processo.
   ifYouKnowYouKnow,
+  theScumWearsACrown,
+  troughCopperAndOak,
   brazilianCountrySide,
   theLabelThatLearnedToAskItself,
   theDayBrazilStoppedTranslatingItself,
 ]
 
-// NA FILA (26/10/2026, pedido do fundador: "a gente não precisa publicar nada
-// agora", lançar aos poucos, uma a cada 15 dias). Escritas e prontas para
-// revisão, aparecem SÓ no dev server. O build de produção não as enxerga, então
-// um deploy de outra coisa não solta a série inteira de uma vez. Lançar uma é
-// mover a linha dela para o topo de PUBLICADAS. Ordem de lançamento em
-// `_SHARED/JORNADAZED/investigacoes/2026-10-26-cotegipana-cachaca-cerrado-baiano/07-serie-plano.md`.
-const NA_FILA: ManifestoArticle[] = [
-  theScumWearsACrown,
-  troughCopperAndOak,
-]
+// NA FILA: vazia. A série Cotegipana foi publicada em 15/12/2026. Matéria nova
+// escrita e ainda não liberada entra aqui e aparece SÓ no dev server.
+const NA_FILA: ManifestoArticle[] = []
 
 export const LOCAIS: ManifestoArticle[] =
   process.env.NODE_ENV === 'production' ? PUBLICADAS : [...NA_FILA, ...PUBLICADAS]
