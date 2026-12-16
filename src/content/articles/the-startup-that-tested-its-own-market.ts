@@ -65,7 +65,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     en: 'Forty-five days, twelve hypotheses, zero buyers. What CRIVO proved, and what it never got to ask.',
     pt: 'Quarenta e cinco dias, doze hipóteses, zero compradores. O que a CRIVO provou, e o que nunca chegou a perguntar.',
   },
-  category: 'Field Research',
+  category: 'Coolhunting',
   publishedAt: '2026-12-15', // data da entrada na fila local; ajustar no dia da publicação em produção
   deck: {
     en: 'We built a tool for people who organise events. Five interviews later, the pain seemed to be somewhere else. Then the clock ran out.',
