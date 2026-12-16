@@ -24,6 +24,7 @@ import { theScumWearsACrown } from './the-scum-wears-a-crown'
 import { theStartupThatTestedItsOwnMarket } from './the-startup-that-tested-its-own-market'
 
 const PUBLICADAS: ManifestoArticle[] = [
+  theStartupThatTestedItsOwnMarket,
   ifYouKnowYouKnow,
   brazilianCountrySide,
   theLabelThatLearnedToAskItself,
@@ -37,7 +38,6 @@ const PUBLICADAS: ManifestoArticle[] = [
 // mover a linha dela para o topo de PUBLICADAS. Ordem de lançamento em
 // `_SHARED/JORNADAZED/investigacoes/2026-10-26-cotegipana-cachaca-cerrado-baiano/07-serie-plano.md`.
 const NA_FILA: ManifestoArticle[] = [
-  theStartupThatTestedItsOwnMarket,
   theScumWearsACrown,
   troughCopperAndOak,
 ]

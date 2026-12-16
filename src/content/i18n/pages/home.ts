@@ -19,7 +19,6 @@ const en = {
   },
 
   services: {
-    label: 'What we do',
     title: 'Services of the house',
     cards: [
       { title: 'Campaign', body: 'Ideas built to travel: concept, direction and production for brands that want cultural reach.', href: '/agency' },
@@ -40,11 +39,10 @@ const en = {
 
   saoPaulo: {
     srHeading: 'São Paulo, cidade-manifesto',
-    // A citação de Oswald é de 1922 e em português: ela NÃO se traduz, nem no
-    // site em inglês. O que muda entre os idiomas é o que vem abaixo dela.
-    gloss:
+    // Enxuta (15/12/2026): só o idioma da página, sem a tradução embaixo.
+    quote:
       '“São Paulo is already the city that calls for novelists and poets. That imposes astonishing human problems and stirs, in its discreet, selfish and intelligent tumult, the profound revolutions that breed immortality.”',
-    credit: ['Oswald de Andrade,', 'do grupo modernista,', '1922,', 'São Paulo, SP.'] as [string, string, string, string],
+    credit: 'Oswald de Andrade, 1922',
   },
 
   manifesto: {
@@ -70,7 +68,6 @@ const pt: typeof en = {
   },
 
   services: {
-    label: 'O que fazemos',
     title: 'Serviços da casa',
     cards: [
       { title: 'Campanha', body: 'Ideias feitas para circular: conceito, direção e produção para marcas que querem alcance cultural.', href: '/agency' },
@@ -90,10 +87,9 @@ const pt: typeof en = {
 
   saoPaulo: {
     srHeading: 'São Paulo, cidade-manifesto',
-    // Em português a citação já está no original: repetir seria redundância.
-    // A linha vira o contexto que o leitor brasileiro não tem por padrão.
-    gloss: 'Escrito quando a cidade ainda não sabia que estava inventando o modernismo brasileiro.',
-    credit: ['Oswald de Andrade,', 'do grupo modernista,', '1922,', 'São Paulo, SP.'],
+    quote:
+      '“São Paulo é já a cidade que pede romancistas e poetas. Que impõe pasmosos problemas humanos e agita, no seu tumulto discreto, egoísta e inteligente, as profundas revoluções criadoras de imortalidades.”',
+    credit: 'Oswald de Andrade, 1922',
   },
 
   manifesto: {

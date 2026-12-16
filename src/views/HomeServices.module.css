@@ -1,40 +1,66 @@
-/* Servicos da casa. Mobile-first: lista de cards em coluna unica, todos com a
-   mesma estrutura (numero e seta no topo, titulo, texto). 640px: duas colunas.
-   1024px: tres colunas, duas linhas. Sem trilho de rolagem, sem tracos.
-   So tokens do design system; hover em neutros. */
-.section {
+/* Manifesto (esquerda) e servicos da casa (direita). Mobile-first: empilha,
+   manifesto primeiro; 1024px: duas colunas. Itens compactos em linha (numero,
+   titulo, texto curto, seta). Sem tracos; so tokens; hover em neutros. */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--tbf-space-8);
   padding-block: var(--tbf-space-10);
 }
 
-.head {
+.manifesto {
   display: grid;
-  gap: var(--tbf-space-3);
-  margin-bottom: var(--tbf-space-6);
+  justify-items: start;
+  gap: 0;
+  min-width: 0;
 }
 
-.label {
-  margin: 0;
-  color: var(--tbf-text-tertiary);
-  font-family: var(--tbf-type-micro-family);
+.eyebrow {
+  margin: 0 0 var(--tbf-space-3);
+  font-family: var(--tbf-font-family-ui);
   font-size: var(--tbf-type-micro-size);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tbf-type-micro-ls);
+  color: var(--tbf-text-tertiary);
   text-transform: uppercase;
 }
 
-.heading {
-  margin: 0;
+.quote {
+  margin: 0 0 var(--tbf-space-3);
   font-family: var(--tbf-font-family-display);
-  font-size: clamp(2rem, 9vw, 4rem);
+  font-size: clamp(1.5rem, 6.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--tbf-text-primary);
+}
+
+.line {
+  margin: 0 0 var(--tbf-space-4);
+  max-width: 55ch;
+  font-family: var(--tbf-font-family-body);
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--tbf-text-secondary);
+}
+
+.services {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0 0 var(--tbf-space-3);
+  font-family: var(--tbf-font-family-display);
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1;
   text-transform: uppercase;
 }
 
 .rail {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--tbf-space-3);
+  gap: var(--tbf-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -46,18 +72,18 @@
 
 .card {
   position: relative;
-  display: flex;
+  display: grid;
   flex: 1;
-  flex-direction: column;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
   gap: var(--tbf-space-3);
-  padding: var(--tbf-space-5);
+  padding: var(--tbf-space-3) var(--tbf-space-4);
   overflow: hidden;
   border-radius: var(--tbf-radius-card);
   background: var(--tbf-bg-secondary);
   color: var(--tbf-text-primary);
   text-decoration: none;
   isolation: isolate;
-  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
 }
 
 /* Preenchimento neutro que sobe do rodape no hover, foco e toque. */
@@ -71,14 +97,9 @@
   transition: transform 520ms var(--tbf-motion-easing-element);
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--tbf-space-4);
-}
-
 .num {
+  min-width: 1.25rem;
+  padding-top: 0.2rem;
   color: var(--tbf-text-tertiary);
   font-family: var(--tbf-type-micro-family);
   font-size: var(--tbf-type-micro-size);
@@ -86,26 +107,29 @@
   letter-spacing: 0.12em;
 }
 
-.arrow {
-  font-size: 1.25rem;
-  line-height: 1;
-  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
+.text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .title {
-  margin: 0;
   font-family: var(--tbf-font-family-display);
-  font-size: clamp(1.5rem, 6vw, 1.9rem);
+  font-size: 1.05rem;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.15;
 }
 
 .body {
-  margin: 0;
-  max-width: 36ch;
   color: var(--tbf-text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.arrow {
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: transform var(--tbf-motion-duration-element) var(--tbf-motion-easing-element);
 }
 
 .card:hover::before,
@@ -116,7 +140,7 @@
 
 .card:hover .arrow,
 .card:focus-visible .arrow {
-  transform: translate(0.25rem, -0.25rem);
+  transform: translate(0.2rem, -0.2rem);
 }
 
 .card:focus-visible {
@@ -124,34 +148,42 @@
   outline-offset: var(--tbf-focus-ring-offset);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tbf-space-12);
+    align-items: center;
+    padding-block: var(--tbf-space-12);
+  }
+
   .rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--tbf-space-4);
-  }
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding-block: var(--tbf-space-16);
-  }
-
-  .head {
-    margin-bottom: var(--tbf-space-8);
-  }
-
-  .rail {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .card {
-    min-height: 16rem;
-    padding: var(--tbf-space-6);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: start;
+    height: 100%;
+  }
+
+  .num {
+    grid-column: 1;
+    padding-top: 0;
+  }
+
+  .arrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .text {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
   .card::before,
   .arrow {
     transition: none;

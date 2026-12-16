@@ -2,11 +2,9 @@
 // RASCUNHO: "THE STARTUP THAT TESTED ITS OWN MARKET" / "A STARTUP QUE TESTOU O PRÓPRIO MERCADO"
 // Matéria sobre a CRIVO no formato DOPAMINE ARTICLE (motor scrolly), anatomia do
 // LABEL ("the-label-that-learned-to-ask-itself.ts"). Criado em 14/12/2026.
-// FORA DO src DE PROPÓSITO: outro executor pluga no site (import de './types',
-// registro em PUBLICADAS, imagens em /public/images/editorial/). Nada aqui foi
-// publicado. Ajustar o caminho do import ao mover.
+// Registrada em PUBLICADAS (index.ts). Publicação em produção depende do fundador.
 //
-// TÍTULO E SLUG SÃO PROPOSTA DO JORNALISTA (N2): [CONFERIR] com o fundador.
+// Título e slug conferidos em 15/12/2026 contra o padrão dos demais artigos.
 // Ângulo e justificativa: a CRIVO não "fracassou" nem "provou" nada. Provou onde
 // a dor NÃO estava e deixou um sinal fraco de onde pode estar. O texto segue a
 // lógica do LABEL: contexto explícito, números duros, contraponto honesto (o erro
@@ -45,23 +43,19 @@
 //   - Sem citação direta de Rafa: as falas dele vêm de transcrição automática com
 //     atribuição por contexto (R04 §6). Se o fundador liberar, candidatas no fim.
 //
-// [CONFERIR] (resumo; cada um também aparece marcado onde pesa):
-//   1. Título, slug, categoria e capa.
-//   2. Citar "Overlens" e "o coordenador do programa" por nome/cargo.
-//   3. Raquel Oliveira por nome: o texto diz "os dois fundadores", sem nomes.
-//   4. Relatório 04 ainda está público? Em 26/11 a main remota foi reduzida a 4
-//      páginas (LEIA.md MET22). A frase de abertura do capítulo O RELATÓRIO fala em
-//      17/11, o que é fato, mas confirmar o estado atual antes de linkar.
-//   5. Nome do hackathon e prêmio: o texto diz só "hackathon", sem nome.
-//   6. Enquadramento "dois fundadores da .TBF.": R04 diz "outras frentes da nossa
-//      empresa". Confirmar que a CRIVO pode ser creditada à .TBF. no zine.
-//   7. Imagens: arte de /compras (00-marca.png) e cards do BUYER PACK, ver abaixo.
+// CONFERÊNCIA (15/12/2026). Confirmado nas fontes locais: todos os números e datas
+// acima (R04 e CASO). Corrigido: "dois fundadores da .TBF." virou "dois fundadores"
+// (R04 diz "outras frentes da nossa empresa", sem nomear a .TBF.); "pagar por uma
+// cotação" removido (R04 diz só "entrega manual sugerida em 16/09"); "única decisão
+// no mesmo dia" virou "uma decisão". Relatório: "raiz do site" virou "na internet"
+// (estado atual da página depois de 26/11 não confirmado: LEIA.md MET22).
+// Imagem de gráfico 00-marca removida do artigo (arquivo mantido em public/).
 // =============================================================================
 
 import type { ManifestoArticle } from './types'
 
 export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
-  slug: 'the-startup-that-tested-its-own-market', // [CONFERIR]
+  slug: 'the-startup-that-tested-its-own-market',
   loaderTitle: { en: 'THE STARTUP THAT TESTED', pt: 'A STARTUP QUE TESTOU' },
   heroTitle: {
     en: 'THE STARTUP THAT TESTED ITS OWN MARKET.',
@@ -71,8 +65,8 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     en: 'Forty-five days, twelve hypotheses, zero buyers. What CRIVO proved, and what it never got to ask.',
     pt: 'Quarenta e cinco dias, doze hipóteses, zero compradores. O que a CRIVO provou, e o que nunca chegou a perguntar.',
   },
-  category: 'Coolhunting', // [CONFERIR] LABEL usa Coolhunting; este é mais "Field notes"
-  publishedAt: '2026-12-14', // data do rascunho. [CONFERIR] na publicação
+  category: 'Field Research',
+  publishedAt: '2026-12-15', // data da entrada na fila local; ajustar no dia da publicação em produção
   deck: {
     en: 'We built a tool for people who organise events. Five interviews later, the pain was somewhere else. Then the clock ran out.',
     pt: 'A gente construiu uma ferramenta para quem organiza evento. Cinco entrevistas depois, a dor estava em outro lugar. Aí o relógio acabou.',
@@ -102,7 +96,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     {
       kind: 'lines',
       lines: [
-        { en: 'CRIVO was a product two .TBF. founders built in a hackathon on 29 and 30 August, then took into an incubation programme.', pt: 'A CRIVO foi um produto que dois fundadores da .TBF. construíram em um hackathon, em 29 e 30 de agosto, e levaram para um programa de incubação.' }, // [CONFERIR] enquadramento .TBF.
+        { en: 'CRIVO was a product two founders built in a hackathon on 29 and 30 August, then took into an incubation programme.', pt: 'A CRIVO foi um produto que dois fundadores construíram em um hackathon, em 29 e 30 de agosto, e levaram para um programa de incubação.' },
         { en: 'The first version checked event suppliers: every finding with its source, the score computed in code.', pt: 'A primeira versão verificava fornecedor de evento: cada achado com a fonte, a nota calculada em código.' },
         { en: 'The price in mind was twenty reais per list. A guess, with a simulated payment.', pt: 'O preço pensado era vinte reais por lista. Um palpite, com pagamento simulado.' },
       ],
@@ -152,10 +146,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'A hand-written notebook on a white desk, a lime green chess pawn beside it.',
         pt: 'Caderno escrito à mão sobre mesa branca, com um peão de xadrez verde-limão ao lado.',
       },
-      caption: {
-        en: 'Notes before the numbers.',
-        pt: 'Anotações antes dos números.',
-      },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
@@ -188,10 +178,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       alt: {
         en: 'Green sticky notes spread over printed sheets, half in shadow.',
         pt: 'Post-its verdes espalhados sobre folhas impressas, metade na sombra.',
-      },
-      caption: {
-        en: 'The plan, written on paper first.',
-        pt: 'O plano, escrito primeiro no papel.',
       },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
@@ -234,10 +220,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       alt: {
         en: 'Green sticky notes curling up from printed sheets in hard light.',
         pt: 'Post-its verdes se curvando sobre folhas impressas, sob luz dura.',
-      },
-      caption: {
-        en: 'What the field sent back, note by note.',
-        pt: 'O que o campo devolveu, nota por nota.',
       },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
@@ -285,10 +267,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'Chess pieces in orange, blue and green seen from above over sticky notes, blurred by a spin.',
         pt: 'Peças de xadrez laranja, azul e verde vistas de cima sobre post-its, borradas por um giro.',
       },
-      caption: {
-        en: 'The pivot: same pieces, other board.',
-        pt: 'A virada: as mesmas peças, outro tabuleiro.',
-      },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
@@ -310,22 +288,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       value: 4,
       formatted: { en: '4', pt: '4' },
       label: { en: 'complete answers from procurement, a convenience sample, drawn in by a gift', pt: 'respostas completas de Compras, amostra de conveniência, atraída por um brinde' },
-    },
-    {
-      kind: 'image',
-      src: '/images/editorial/crivo/00-marca.webp',
-      alt: {
-        en: 'CRIVO graphic with the question: is your procurement department already working with AI?',
-        pt: 'Peça gráfica da CRIVO com a pergunta: o seu setor de compras já trabalha com IA?',
-      },
-      caption: {
-        en: 'The question CRIVO put to procurement.', // [CONFERIR] se esta arte foi a veiculada
-        pt: 'A pergunta que a CRIVO fazia ao setor de Compras.',
-      },
-      credit: '.TBF. inc',
-      variant: 'plate',
-      width: 1080,
-      height: 1920,
     },
     {
       kind: 'lines',
@@ -371,10 +333,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'A laptop, a black tumbler and a small orange and blue rook on the desk.',
         pt: 'Notebook, copo preto e uma pequena torre laranja e azul sobre a mesa.',
       },
-      caption: {
-        en: 'The test ran on a desk like this one.',
-        pt: 'O teste rodou numa mesa como esta.',
-      },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
@@ -400,7 +358,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     {
       kind: 'lines',
       lines: [
-        { en: 'The manual version of the service, the one that would have asked a real buyer to pay for a real quote, never ran.', pt: 'A versão manual do serviço, a que pediria a um comprador de verdade para pagar por uma cotação de verdade, nunca rodou.' },
+        { en: 'The manual version of the service, the one the programme suggested on 16 September, never ran.', pt: 'A versão manual do serviço, a que o programa sugeriu em 16 de setembro, nunca rodou.' },
         { en: 'The team went from five people to two, with seven to nine hours a week declared and other work running in parallel.', pt: 'O time foi de cinco pessoas para duas, com sete a nove horas por semana declaradas e outro trabalho em paralelo.' },
         { en: 'An empty field looks the same as a field nobody visited.', pt: 'Campo vazio é igual a campo que ninguém visitou.' },
       ],
@@ -414,10 +372,6 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
         en: 'Double exposure of a laptop and a rook, the screen layered over the keyboard.',
         pt: 'Dupla exposição de um notebook e uma torre, com a tela sobreposta ao teclado.',
       },
-      caption: {
-        en: 'The tool and the sample, on top of each other.',
-        pt: 'A ferramenta e a amostra, uma sobre a outra.',
-      },
       credit: 'OVERLENS (reprodução)',
       variant: 'plate',
       width: 910,
@@ -425,12 +379,12 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     },
 
     // ─── CAPÍTULO 6: O RELATÓRIO. O que foi escrito ao programa. SEM citação do
-    //     coordenador (transcrição automática, atribuição por contexto: [CONFERIR]).
+    //     coordenador (transcrição automática, atribuição por contexto).
     { kind: 'word', label: { en: 'THE REPORT', pt: 'O RELATÓRIO' }, theme: 'dark' },
     {
       kind: 'lines',
       lines: [
-        { en: 'On 17 November the two founders wrote a report on the incubation, and published it at the root of the site.', pt: 'Em 17 de novembro os dois fundadores escreveram um relatório da incubação e o publicaram na raiz do site.' }, // [CONFERIR] estado atual da página (LEIA.md MET22)
+        { en: 'On 17 November the two founders wrote a report on the incubation and published it online.', pt: 'Em 17 de novembro os dois fundadores escreveram um relatório da incubação e o publicaram na internet.' },
         { en: 'Eight sections. Goals against deliveries. What fell, what showed a signal, what was never tested.', pt: 'Oito seções. Metas contra entregas. O que caiu, o que deu sinal, o que nunca foi testado.' },
         { en: 'And feedback to the programme itself, written the way we wished we had been given ours.', pt: 'E o feedback ao próprio programa, escrito do jeito que a gente queria ter recebido o nosso.' },
       ],
@@ -442,7 +396,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
       before: [
         { en: 'A diagnosis that was right about us.', pt: 'Um diagnóstico que acertou sobre nós.' },
         { en: 'Permission to pivot or stop.', pt: 'Permissão para pivotar ou parar.' },
-        { en: 'The only deadline with a time on it, which produced the only same-day decision.', pt: 'O único prazo com hora marcada, que gerou a única decisão no mesmo dia.' },
+        { en: 'The only deadline with a time on it, which produced a same-day decision.', pt: 'O único prazo com hora marcada, que gerou uma decisão no mesmo dia.' },
       ],
       after: [
         { en: 'A goal whose weight changed between meetings.', pt: 'Uma meta cujo peso mudou entre as reuniões.' },
@@ -453,7 +407,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
     {
       kind: 'lines',
       lines: [
-        { en: 'The founders also authorised the programme to use the report and the aggregate numbers in its teaching and incubation, citing CRIVO and them as the source.', pt: 'Os fundadores também autorizaram o programa a usar o relatório e os números agregados em ensino e incubação, citando a CRIVO e eles como fonte.' }, // [CONFERIR] nomear Overlens
+        { en: 'The founders also authorised the programme to use the report and the aggregate numbers in its teaching and incubation, citing CRIVO and them as the source.', pt: 'Os fundadores também autorizaram o programa a usar o relatório e os números agregados em ensino e incubação, citando a CRIVO e eles como fonte.' },
         { en: 'Brand, code, tools and personal data stayed out.', pt: 'Marca, código, ferramentas e dado pessoal ficaram de fora.' },
       ],
     },
@@ -495,14 +449,7 @@ export const theStartupThatTestedItsOwnMarket: ManifestoArticle = {
 }
 
 // =============================================================================
-// IMAGENS REAIS EXISTENTES (todas sob o pacote da CRIVO; copiar para
-// frontend/public/images/editorial/ como .webp ao plugar; direitos: material
-// próprio da CRIVO, [CONFERIR] licença para o zine):
-//   BASE = TBF SYSTEM/0. ESTUFA/CRIVO/encerramento/v2/overlens-mapa/pack/07-produto/dados/V/CRIATIVOS/CRIVO_GRAFICOS/
-//   BASE + 00-marca.png ............ marca CRIVO + pergunta "O seu setor de compras já trabalha com IA?" (1080x1920, fundo transparente/branco). Usada no bloco image.
-//   BASE + 06-card-01-completo.png . card "Você cola 3 propostas." (BUYER PACK, skill para Claude). Candidata a segundo image/pair.
-//   BASE + 07-buyer-pack.png ....... arte do BUYER PACK.
-//   BASE + 10-fim.png .............. arte de encerramento (não conferida visualmente).
-//   BASE + elementos-3x/card-01.png ... card-05.png ... cards em alta.
-// Capa: não existe imagem pronta. Gerar a capa de dados (12 marcas) a partir de R04 §4.
+// IMAGENS: fotos OVERLENS em /public/images/editorial/crivo/ (crivo-01 a 07),
+// credito "OVERLENS (reprodução)", sem legenda. 00-marca.webp fica na pasta,
+// fora do artigo e da galeria.
 // =============================================================================

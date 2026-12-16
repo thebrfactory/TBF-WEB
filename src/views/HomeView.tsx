@@ -7,6 +7,7 @@
 // localizedPath. Ver src/content/i18n/README.md.
 // =============================================================================
 
+import { Fragment } from 'react'
 import { TbfLink as Link } from '@/components/TbfLink/TbfLink'
 import { sanityFetch, HOMEPAGE_QUERY } from '@/lib/sanity'
 import type { HomePageProps } from '@/types'
@@ -16,6 +17,7 @@ import { PhotoCarousel } from '@/components/PhotoCarousel/PhotoCarousel'
 import { LoadingScreen } from '@/components/LoadingScreen/LoadingScreen'
 import { HomeHero } from '@/components/HomeHero/HomeHero'
 import { LocalArticleCard } from '@/components/ArticleCard/LocalArticleCard'
+import { ZineTeaser } from '@/components/ZineTeaser/ZineTeaser'
 import { MonogramDivider } from '@/components/MonogramDivider/MonogramDivider'
 import { InstagramFloat } from '@/components/InstagramFloat/InstagramFloat'
 import { LOCAIS } from '@/content/articles'
@@ -150,10 +152,13 @@ export default async function HomeView({ lang }: { lang: Lang }) {
           node: <ArticleCard key={post._id} post={post} variant="standard" />,
         })),
       ]
-  const linhas = Math.min(3, Math.max(1, Math.floor(itens.length / 3)))
-  const slots = linhas * 3
-  const blocos = itens.slice(0, Math.min(slots - 1, itens.length))
-  const fade = itens.length >= slots ? itens[slots - 1] : undefined
+  // Grade: 2 linhas de 3 sempre visíveis (6 cards) e a linha seguinte (3) como
+  // teaser esmaecido. Com menos de 9 matérias disponíveis, a lista é repetida em
+  // ciclo só para preencher a grade (decisão de 15/12/2026, pedido do fundador).
+  const ciclo = (n: number) =>
+    itens.length === 0 ? [] : Array.from({ length: n }, (_, i) => itens[i % itens.length])
+  const blocos = ciclo(6).map((item, i) => ({ ...item, key: `${item.key}-${i}` }))
+  const teaser = itens.length === 0 ? [] : Array.from({ length: 3 }, (_, i) => itens[(6 + i) % itens.length])
 
   return (
     <>
@@ -168,27 +173,6 @@ export default async function HomeView({ lang }: { lang: Lang }) {
 
       {/* ─── TICKER ──────────────────────────────────────────────────────────── */}
       <Ticker />
-
-      <section className={`container ${serviceStyles.section}`} aria-label={t.services.label}>
-        <header className={serviceStyles.head}>
-          <p className={serviceStyles.label}>{t.services.label}</p>
-          <h2 className={serviceStyles.heading}>{t.services.title}</h2>
-        </header>
-        <ul className={serviceStyles.rail}>
-          {t.services.cards.map((card, i) => (
-            <li key={card.title} className={serviceStyles.item}>
-              <Link href={path(card.href)} className={serviceStyles.card}>
-                <span className={serviceStyles.top}>
-                  <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                  <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
-                </span>
-                <h3 className={serviceStyles.title}>{card.title}</h3>
-                <p className={serviceStyles.body}>{card.body}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {/* ─── PHOTO CAROUSEL ──────────────────────────────────────────────────────
              Acima do trilho, o respiro é este paddingTop: nasce centrado entre
@@ -221,23 +205,20 @@ export default async function HomeView({ lang }: { lang: Lang }) {
         }}
       >
         <div className="editorial-grid editorial-grid--blocks container">
-          {blocos.map((item) => item.node)}
+          {blocos.map((item) => (
+            <Fragment key={item.key}>{item.node}</Fragment>
+          ))}
 
-          {/* O TERCEIRO CARD DO ÚLTIMO BLOCO é a porta para o resto da zine:
-              a matéria seguinte, esmaecida por um gradiente, e o botão central.
-              O card de baixo é só imagem de fundo (inert: sem foco, sem leitor
-              de tela); o link que vale é o botão. */}
-          <div className={zineStyles.fade}>
-            {fade && (
-              <div className={zineStyles.ghost} inert aria-hidden="true">
-                {fade.node}
+          {/* A LINHA SEGUINTE é a porta para o resto da zine: três matérias
+              esmaecidas e UM link só, sobre a linha inteira, com o botão ao
+              centro. As matérias de fundo são inertes (sem foco, sem leitor). */}
+          <ZineTeaser href={zineHref(undefined, lang)} label={t.magazine.more}>
+            {teaser.map((item, i) => (
+              <div key={`${item.key}-t${i}`} className={zineStyles.ghostCell}>
+                {item.node}
               </div>
-            )}
-            <Link href={zineHref(undefined, lang)} className={`btn ${zineStyles.fadeCta}`}>
-              {t.magazine.more}
-              <span className="btn__arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
+            ))}
+          </ZineTeaser>
         </div>
       </section>
 
@@ -246,62 +227,15 @@ export default async function HomeView({ lang }: { lang: Lang }) {
 
       {/* ─── SÃO PAULO MANIFESTO QUOTE ──────────────────────────────────────── */}
       <section
-        className="section container"
+        className={`container ${zineStyles.sp}`}
         aria-labelledby="sp-quote-heading"
-        style={{ paddingBlock: 'var(--tbf-space-16)' }}
       >
-        {/* A caixa e o corpo do texto andam JUNTOS. A primeira linha da citação
-            ("São Paulo é já a cidade que pede romancistas e poetas.") precisa
-            caber inteira no desktop, sem quebra (pedido do fundador
-            2026-07-31): são ~26em de texto, então a largura da caixa e o teto do
-            corpo foram calibrados para essa linha sobreviver de 768px pra cima.
-            Encolher a caixa ou subir o corpo aqui traz a quebra de volta. */}
-        <div style={{ maxWidth: 'min(96vw, 1040px)', marginInline: 'auto', textAlign: 'center' }}>
-          <blockquote
-            className="manifesto-fragment"
-            style={{
-              fontFamily: 'var(--tbf-font-family-display)',
-              fontSize: 'clamp(1.3rem, 3.3vw, 2.05rem)',
-              fontWeight: 400,
-              lineHeight: 1.35,
-              letterSpacing: '-0.01em',
-              color: 'var(--tbf-text-primary)',
-              marginBottom: 'var(--tbf-space-6)',
-            }}
-          >
-            <span id="sp-quote-heading" style={{ display: 'none' }}>{t.saoPaulo.srHeading}</span>
-            &ldquo;São Paulo é já a cidade{' '}<br className="br-mobile-only" />que pede romancistas e poetas.{' '}<br />Que impõe pasmosos problemas humanos{' '}<br className="br-mobile-only" />e agita,{' '}<br className="br-desktop-only" />no seu tumulto discreto,{' '}<br className="br-mobile-only" />egoísta e inteligente,{' '}<br />as profundas revoluções{' '}<br className="br-mobile-only" />criadoras de imortalidades.&rdquo;
-          </blockquote>
-
-          <p
-            className="manifesto-fragment"
-            style={{
-              fontFamily: 'var(--tbf-font-family-body)',
-              fontSize: 'clamp(1rem, 2.6vw, 1.3rem)',
-              fontWeight: 300,
-              fontStyle: 'italic',
-              lineHeight: 1.6,
-              color: 'color-mix(in srgb, var(--tbf-color-parchment) 72%, transparent)',
-              marginBottom: 'var(--tbf-space-8)',
-            }}
-          >
-            {t.saoPaulo.gloss}
-          </p>
-
-          <cite
-            style={{
-              fontFamily: 'var(--tbf-font-family-ui)',
-              fontSize: 'clamp(0.8rem, 1.8vw, 1rem)',
-              letterSpacing: '0.1em',
-              lineHeight: 1.5,
-              color: 'var(--tbf-text-primary)',
-              textTransform: 'uppercase',
-              fontStyle: 'normal',
-            }}
-          >
-            {t.saoPaulo.credit[0]}{' '}<br className="br-mobile-only" />{t.saoPaulo.credit[1]}{' '}<br className="br-mobile-only" />{t.saoPaulo.credit[2]}{' '}<br className="br-mobile-only" />{t.saoPaulo.credit[3]}
-          </cite>
-        </div>
+        {/* Enxuta (15/12/2026): só o idioma da página, sem a tradução embaixo. */}
+        <blockquote className={`manifesto-fragment ${zineStyles.spQuote}`}>
+          <span id="sp-quote-heading" style={{ display: 'none' }}>{t.saoPaulo.srHeading}</span>
+          {t.saoPaulo.quote}
+        </blockquote>
+        <cite className={zineStyles.spCite}>{t.saoPaulo.credit}</cite>
       </section>
 
       {/* ─── CAROUSEL 02 — acima do manifesto ──────────────────────────────── */}
@@ -315,67 +249,47 @@ export default async function HomeView({ lang }: { lang: Lang }) {
         ]}
       />
 
-      {/* ─── MANIFESTO FRAGMENT ──────────────────────────────────────────────── */}
+      {/* ─── MANIFESTO + SERVIÇOS DA CASA ───────────────────────────────────────
+             Pedido do fundador 15/12/2026: os serviços saíram de baixo do hero e
+             vieram para o lado do manifesto. Mobile empilha (manifesto primeiro),
+             desktop em duas colunas: manifesto à esquerda, serviços à direita. */}
       <section
-        className="section container"
+        className={`container ${serviceStyles.pair}`}
         aria-labelledby="manifesto-fragment-heading"
-        style={{ position: 'relative', overflow: 'hidden' }}
       >
-        <div className="layout-d" style={{ marginBlock: 'var(--tbf-space-24)' }}>
-          <div>
-            <p
-              style={{
-                fontFamily: 'var(--tbf-font-family-ui)',
-                fontSize: 'var(--tbf-type-micro-size)',
-                letterSpacing: 'var(--tbf-type-micro-ls)',
-                color: 'var(--tbf-text-tertiary)',
-                textTransform: 'uppercase',
-                marginBottom: 'var(--tbf-space-8)',
-              }}
-              id="manifesto-fragment-heading"
-            >
-              {t.manifesto.eyebrow}
-            </p>
+        <div className={serviceStyles.manifesto}>
+          <p className={serviceStyles.eyebrow} id="manifesto-fragment-heading">
+            {t.manifesto.eyebrow}
+          </p>
 
-            <blockquote
-              className="manifesto-fragment"
-              style={{
-                fontFamily: 'var(--tbf-font-family-display)',
-                fontSize: 'clamp(1.5rem, 5vw, 2.5rem)',
-                fontWeight: 700,
-                lineHeight: 1.1,
-                letterSpacing: '-0.02em',
-                color: 'var(--tbf-text-primary)',
-                marginBottom: 'var(--tbf-space-8)',
-                maxWidth: '22ch',
-              }}
-            >
-              {t.manifesto.quote[0]}<br />{t.manifesto.quote[1]}<br />{t.manifesto.quote[2]}<br />{t.manifesto.quote[3]}
-            </blockquote>
+          <blockquote className={`manifesto-fragment ${serviceStyles.quote}`}>
+            {t.manifesto.quote[0]} {t.manifesto.quote[1]}<br />{t.manifesto.quote[2]} {t.manifesto.quote[3]}
+          </blockquote>
 
-            <p
-              className="manifesto-fragment"
-              style={{
-                fontFamily: 'var(--tbf-font-family-body)',
-                fontSize: 'clamp(0.875rem, 3vw, 1rem)',
-                lineHeight: 1.7,
-                color: 'var(--tbf-text-secondary)',
-                maxWidth: '55ch',
-                marginBottom: 'var(--tbf-space-10)',
-                fontStyle: 'italic',
-              }}
-            >
-              {t.manifesto.line}
-            </p>
+          <p className={`manifesto-fragment ${serviceStyles.line}`}>{t.manifesto.line}</p>
 
-            <Link
-              href={path('/manifesto')}
-              className="btn btn--primary"
-            >
-              {t.manifesto.cta}
-              <span className="btn__arrow" aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <Link href={path('/manifesto')} className="btn btn--primary">
+            {t.manifesto.cta}
+            <span className="btn__arrow" aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className={serviceStyles.services} aria-labelledby="services-heading">
+          <h2 id="services-heading" className={serviceStyles.heading}>{t.services.title}</h2>
+          <ul className={serviceStyles.rail}>
+            {t.services.cards.map((card, i) => (
+              <li key={card.title} className={serviceStyles.item}>
+                <Link href={path(card.href)} className={serviceStyles.card}>
+                  <span className={serviceStyles.num} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={serviceStyles.text}>
+                    <span className={serviceStyles.title}>{card.title}</span>
+                    <span className={serviceStyles.body}>{card.body}</span>
+                  </span>
+                  <span className={serviceStyles.arrow} aria-hidden="true">↗</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>
